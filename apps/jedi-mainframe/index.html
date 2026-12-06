@@ -1,0 +1,240 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- jedi-pwa:head --><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1020"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="description" content="Boot and landing page for the JEDI WAN enterprise: eight linked systems and account access by level."><!-- jedi-pwa:head --></head><body>
+<title>JEDI MainFrame</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a boot console and live hub diagram open the page; module cards and the onboarding path follow, so the page is complete at rest. */
+:root{
+  --bg:#12161a; --surface:#192027; --raise:#212a33; --line:#2b3641; --fg:#e8edf1; --mute:#8d9aa7; --root:#f96a2a; --ok:#6ee7a0;
+  --wongi:#ffa94d; --apps:#9ccc4d; --school:#39b8f5; --iskool:#ff5aa5; --jedi:#9b78f8; --smpo:#ffc266; --trade:#86c24a; --mind:#4cc9f0;
+  --f-display:'Chakra Petch','Arial Narrow',sans-serif; --f-body:'IBM Plex Sans',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#f3f5f7; --surface:#ffffff; --raise:#eaeef2; --line:#d3dae1; --fg:#161d24; --mute:#5b6875; --root:#d9500f; --ok:#12804a;
+  --wongi:#b86a00; --apps:#5a8a12; --school:#0b79b0; --iskool:#c4246f; --jedi:#6a45d6; --smpo:#a86b00; --trade:#4f7d12; --mind:#0b7fa5; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f3f5f7; --surface:#ffffff; --raise:#eaeef2; --line:#d3dae1; --fg:#161d24; --mute:#5b6875; --root:#d9500f; --ok:#12804a;
+  --wongi:#b86a00; --apps:#5a8a12; --school:#0b79b0; --iskool:#c4246f; --jedi:#6a45d6; --smpo:#a86b00; --trade:#4f7d12; --mind:#0b7fa5; color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);margin:0;padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+.mono{font-family:var(--f-mono)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--root);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;letter-spacing:.14em;font-size:15px}
+.brand i{width:14px;height:14px;background:var(--root);display:block;transform:rotate(45deg)}
+.net{font:12px var(--f-mono);color:var(--mute);letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;padding:40px 0 36px;align-items:center}
+.eyebrow{font:12px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--root)}
+h1{font-size:clamp(38px,6.4vw,76px);font-weight:700;letter-spacing:.01em;margin:10px 0 12px}
+h1 span{color:var(--root)}
+.lede{max-width:56ch;color:var(--mute);margin:0 0 22px}
+.status{display:flex;align-items:center;gap:10px;font:13px var(--f-mono);margin-bottom:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--wongi);animation:pulse 1s infinite}
+.online .dot{background:var(--ok);animation:none}
+@keyframes pulse{50%{opacity:.25}}
+.console{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font:12px/1.7 var(--f-mono);height:176px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.console div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.console b{color:var(--ok);font-weight:500}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:10px 18px;border-radius:4px;font-family:var(--f-display);font-weight:600;letter-spacing:.08em;font-size:14px}
+.btn.primary{background:var(--root);border-color:var(--root);color:#14100d}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn:not([disabled]):hover{filter:brightness(1.12)}
+.hubbox{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px}
+svg.hub{width:100%;height:auto;display:block}
+.hub .ln{stroke:var(--line);stroke-width:1.5;transition:stroke .4s}
+.hub .nd{fill:var(--bg);stroke:var(--line);stroke-width:2;transition:all .4s}
+.hub .lb{font:11px var(--f-mono);fill:var(--mute);transition:fill .4s}
+.hub .on .ln,.hub .ln.on{stroke:var(--c)}
+.hub g.on .nd{fill:var(--c);stroke:var(--c)}
+.hub g.on .lb{fill:var(--fg)}
+.hub .core{fill:var(--root)}
+.hub .ring{fill:none;stroke:var(--root);stroke-width:1.5;opacity:.5;transform-origin:260px 210px;animation:ring 2.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.6);opacity:.7}to{transform:scale(1.5);opacity:0}}
+.hub .ct{font:600 11px var(--f-display);fill:#14100d;letter-spacing:.08em}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;padding:18px 0 34px;border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font:12px var(--f-mono)}
+.bar .t{height:5px;background:var(--raise);grid-column:1/3;border-radius:3px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:var(--c)}
+.bar .p{color:var(--mute)}
+section{padding:44px 0 6px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.sh h2{font-size:clamp(24px,3.4vw,34px)}
+.sh p{margin:0;color:var(--mute);font-size:14px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:4px;padding:16px;min-width:0}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:21px;color:var(--c);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3 small{font:11px var(--f-mono);color:var(--mute);letter-spacing:.1em}
+.card .sub{font-size:13px;color:var(--mute);margin:4px 0 12px}
+.grp{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px dashed var(--line);align-items:start}
+.grp .g{font:12px var(--f-mono);color:var(--fg);padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--c);border-radius:3px;padding:2px 8px;font-size:13px;color:var(--fg);background:transparent}
+.chip.arrow::after{content:"";}
+.wide .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 28px}
+.path{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px}
+.rail{display:flex;gap:0;overflow-x:auto;padding-bottom:6px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.step{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px 12px;text-align:left;font-family:var(--f-display);font-weight:600;letter-spacing:.04em;color:var(--mute);margin-bottom:-1px;white-space:nowrap}
+.step small{display:block;font:11px var(--f-mono);letter-spacing:.06em;color:var(--mute);font-weight:400}
+.step[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--c)}
+.step[aria-selected="true"] small{color:var(--c)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.panel h3{font-size:24px;color:var(--c);margin-bottom:6px}
+.panel p{margin:0 0 12px;color:var(--mute)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer;font:13px/1.45 var(--f-mono)}
+.checks input{accent-color:var(--c);margin-top:3px;width:16px;height:16px;flex:0 0 auto}
+.checks input:checked+span{color:var(--mute);text-decoration:line-through}
+.prog{font:12px var(--f-mono);color:var(--mute);margin-top:10px}
+.start{display:flex;align-items:center;gap:10px;margin-bottom:14px;font:12px var(--f-mono);color:var(--root)}
+.start i{width:10px;height:10px;background:var(--root);transform:rotate(45deg)}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font:12px var(--f-mono);color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.panel{grid-template-columns:minmax(0,1fr)}.grp{grid-template-columns:minmax(0,1fr)}.grp .g{padding-top:0}}
+@media (prefers-reduced-motion:reduce){.dot,.hub .ring{animation:none}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><i></i>JEDI MAINFRAME</div>
+  <div class="net">WAN ENTERPRISE · GATEWAY NODE · <span id="clock">--:--:--</span></div>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">World Organisation Network Gateway Interface</div>
+    <h1>Jedi <span>MainFrame</span></h1>
+    <p class="lede">One entry point for schools, trades and enterprise. The mainframe links eight systems to your account, then opens the access path that matches your level.</p>
+    <div class="status" id="status"><span class="dot"></span><span id="stxt">LOADING MODULES</span></div>
+    <div class="console" id="log" aria-live="polite"></div>
+    <div class="cta">
+      <button class="btn primary" id="enter" disabled>ENTER MAINFRAME</button>
+      <button class="btn" id="replay">REPLAY BOOT</button>
+    </div>
+  </div>
+  <div class="hubbox"><svg class="hub" id="hub" viewBox="0 0 520 420" role="img" aria-label="Mainframe hub with eight linked systems"></svg></div>
+</div>
+
+<div class="bars" id="bars"></div>
+
+<section id="modules">
+  <div class="sh"><h2>Linked systems</h2><p>Each branch of the mainframe, with the services that sit under it.</p></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="path">
+  <div class="sh"><h2>Access path</h2><p>Everyone enters from a link and starts at student level. Pick a level to see its setup checklist.</p></div>
+  <div class="path">
+    <div class="start"><i></i>ENTER FROM LINK</div>
+    <div class="rail" id="rail" role="tablist" aria-label="Account levels"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<footer><span>Built from the Jedi MainFrame map and the onboarding flow.</span><span>Ticks on this page are not saved.</span></footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const MODS=[
+ {id:'wongi',n:'WONGI',c:'--wongi',s:'World Organisation Network Gateway Interface',g:[['Gateway',['WAN Hakker Browser']],['Heartbeat',['Python Hitch heartbeat']]]},
+ {id:'apps',n:'Apps Dashboard',c:'--apps',s:'Local installs and recovery',g:[['Install',['download and install local files']],['Recovery',['initiate AI recovery']]]},
+ {id:'school',n:'The SchoolZone',c:'--school',wide:1,s:'One zone for every role in a school',g:[
+   ['Students',['studentzone & JPC MainMenu (home school)','network folder hooks']],
+   ['Teachers',['teachercompanion','teacher toolkit','teacher office','teacher desk']],
+   ['Parents',["data'diary",'homing beacon']],
+   ['Principals & HOD',['all access log','command chair']],
+   ['Admin',['administration tables','the con']],
+   ['Institution',['JPC files, links to custom institution']]]},
+ {id:'iskool',n:'iSkoolEDU',c:'--iskool',s:'Profiles, files and content',g:[['Profile',['ID_Badge Template - profile']],['Private',['private files','network drive']],['Public',['public files','content management topic folders']]]},
+ {id:'jedi',n:'JEDI',c:'--jedi',s:'Junction Education Directory Integration',g:[['Service site',['customisation','email','file share']],['WAN Sockets',['catholic ed','independent schools','public schools','tafe']],['LAN Sockets',['AD','LDAP','Group Policy']],['Data',['SQL integration']]]},
+ {id:'smpo',n:'SMPO.ink',c:'--smpo',s:'Developer community',g:[['Group',['Dev group association']],['Council',['JEDI Council']]]},
+ {id:'trade',n:'TradeMate',c:'--trade',wide:1,s:'Tools for trades and small enterprise',g:[
+   ['Mobile tradies',['small business','company']],
+   ['Contractors',['contractors','branch']],
+   ['Enterprise',['enterprise','nfp']],
+   ['Office roles',['directors','owners','admin','secretary']],
+   ['Accounts',['accountant']],
+   ['Founders',['entrepreneurs']],
+   ['Projects',['project managers','builders']]]},
+ {id:'mind',n:'Mind Probe',c:'--mind',s:'Research tools',g:[['Research',['data mining for research']]]}
+];
+const TIERS=[
+ {k:'Student Level Account',sub:'STEP 1 · START HERE',c:'--wongi',d:'Side-load StudentZone.fmp12, then install the core tools. The profile and credits come with the account.',
+  items:['webdav… JPC_MainMenu_.fmp22','Install AI-x-Guardian Ui.phy','Install Python Hitch Systems File Loader (c:\\…\\JEDI.x.fmp12)','Hitch: WONGI_WAN_Hakker Tracker.app, .exe or .fmp12','Hatch: MediVac.fmp12','Hatch: WebDav_Viewer.phy','AI Guardian Overlay Proc.phy'],
+  extra:['UserProfile: ISU.ID-Badge, image container lock, email, first name, last name, call sign and unique shield.','Club, group and credits are unlimited. Earn credits by watching lesson plans, finishing to-do items, filling in flags and events, and using the system.']},
+ {k:'Carbin Credit',sub:'WALLET',c:'--apps',d:'The credit calculator and wallet, secured with SSL signing.',items:['Calculator.wallet.signSSL'],extra:[]},
+ {k:'Trades Union Election',sub:'VOTE AND JOIN',c:'--school',d:'Bid to join the trades union command options. Student upgrade licence applies.',items:['Bid to join the trades union command options','First 100 tokens free, one per account','Student upgrade licence'],extra:[]},
+ {k:'Trade & Business',sub:'SUBSCRIBE',c:'--iskool',d:'For tradies, contractors, small business, company, branch managers and POS.',items:['Choose: Tradie, Contractor, Small Business, Company, Branch Manager or POS','Register business subscription'],extra:[]},
+ {k:'Teacher Level Upgrade',sub:'STAFF',c:'--jedi',d:'For Head of Department and Deputy Principals.',items:['Command Chair Option.fmp12 (side-load)'],extra:[]},
+ {k:'Admin Level Dev Con.lock',sub:'DEVELOPER',c:'--smpo',d:'Purchase to the Developers Library to unlock Open Source and the FileMaker Platform.',items:['Light Saver USB pen drive','zlook homing beacon seeder.proc.ini'],extra:[]}
+];
+const tcol=n=>`var(${n})`;
+
+/* cards */
+const grid=$('#grid');
+MODS.forEach(m=>{
+  const d=document.createElement('article');d.className='card'+(m.wide?' wide':'');d.style.setProperty('--c',tcol(m.c));
+  d.innerHTML=`<h3>${m.n}<small>${m.g.reduce((a,g)=>a+g[1].length,0)} NODES</small></h3><div class="sub">${m.s}</div><div class="groups">`+
+   m.g.map(g=>`<div class="grp"><div class="g">${g[0]}</div><div class="chips">${g[1].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('')+`</div>`;
+  grid.appendChild(d);
+});
+
+/* bars + hub */
+const bars=$('#bars'),hub=$('#hub'),NS='http://www.w3.org/2000/svg',CX=260,CY=210,R=138;
+let h=`<circle class="ring" cx="${CX}" cy="${CY}" r="50"/>`;
+MODS.forEach((m,i)=>{
+  const a=-Math.PI/2+i*2*Math.PI/MODS.length,x=CX+R*Math.cos(a),y=CY+R*Math.sin(a),lx=CX+(R+20)*Math.cos(a),ly=CY+(R+20)*Math.sin(a)+4,an=Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle';
+  h+=`<g id="n-${m.id}" style="--c:${tcol(m.c)}"><line class="ln" x1="${CX}" y1="${CY}" x2="${x}" y2="${y}"/><circle class="nd" cx="${x}" cy="${y}" r="11"/><text class="lb" x="${lx}" y="${ly}" text-anchor="${an}">${m.n}</text></g>`;
+  const b=document.createElement('div');b.className='bar';b.style.setProperty('--c',tcol(m.c));
+  b.innerHTML=`<span>${m.n}</span><span class="p" id="p-${m.id}">0%</span><div class="t"><i id="b-${m.id}"></i></div>`;bars.appendChild(b);
+});
+h+=`<circle class="core" cx="${CX}" cy="${CY}" r="42"/><text class="ct" x="${CX}" y="${CY-2}" text-anchor="middle">JEDI</text><text class="ct" x="${CX}" y="${CY+12}" text-anchor="middle">MAINFRAME</text>`;
+hub.innerHTML=h;
+
+/* boot */
+const log=$('#log'),enter=$('#enter'),stat=$('#status');
+const DUR=1000,GAP=420,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer=null,logged=new Set();
+function line(t,ok){const d=document.createElement('div');d.innerHTML=(ok?`<b>OK</b> `:'· ')+t;log.appendChild(d);while(log.children.length>9)log.removeChild(log.firstChild)}
+function reset(){clearInterval(timer);log.innerHTML='';logged=new Set();enter.disabled=true;stat.classList.remove('online');$('#stxt').textContent='LOADING MODULES';
+  MODS.forEach(m=>{$('#b-'+m.id).style.width='0';$('#p-'+m.id).textContent='0%';$('#n-'+m.id).classList.remove('on')});line('kernel up, WAN gateway reachable',true)}
+function boot(){
+  reset();let t=0;const total=(MODS.length-1)*GAP+DUR;
+  const tick=()=>{
+    MODS.forEach((m,i)=>{
+      const p=Math.max(0,Math.min(1,(t-i*GAP)/DUR));
+      $('#b-'+m.id).style.width=p*100+'%';$('#p-'+m.id).textContent=Math.round(p*100)+'%';
+      if(p>0&&!logged.has(m.id)){logged.add(m.id);line('linking '+m.n+' ...')}
+      if(p>=1&&!logged.has(m.id+'!')){logged.add(m.id+'!');$('#n-'+m.id).classList.add('on');line(m.n+' linked',true)}
+    });
+    if(t>=total){clearInterval(timer);line('heartbeat steady, mainframe online',true);stat.classList.add('online');$('#stxt').textContent='MAINFRAME ONLINE';enter.disabled=false}
+    t+=60;
+  };
+  if(reduce){t=total;tick()}else{timer=setInterval(tick,60);tick()}
+}
+$('#replay').onclick=boot;
+enter.onclick=()=>$('#path').scrollIntoView({behavior:reduce?'auto':'smooth'});
+boot();
+setInterval(()=>{$('#clock').textContent=new Date().toLocaleTimeString([], {hour12:false})},1000);$('#clock').textContent=new Date().toLocaleTimeString([], {hour12:false});
+
+/* access path */
+const rail=$('#rail'),panel=$('#panel');let cur=0;const done={};
+function showTier(i){
+  cur=i;const T=TIERS[i];
+  [...rail.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  panel.style.setProperty('--c',tcol(T.c));
+  const st=done[i]||(done[i]=new Array(T.items.length).fill(false));
+  panel.innerHTML=`<div><h3>${T.k}</h3><p>${T.d}</p>${T.extra.map(e=>`<p>${e}</p>`).join('')}</div><div><ul class="checks">${T.items.map((x,j)=>`<li><label><input type="checkbox" data-j="${j}" ${st[j]?'checked':''}><span>${x}</span></label></li>`).join('')}</ul><div class="prog" id="prog"></div></div>`;
+  const upd=()=>{$('#prog').textContent=st.filter(Boolean).length+' of '+st.length+' complete'};upd();
+  panel.querySelectorAll('input').forEach(c=>c.onchange=()=>{st[+c.dataset.j]=c.checked;upd()});
+}
+TIERS.forEach((T,i)=>{const b=document.createElement('button');b.className='step';b.setAttribute('role','tab');b.style.setProperty('--c',tcol(T.c));b.innerHTML=`${T.k}<small>${T.sub}</small>`;b.onclick=()=>showTier(i);rail.appendChild(b)});
+showTier(0);
+</script>
+
+<!-- jedi-pwa:body --><script src="../pwa.js" defer></script><!-- jedi-pwa:body --></body></html>

@@ -1,0 +1,1390 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- jedi-pwa:head --><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f59e0b"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="description" content="Find a tradie, log a job, get quotes, book and pay. Job boards, booking sheets, estimates and invoices."><!-- jedi-pwa:head --></head><body>
+<title>TradesMate Jobsite</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="TradesMate by J.E.D.iTech: find a tradie, log a job, get quotes, book and pay. Job boards, booking sheets, estimates to invoices for trade businesses, plus advertising bays and links across the JEDI network.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a jobsite noticeboard — hi-vis header band, job-ticket hero, tape-measure dividers, ad bays, then the JEDI network board. */
+:root{
+ --ground:#e6e8e6; --panel:#f6f7f5; --ink:#1a1e21; --mute:#59626a; --line:#c4c9c8;
+ --hivis:#ff7a1a; --hivis-ink:#1a1206; --tape:#ffd23f; --steel:#2e5f80; --ok:#2f8a4a; --warn:#b5670a;
+ --f-display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+ --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#141719;--panel:#1d2124;--ink:#eef0ee;--mute:#a3abb1;--line:#363d42;--hivis:#ff8a33;--hivis-ink:#1a1206;--tape:#ffd84f;--steel:#7fb3d6;--ok:#6fcf8a;--warn:#f0a948;color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#141719;--panel:#1d2124;--ink:#eef0ee;--mute:#a3abb1;--line:#363d42;--hivis:#ff8a33;--hivis-ink:#1a1206;--tape:#ffd84f;--steel:#7fb3d6;--ok:#6fcf8a;--warn:#f0a948;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:16px/1.55 var(--f-body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hivis);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:.98;letter-spacing:.01em}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* hi-vis top band */
+.band{background:var(--hivis);color:var(--hivis-ink);position:relative}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(-45deg,var(--hivis-ink) 0 12px,var(--tape) 12px 24px)}
+.band .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px 22px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{font:900 34px/1 var(--f-display);letter-spacing:.02em;text-transform:uppercase}
+.logo span{font:600 11px/1 var(--f-mono);letter-spacing:.12em}
+.band nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font:600 14px/1 var(--f-body)}
+.band nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.band nav a:hover{border-color:var(--hivis-ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center;padding-block:44px 36px}
+.hero h1{font-size:clamp(46px,8vw,96px);font-weight:900;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--hivis)}
+.hero p{max-width:34em;color:var(--mute);margin:16px 0 22px;font-size:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:4px;font:600 15px/1 var(--f-body);text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--ground);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.hv{background:var(--hivis);border-color:var(--hivis);color:var(--hivis-ink)}
+.btn:hover{transform:translateY(-1px)}
+/* job ticket */
+.ticket{background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px -24px #0006;position:relative;overflow:hidden}
+.ticket header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px dashed var(--line);font:600 13px/1 var(--f-mono)}
+.ticket header span:last-child{color:var(--hivis)}
+.ticket .tb{padding:14px 16px;display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:96px 1fr;gap:8px;font-size:14px}
+.trow dt{font:600 11px/1.6 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.trow dd{margin:0}
+.pipe{display:flex;gap:4px;flex-wrap:wrap;padding:12px 16px 16px;border-top:1px dashed var(--line)}
+.pipe span{font:600 11px/1 var(--f-mono);padding:6px 7px;border-radius:3px;border:1px solid var(--line);color:var(--mute)}
+.pipe span.done{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.pipe span.now{background:var(--hivis);color:var(--hivis-ink);border-color:var(--hivis)}
+.stub{position:absolute;right:-14px;top:50%;width:28px;height:28px;border-radius:50%;background:var(--ground);border:1px solid var(--line)}
+/* tape-measure divider: real centimetre and millimetre ticks */
+.tape{height:34px;background:var(--tape);border-block:1px solid #0003;position:relative;overflow:hidden}
+.tape::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,#1a1206 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,#1a1206 0 2px,transparent 2px 60px);background-size:auto 7px,auto 14px;background-repeat:repeat-x}
+.tape .wrap{display:flex;align-items:flex-end;height:100%;gap:0;font:600 11px/1 var(--f-mono);color:#1a1206;padding-bottom:4px;overflow:hidden;white-space:nowrap}
+.tape .wrap span{width:60px;flex:none}
+section{padding-block:44px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(34px,5vw,54px);font-weight:800;text-transform:uppercase}
+.sh p{max-width:36em;color:var(--mute);margin:0}
+/* how it works — a real sequence */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{border-top:4px solid var(--ink);padding-top:12px}
+.step b{display:block;font:800 26px/1 var(--f-display);text-transform:uppercase;margin:6px 0}
+.step small{font:600 12px/1 var(--f-mono);color:var(--hivis)}
+.step p{margin:0;color:var(--mute);font-size:15px}
+/* trades chips */
+.trades{display:flex;flex-wrap:wrap;gap:8px}
+.trades a{font:500 14px/1 var(--f-body);padding:9px 12px;border:1px solid var(--line);border-radius:3px;background:var(--panel);text-decoration:none}
+.trades a:hover{border-color:var(--hivis);color:var(--hivis)}
+/* ad bays */
+.bays{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ad{grid-column:span 2;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;text-decoration:none;position:relative;min-width:0}
+.ad.big{grid-column:span 3}
+.ad .tag{font:600 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ad h3{font-size:28px;font-weight:800;text-transform:uppercase}
+.ad p{margin:0;color:var(--mute);font-size:15px}
+.ad .go{margin-top:auto;font:600 13px/1 var(--f-mono);color:var(--steel)}
+.ad:hover{border-color:var(--ink)}
+.ad.open{border:2px dashed var(--hivis);background:transparent}
+.ad.open h3{color:var(--hivis)}
+/* rotating banner */
+.ticker{background:var(--ink);color:var(--ground);overflow:hidden;white-space:nowrap}
+.ticker .wrap{padding-block:10px;font:600 13px/1.2 var(--f-mono);letter-spacing:.06em}
+.ticker .run{display:inline-block;animation:run 38s linear infinite}
+.ticker a{color:var(--tape);text-decoration:none;margin-right:42px}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .run{animation:none;white-space:normal}.btn:hover{transform:none}}
+/* business features */
+.biz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.biz ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+.biz li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+.biz li b{font:600 12px/1 var(--f-mono);color:var(--hivis)}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.board table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+.board th,.board td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+.board th{font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.board td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.st{font:600 11px/1 var(--f-mono);padding:4px 7px;border-radius:3px;border:1px solid currentColor}
+.st.u{color:var(--hivis)}.st.b{color:var(--steel)}.st.c{color:var(--ok)}.st.q{color:var(--warn)}
+.cap{font:12px/1.4 var(--f-mono);color:var(--mute);padding:8px 12px}
+/* advertise form */
+.adv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.rate{display:grid;gap:8px}
+.rate div{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.rate b{font:800 22px/1 var(--f-display);text-transform:uppercase}
+.rate small{color:var(--mute);grid-column:1/-1}
+.rate span{font:600 12px/1.6 var(--f-mono);color:var(--steel)}
+form.enq{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px}
+form.enq label{font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+form.enq input,form.enq select,form.enq textarea{width:100%;font:15px var(--f-body);padding:10px 11px;border:1px solid var(--line);border-radius:4px;background:var(--ground);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two>div,.enq>div{display:grid;gap:6px;min-width:0}
+#enqOut{font:13px/1.45 var(--f-mono);white-space:pre-wrap;background:var(--ground);border:1px dashed var(--line);border-radius:4px;padding:10px;margin:0;min-height:3em}
+.note{font-size:13px;color:var(--mute);margin:0}
+/* JEDI network board */
+.net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.net h3{font-size:24px;font-weight:800;text-transform:uppercase;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.net ul{list-style:none;margin:0;padding:0}
+.net li a{display:grid;gap:2px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.net li a b{font-weight:600}
+.net li a small{font:12px/1.35 var(--f-mono);color:var(--mute);overflow-wrap:anywhere}
+.net li a:hover b{color:var(--hivis)}
+footer{background:var(--ink);color:var(--ground);margin-top:20px}
+footer .wrap{padding-block:26px;display:grid;gap:8px;font-size:14px}
+footer small{color:#b9c0c5;font-family:var(--f-mono);font-size:12px}
+/* account: JEDI Central Auth handoff */
+.acct-btns{display:flex;gap:8px;margin-left:8px}
+.acct-btns a{font:600 13px/1 var(--f-body);text-decoration:none;padding:8px 12px;border-radius:3px;border:2px solid var(--hivis-ink)}
+.acct-btns a.reg{background:var(--hivis-ink);color:var(--hivis)}
+.acct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.authbox{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.authtabs{display:flex;border-bottom:1px solid var(--line)}
+.authtabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:14px;font:800 20px/1 var(--f-display);text-transform:uppercase;color:var(--mute);cursor:pointer}
+.authtabs button[aria-selected="true"]{color:var(--ink);border-color:var(--hivis)}
+.authbody{padding:18px;display:grid;gap:12px}
+.jca{display:flex;align-items:center;gap:12px;justify-content:center;padding:14px;border-radius:4px;background:var(--ink);color:var(--ground);text-decoration:none;font:600 16px/1 var(--f-body)}
+.jca svg{flex:none}
+.or{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font:600 11px/1 var(--f-mono);letter-spacing:.12em;color:var(--mute)}
+.or::before,.or::after{content:"";height:1px;background:var(--line)}
+.prov{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prov a:last-child:nth-child(odd){grid-column:1/-1}
+.prov a{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--ground);text-decoration:none;font:500 14px/1 var(--f-body)}
+.prov a:hover,.jca:hover{outline:2px solid var(--hivis)}
+.prov svg{flex:none}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.roles label{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:14px}
+.roles label:has(input:checked){border-color:var(--hivis);background:color-mix(in srgb,var(--hivis) 10%,transparent)}
+.roles small{display:block;color:var(--mute);font-size:12px}
+.authbody select{width:100%;font:15px var(--f-body);padding:10px 11px;border:1px solid var(--line);border-radius:4px;background:var(--ground);color:var(--ink)}
+.signed{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:4px;border:1px solid var(--ok);color:var(--ok);font-weight:600}
+.apps{display:grid;gap:10px}
+.app{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.app b{font:800 22px/1 var(--f-display);text-transform:uppercase}
+.app small{grid-column:1;color:var(--mute);font-size:13px}
+.app code{grid-column:1;font:12px var(--f-mono);color:var(--steel);overflow-wrap:anywhere}
+.app .acts{grid-column:2;grid-row:1/4;display:grid;gap:6px}
+.app .acts a{font:600 12.5px/1 var(--f-body);text-decoration:none;padding:9px 11px;border-radius:3px;border:1px solid var(--ink);text-align:center}
+.app .acts a.s{background:var(--ink);color:var(--ground)}
+.app.off{opacity:.75}.app .pill{font:600 10.5px/1 var(--f-mono);letter-spacing:.1em;padding:4px 6px;border-radius:3px;border:1px solid var(--warn);color:var(--warn);justify-self:start;grid-column:1}
+/* portal menu, integrations, previews, Michael */
+.pm-btn{font:600 13px/1 var(--f-body);padding:8px 12px;border-radius:3px;border:2px solid var(--hivis-ink);background:transparent;color:var(--hivis-ink);cursor:pointer}
+.pm-btn[aria-expanded="true"]{background:var(--hivis-ink);color:var(--hivis)}
+.pm{background:var(--panel);border-bottom:1px solid var(--line)}
+.pm .wrap{padding-block:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px}
+.pm h3{font:800 18px/1 var(--f-display);text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:5px;margin-bottom:4px}
+.pm a{display:block;padding:5px 0;text-decoration:none;font-size:14px;border-bottom:1px dotted var(--line)}
+.pm a:hover{color:var(--hivis)}
+.pm a small{font:11px var(--f-mono);color:var(--mute);margin-left:6px}
+.integ{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ig{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:6px;align-content:start;min-width:0}
+.ig b{font:800 19px/1.05 var(--f-display);text-transform:uppercase}
+.ig p{margin:0;font-size:13px;color:var(--mute)}
+.ig a{font:600 12.5px/1 var(--f-mono);color:var(--steel);text-decoration:none;overflow-wrap:anywhere}
+.pill2{justify-self:start;font:600 10.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:3px;border:1px solid currentColor;color:var(--mute)}
+.pill2.live{color:var(--ok)}.pill2.wait{color:var(--warn)}.pill2.down{color:var(--hivis)}
+.provs{display:flex;flex-wrap:wrap;gap:4px}.provs span{font:600 10.5px/1 var(--f-mono);padding:3px 5px;border-radius:3px;border:1px solid var(--line);color:var(--mute)}.provs span.on{border-color:var(--ok);color:var(--ok)}
+.ws{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ws-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.ws-tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;font:800 17px/1 var(--f-display);text-transform:uppercase;color:var(--mute);cursor:pointer}
+.ws-tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--hivis)}
+.ws-lock{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--tape) 28%,transparent) 0 12px,transparent 12px 24px);border-bottom:1px solid var(--line);font-size:14px}
+.ws-lock b{font:600 11px/1 var(--f-mono);letter-spacing:.14em;background:var(--ink);color:var(--ground);padding:5px 7px;border-radius:3px}
+.ws-lock span{flex:1;min-width:180px}
+.ws-lock .btn{padding:9px 13px;font-size:13.5px}
+body.signed .ws-lock .out{display:none}body:not(.signed) .ws-lock .in{display:none}
+.ws-body{padding:14px;overflow-x:auto}
+.ws-body table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.ws-body th,.ws-body td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ws-body th{font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ws-body td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.wk{display:grid;grid-template-columns:70px repeat(5,minmax(110px,1fr));gap:4px;min-width:640px;font-size:13px}
+.wk div{padding:7px;border:1px solid var(--line);border-radius:3px;min-height:38px}
+.wk .h{font:600 11px/1 var(--f-mono);letter-spacing:.08em;color:var(--mute);border:0;text-transform:uppercase}
+.wk .j{background:color-mix(in srgb,var(--steel) 16%,transparent);border-color:var(--steel)}
+.wk .u{background:color-mix(in srgb,var(--hivis) 18%,transparent);border-color:var(--hivis)}
+.hb{display:grid;gap:8px;max-width:640px}.hb div{display:grid;grid-template-columns:150px 1fr 80px;gap:10px;align-items:center;font-size:14px}
+.hb i{display:block;height:14px;background:var(--ground);border-radius:2px;overflow:hidden}.hb u{display:block;height:100%;background:var(--steel)}
+.hb span:last-child{font-family:var(--f-mono);text-align:right}
+/* Michael Arch-Net */
+.mk-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px;align-items:center;padding:12px 16px;border-radius:28px;border:2px solid var(--ink);background:var(--ink);color:var(--ground);font:600 14px/1 var(--f-body);cursor:pointer;box-shadow:0 10px 28px -10px #000a}
+.mk-fab i{width:10px;height:10px;border-radius:50%;background:var(--ok);font-style:normal}
+.mk{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:41;width:min(380px,calc(100vw - 32px));max-height:min(540px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 60px -20px #000c;overflow:hidden}
+.mk header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--ink);color:var(--ground)}
+.mk header b{font:800 20px/1 var(--f-display);text-transform:uppercase;flex:1}
+.mk header small{display:block;font:11px var(--f-mono);opacity:.75}
+.mk header button{background:none;border:1px solid #fff5;color:inherit;border-radius:4px;width:30px;height:30px;cursor:pointer}
+.mk-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.mk-m{max-width:88%;padding:8px 11px;border-radius:10px 10px 10px 2px;background:var(--ground);border:1px solid var(--line);font-size:14px}
+.mk-m.u{align-self:flex-end;border-radius:10px 10px 2px 10px;background:color-mix(in srgb,var(--hivis) 16%,var(--ground));border-color:var(--hivis)}
+.mk-m a{color:var(--steel);font-weight:600}
+.mk-q{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 8px}.mk-q button{font:500 12px/1 var(--f-body);padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.mk form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.mk input{flex:1;min-width:0;font:15px var(--f-body);padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--ground);color:var(--ink)}
+.mk form button{padding:9px 13px;border-radius:6px;border:0;background:var(--hivis);color:var(--hivis-ink);font-weight:600;cursor:pointer}
+@media (max-width:860px){.pm .wrap,.integ{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pm .wrap,.integ{grid-template-columns:1fr}.hb div{grid-template-columns:110px 1fr 70px}.mk-fab span{display:none}}
+/* loading bar, install pop-out, questions */
+#loadbar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:0;background:var(--ink);z-index:60;transition:width .35s ease,opacity .4s ease .2s}
+#loadbar.done{width:100%;opacity:0}
+.inst-btn{font:600 13px/1 var(--f-body);padding:8px 12px;border-radius:3px;border:2px solid var(--hivis-ink);background:var(--tape);color:var(--hivis-ink);cursor:pointer}
+.inst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;width:min(430px,calc(100vw - 32px));background:var(--panel);border:2px solid var(--ink);border-radius:10px;box-shadow:0 24px 60px -20px #000c;padding:14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
+.inst .ic{width:46px;height:46px;border-radius:10px;background:var(--hivis);display:grid;place-items:center;font:900 28px/1 var(--f-display);color:var(--hivis-ink);grid-row:1/3}
+.inst b{font:800 20px/1 var(--f-display);text-transform:uppercase}
+.inst p{margin:0;font-size:13.5px;color:var(--mute);grid-column:2/4}
+.inst .x{background:none;border:1px solid var(--line);border-radius:4px;width:30px;height:30px;color:var(--ink);cursor:pointer}
+.inst .row{grid-column:1/4;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.inst ol{grid-column:1/4;margin:4px 0 0;padding-left:20px;font-size:14px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+@media (max-width:860px){.faq{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#loadbar{transition:none}}
+@media (max-width:860px){.acct{grid-template-columns:1fr}.acct-btns{margin-left:0}}
+@media (max-width:520px){.prov,.roles{grid-template-columns:1fr}.app{grid-template-columns:1fr}.app .acts{grid-column:1;grid-row:auto;grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.hero,.biz,.adv{grid-template-columns:minmax(0,1fr)}.biz>*,.adv>*,.hero>*{min-width:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.net{grid-template-columns:1fr 1fr}.bays{grid-template-columns:repeat(2,minmax(0,1fr))}.ad,.ad.big{grid-column:span 1}.band nav{margin-left:0}}
+@media (max-width:520px){.steps,.net,.bays,.two,.biz ul{grid-template-columns:1fr}.trow{grid-template-columns:84px 1fr}}
+</style>
+
+<div id="loadbar" role="progressbar" aria-label="Page loading" aria-valuemin="0" aria-valuemax="100"></div>
+<div class="band"><div class="wrap">
+ <a class="logo" href="#top" id="top"><b>TradesMate</b><span>BY J.E.D.iTECH</span></a>
+ <nav aria-label="TradesMate"><a href="#how">How it works</a><a href="#trades">Trades</a><a href="#business">For business</a><a href="#ads">Advertise</a><a href="#plans">Plans</a><a href="#economy">Market</a><a href="#cards">Cards</a><a href="#search">Search</a><a href="#integrations">Integrations</a><a href="#workspace">Workspace</a><a href="#map">Network map</a><a href="#network">JEDI network</a></nav>
+ <button class="inst-btn" id="instBtn" hidden>⤓ Install app</button>
+ <button class="pm-btn" id="pmBtn" aria-expanded="false" aria-controls="pm">☰ JEDI portal</button>
+ <div class="acct-btns"><a href="#account" data-mode="login">Sign in</a><a class="reg" href="#account" data-mode="register">Register</a></div>
+</div></div>
+
+<nav class="pm" id="pm" aria-label="JEDI portal menu" hidden><div class="wrap" id="pmBody"></div></nav>
+
+<div class="ticker" aria-label="Notices"><div class="wrap"><div class="run" id="run"></div></div></div>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <p class="eyebrow">Goldfields · Western Australia · trades and services</p>
+  <h1>Get the job <em>done</em>. Get paid.</h1>
+  <p>Log a job, get matched with a local tradie, compare quotes and book the work. Trade businesses run their job board, bookings, timesheets and invoices in one place.</p>
+  <div class="cta">
+   <a class="btn hv" href="https://jeditek.net.au/#wan=trades" target="_blank" rel="noopener">Get me a tradie</a>
+   <a class="btn" href="https://jeditek.net.au/#wan=trades" target="_blank" rel="noopener">Log a job</a>
+   <a class="btn alt" href="#business">Run my trade business</a>
+  </div>
+ </div>
+ <article class="ticket" aria-label="Example job ticket">
+  <header><span>JOB TM-2611-0147</span><span>URGENT</span></header>
+  <dl class="tb">
+   <div class="trow"><dt>Trade</dt><dd>Plumber</dd></div>
+   <div class="trow"><dt>Job</dt><dd>Burst pipe under the laundry, water off at the meter</dd></div>
+   <div class="trow"><dt>Where</dt><dd>Boulder WA 6432</dd></div>
+   <div class="trow"><dt>Quote</dt><dd>2 received · lowest $340 inc GST</dd></div>
+   <div class="trow"><dt>Booked</dt><dd>Today, 2:30 pm</dd></div>
+  </dl>
+  <div class="pipe" aria-label="Job status: Booked">
+   <span class="done">Logged</span><span class="done">Quoted</span><span class="now">Booked</span><span>In progress</span><span>Complete</span><span>Invoiced</span><span>Closed</span>
+  </div>
+  <span class="stub" aria-hidden="true"></span>
+ </article>
+</div>
+
+<div class="tape" aria-hidden="true"><div class="wrap" id="tape"></div></div>
+
+
+<section id="account"><div class="wrap">
+ <div class="sh"><h2>Your TradesMate account</h2><p>One JEDI account signs you in to TradesMate, Culture Club, WONGI and the JEDI apps. Sign-in happens on JEDI Central Auth; this page never sees your password.</p></div>
+ <div class="acct">
+  <div class="authbox">
+   <div class="authtabs" role="tablist"><button role="tab" id="tabLogin" aria-selected="true" data-mode="login">Sign in</button><button role="tab" id="tabReg" aria-selected="false" data-mode="register">Register</button></div>
+   <div class="authbody">
+    <div class="signed" id="signedIn" hidden>✓ <span id="signedTxt">Signed in with JEDI Central Auth.</span> <a href="#account" id="signOut" style="margin-left:auto;color:inherit">Sign out</a></div>
+    <div id="regRoles" hidden>
+     <p class="eyebrow" style="margin:0 0 8px">I am joining as</p>
+     <div class="roles">
+      <label><input type="radio" name="role" value="customer" checked><span>Customer<small>Log jobs and get quotes</small></span></label>
+      <label><input type="radio" name="role" value="tradie"><span>Tradie<small>Quote and run jobs</small></span></label>
+      <label><input type="radio" name="role" value="business"><span>Trade business<small>Staff, bookings, invoices</small></span></label>
+      <label><input type="radio" name="role" value="student"><span>Student<small>Free access, ask the Council</small></span></label>
+      <label><input type="radio" name="role" value="advertiser"><span>Advertiser<small>Book ad bays</small></span></label>
+     </div>
+     <div id="tradeWrap" hidden style="margin-top:10px"><label class="eyebrow" for="regTrade">Your trade</label><select id="regTrade" style="margin-top:6px"></select></div>
+    </div>
+    <a class="jca" id="jcaBtn" href="https://auth.jeditek.net/"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5z" opacity=".25"/><path fill="currentColor" d="M10 7h6v2h-2v6a3 3 0 0 1-6 0h2a1 1 0 0 0 2 0V9h-2z"/></svg><span id="jcaTxt">Continue with JEDI Central Auth</span></a>
+    <div class="or">OR HAND OFF TO</div>
+    <div class="prov">
+     <a data-p="google" href="https://auth.jeditek.net/"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.3 5.7c4.3-4 7-9.9 7-17.2z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.3-5.7c-2.1 1.4-4.9 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Google</a>
+     <a data-p="microsoft" href="https://auth.jeditek.net/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M13 1h10v10H13z"/><path fill="#00A4EF" d="M1 13h10v10H1z"/><path fill="#FFB900" d="M13 13h10v10H13z"/></svg>Microsoft</a>
+     <a data-p="apple" href="https://auth.jeditek.net/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.4z"/></svg>Apple</a>
+     <a data-p="facebook" href="https://auth.jeditek.net/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M15.1 15.5l.5-3.5h-3.3V9.8c0-.9.5-1.9 1.9-1.9h1.5V5c0 0-1.4-.2-2.7-.2-2.8 0-4.6 1.7-4.6 4.7V12H5.3v3.5h3.1V24h3.9v-8.5h2.8z"/></svg>Facebook</a>
+     <a data-p="manus" href="https://auth.jeditek.net/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor" opacity=".9"/><path d="M6 17V7h2.2l3.8 5.4L15.800 7H18v10h-2.200v-6.200L12 16l-3.800-5.200V17z" fill="var(--panel)"/></svg>Manus</a>
+    </div>
+    <p class="note">Each button opens <b>auth.jeditek.net</b>, which signs you in with that provider and returns you here.</p>
+   </div>
+  </div>
+  <div>
+   <p class="eyebrow" style="margin:0 0 10px">Signs you in to these JEDI apps too</p>
+   <div class="apps" id="apps"></div>
+  </div>
+ </div>
+</div></section>
+
+
+<section id="plans" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>Plans and membership</h2><p>Customers and students use TradesMate free. Every paid plan comes with JEDI Master membership across the JEDI systems, on the one account from JEDI Central Auth.</p></div>
+ <div class="plans">
+  <div class="plan"><h3>Customer</h3><div class="pr">Free</div><ul><li>Log jobs and compare quotes</li><li>Book, sign off and pay your tradie</li></ul><a class="btn alt" href="#account" data-mode="register" data-role="customer">Join free</a></div>
+  <div class="plan"><h3>Student</h3><div class="pr">Free</div><ul><li>Free access to the learning portals</li><li>Ask questions of the High JEDI Council</li></ul><a class="btn alt" href="#account" data-mode="register" data-role="student">Join free</a><a class="btn alt" href="#" data-council>Ask the Council</a></div>
+  <div class="plan jm"><span class="jmtag">JEDI MASTER</span><h3>Tradie</h3><div class="pr">$60<small>PER MONTH</small></div><ul><li>30 days free to start, no card</li><li>Quote on jobs and run your booking sheet</li><li>Paying after the trial upgrades you to JEDI Master</li></ul><a class="btn hv" href="#account" data-mode="register" data-role="tradie">Start free trial</a></div>
+  <div class="plan jm"><span class="jmtag">JEDI MASTER</span><h3>Enterprise</h3><div class="pr">$100<small>PER MONTH</small></div><ul><li>For trade businesses: staff, bookings, estimates, invoices, timesheets</li><li>30 days free to start, no card</li><li>JEDI Master membership included</li></ul><a class="btn hv" href="#account" data-mode="register" data-role="business">Start free trial</a></div>
+ </div>
+ <p class="note" style="margin-top:12px">Paying happens inside your account at JEDI Central Auth, by card through Stripe, PayPal, direct deposit or PayID. Each method appears there once it has been switched on.</p>
+</div></section>
+
+<section id="integrations" style="padding-bottom:0"><div class="wrap">
+ <div class="sh"><h2>Integrations</h2><p>Everything TradesMate is wired to, with its current status. Status is checked live when this page is open on the JEDI site.</p></div>
+ <div class="integ">
+  <div class="ig"><b>JEDI Central Auth</b><span class="pill2 wait" id="igAuth">Checking</span><p>One account for every JEDI portal and app.</p><a href="https://auth.jeditek.net/" target="_blank" rel="noopener">auth.jeditek.net ↗</a></div>
+  <div class="ig"><b>Sign-in hand-offs</b><div class="provs" id="igProv"><span>Google</span><span>Microsoft</span><span>Apple</span><span>Facebook</span><span>Manus</span></div><p id="igProvTxt">Each one switches on when its keys are added on the auth server.</p><a href="#account">Sign in or register ↑</a></div>
+  <div class="ig"><b>Connection relay</b><span class="pill2 wait" id="igRelay">Checking</span><p>Links devices and Arc.Nhead nodes across the JEDI network.</p><a href="https://jeditek.net.au/connection/" target="_blank" rel="noopener">jeditek.net.au/connection ↗</a></div>
+  <div class="ig"><b>JEDI WAN button</b><span class="pill2 live">Live</span><p>The ⚔ JEDI WAN button on this site opens any JEDI module in place.</p><a href="https://jeditek.net.au/integrate/" target="_blank" rel="noopener">Add it to your site ↗</a></div>
+  <div class="ig"><b>TradesMate Enterprise</b><span class="pill2 live">Live</span><p>Job board, bookings, estimates, invoices and timesheets in Culture Club.</p><a href="https://jeditek.net.au/#wan=trades" target="_blank" rel="noopener">Open TradesMate Enterprise ↗</a></div>
+  <div class="ig"><b>FileMaker WebDirect</b><span class="pill2 live">Live</span><p>The original TradesMate ENT and MindProbe databases.</p><a href="https://iskooledu.jeditek.com.au/fmi/webd/JEDI-Build-%3ETradesMate_ENT" target="_blank" rel="noopener">Open on WebDirect ↗</a></div>
+  <div class="ig"><b>Manus portals</b><div class="provs"><span class="on">Lock On Target</span><span class="on">Bridge</span><span class="on">Opps</span><span>Tag-At offline</span></div><p>Single sign-on links are in the account section. Each portal still needs its own sign-in hook.</p><a href="#account">See the four apps ↑</a></div>
+  <div class="ig"><b>Michael Arch-Net</b><span class="pill2 live">On this page</span><p>The JEDI guide. Ask about jobs, quotes, accounts or any JEDI system.</p><a href="#" id="igMk">Ask Michael</a></div>
+ </div>
+</div></section>
+
+<section id="workspace"><div class="wrap">
+ <div class="sh"><h2>Workspace</h2><p>What you work with once you are signed in. Until then these are previews with example data.</p></div>
+ <div class="ws">
+  <div class="ws-tabs" role="tablist" id="wsTabs"></div>
+  <div class="ws-lock"><b class="out">PREVIEW</b><b class="in">SIGNED IN</b><span class="out">Example data. Sign in to work with your own jobs, bookings and invoices.</span><span class="in">You are signed in. Open the live module to work with your own records.</span><a class="btn hv out" href="#account" data-mode="login">Sign in</a><a class="btn alt out" href="#account" data-mode="register">Register</a><a class="btn hv in" id="wsOpen" href="https://jeditek.net.au/#wan=trades" target="_blank" rel="noopener">Open live module</a></div>
+  <div class="ws-body" id="wsBody" role="tabpanel" tabindex="0"></div>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="sh"><h2>How it works</h2><p>The same steps every job goes through on the TradesMate job board.</p></div>
+ <div class="steps">
+  <div class="step"><small>STEP 1</small><b>Log the job</b><p>Say what needs doing, where, and how urgent it is. Add photos if you have them.</p></div>
+  <div class="step"><small>STEP 2</small><b>Get quotes</b><p>Matched tradies quote on the job. Compare price, availability and past work.</p></div>
+  <div class="step"><small>STEP 3</small><b>Book it in</b><p>Pick a quote and a time. The job lands on the tradie's booking sheet.</p></div>
+  <div class="step"><small>STEP 4</small><b>Sign off and pay</b><p>Approve the finished work, get the invoice, pay, and rank the job.</p></div>
+ </div>
+</div></section>
+
+<section id="trades" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>Find a tradie</h2><p>Twenty-two trades on the TradesMate register. Pick one to open TradesMate Enterprise.</p></div>
+ <div class="trades" id="tradelist"></div>
+</div></section>
+
+<div class="tape" aria-hidden="true"><div class="wrap" id="tape2"></div></div>
+
+<section id="ads"><div class="wrap">
+ <div class="sh"><h2>Ad bays</h2><p>Featured spots across the JEDI network. Open bays are available to local trade and service businesses.</p></div>
+ <div class="bays">
+  <a class="ad big" href="https://jeditek.net.au/" target="_blank" rel="noopener"><span class="tag">Featured · JEDI network</span><h3>Culture Club Enterprise</h3><p>SchoolZone, MediVac One, TradesMate Enterprise, Marks Book and the Arcade in one command deck.</p><span class="go">jeditek.net.au ↗</span></a>
+  <a class="ad big" href="https://jeditek.net.au/wongi/" target="_blank" rel="noopener"><span class="tag">Featured · Command center</span><h3>WONGI Gateway</h3><p>Phone-Jack SMS, Coms Tower, the iSkooledU Command Center and WONGI Web, side by side.</p><span class="go">wongi.com.au ↗</span></a>
+  <a class="ad" href="https://jeditek.net.au/#wan=zone" target="_blank" rel="noopener"><span class="tag">Education</span><h3>SchoolZone</h3><p>TeacherZone, StudentZone and ParentZone for schools and home schools.</p><span class="go">Open SchoolZone ↗</span></a>
+  <a class="ad" href="https://jeditek.net.au/#wan=medi" target="_blank" rel="noopener"><span class="tag">Health &amp; safety</span><h3>MediVac One</h3><p>Incident, first-aid and evacuation records for sites and schools.</p><span class="go">Open MediVac ↗</span></a>
+  <a class="ad open" href="#advertise"><span class="tag">Open bay · your business</span><h3>Your trade here</h3><p>Put your business in front of locals who are logging jobs right now.</p><span class="go">Book this bay ↓</span></a>
+ </div>
+</div></section>
+
+<section id="business" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>For trade businesses</h2><p>TradesMate Enterprise, rebuilt from the TradesMate ENT and MindProbe FileMaker files.</p></div>
+ <div class="biz">
+  <ul>
+   <li><b>01</b><span>Job board with priorities and status</span></li>
+   <li><b>02</b><span>Weekly booking sheet and calendar</span></li>
+   <li><b>03</b><span>Projects with cost sheets</span></li>
+   <li><b>04</b><span>Estimates that turn into invoices</span></li>
+   <li><b>05</b><span>Payments due and receipts</span></li>
+   <li><b>06</b><span>Timesheets for every worker</span></li>
+   <li><b>07</b><span>Stock take and equipment hire</span></li>
+   <li><b>08</b><span>Mind Probe reports: revenue by trade</span></li>
+  </ul>
+  <div>
+   <div class="board" role="region" aria-label="Example job board" tabindex="0">
+    <table><thead><tr><th>Job</th><th>Trade</th><th>Priority</th><th>Status</th><th>Quote</th></tr></thead>
+    <tbody>
+     <tr><td class="n">TM-0147</td><td>Plumber</td><td>Urgent</td><td><span class="st u">Booked</span></td><td class="n">$340</td></tr>
+     <tr><td class="n">TM-0146</td><td>Electrician</td><td>High</td><td><span class="st b">In progress</span></td><td class="n">$1,180</td></tr>
+     <tr><td class="n">TM-0143</td><td>Air-con &amp; refrigeration</td><td>Medium</td><td><span class="st q">Quoted</span></td><td class="n">$2,450</td></tr>
+     <tr><td class="n">TM-0139</td><td>Fencer</td><td>Low</td><td><span class="st c">Invoiced</span></td><td class="n">$3,920</td></tr>
+    </tbody></table>
+    <p class="cap">Example jobs, shown to illustrate the job board.</p>
+   </div>
+   <div class="cta" style="margin-top:14px"><a class="btn" href="https://jeditek.net.au/#wan=trades" target="_blank" rel="noopener">Open TradesMate Enterprise</a><a class="btn alt" href="https://iskooledu.jeditek.com.au/fmi/webd/JEDI-Build-%3ETradesMate_ENT" target="_blank" rel="noopener">FileMaker WebDirect version</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="advertise" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>Advertise with TradesMate</h2><p>Three bay sizes. Fill in the form to prepare your booking request, then copy it to send.</p></div>
+ <div class="adv">
+  <div class="rate">
+   <div><b>Ticker line</b><span>1 line</span><small>Your business in the scrolling notice bar on every page.</small></div>
+   <div><b>Standard bay</b><span>1/3 width</span><small>Name, one line about your trade, and a link to your site or phone.</small></div>
+   <div><b>Featured bay</b><span>1/2 width</span><small>Top row placement beside the JEDI network features.</small></div>
+   <p class="note">Rates are on request. Bays run by the month.</p>
+  </div>
+  <form class="enq" id="enq">
+   <div class="two"><div><label for="eBiz">Business name</label><input id="eBiz" required placeholder="Kalgoorlie Pipe &amp; Drain"></div><div><label for="eTrade">Trade</label><select id="eTrade"></select></div></div>
+   <div class="two"><div><label for="eBay">Bay</label><select id="eBay"><option>Ticker line</option><option selected>Standard bay</option><option>Featured bay</option></select></div><div><label for="eMonths">Months</label><input id="eMonths" type="number" min="1" max="12" value="3" inputmode="numeric"></div></div>
+   <div class="two"><div><label for="ePhone">Phone</label><input id="ePhone" inputmode="tel" placeholder="04xx xxx xxx"></div><div><label for="eWeb">Website</label><input id="eWeb" placeholder="yourbusiness.com.au"></div></div>
+   <div><label for="eLine">Your one-line ad</label><input id="eLine" maxlength="90" placeholder="Same-day blocked drains across Kalgoorlie-Boulder"></div>
+   <div class="cta"><button class="btn hv" type="submit">Prepare booking request</button><button class="btn alt" type="button" id="eCopy">Copy request</button></div>
+   <pre id="enqOut" aria-live="polite">Your booking request will appear here.</pre>
+   <p class="note">Send the copied request through the TradesMate quote form in Culture Club, or to J.E.D.iTech directly.</p>
+  </form>
+ </div>
+</div></section>
+
+
+<section id="economy" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>TradesMate Economy</h2><p>The market board. Any account can advertise any product, service, hire or job, with a picture. Every listing is also a JEDI Battle Card.</p></div>
+ <div class="mkt">
+  <div><p class="eyebrow" style="margin:0 0 10px">On the board · <span id="mkCount"></span></p><div class="mtb"><label for="mkQ2" style="position:absolute;left:-9999px">Filter listings</label><input id="mkQ2" type="search" placeholder="Filter: drill, kind:hire, date:today…" autocomplete="off"><label for="mkS" style="position:absolute;left:-9999px">Sort by</label><select id="mkS"><option value="new">Newest first</option><option value="name">Sort by name</option><option value="kind">Group by kind</option><option value="power">Sort by Power</option></select><div class="mvb" role="group" aria-label="View"><button type="button" data-mv="icons" title="Cards (Alt+2)">Cards</button><button type="button" data-mv="list" title="List (Alt+3)">List</button><button type="button" data-mv="details" title="Details (Alt+4)">Details</button></div></div><div class="lst" id="mkList"></div></div>
+  <form class="enq" id="mkForm">
+   <div><label for="mkT">What are you advertising</label><input id="mkT" required maxlength="40" placeholder="Makita drill set"></div>
+   <div class="two"><div><label for="mkK">Kind</label><select id="mkK"><option>Product</option><option>Service</option><option>Hire</option><option>Tools</option><option>Vehicle</option><option>Job</option><option>Other</option></select></div><div><label for="mkP">Price</label><input id="mkP" maxlength="24" placeholder="$120 or best offer"></div></div>
+   <div class="two"><div><label for="mkW">Where</label><input id="mkW" maxlength="30" placeholder="Kalgoorlie"></div><div><label for="mkC">Contact</label><input id="mkC" maxlength="40" placeholder="Phone or website"></div></div>
+   <div><label for="mkL">One line about it</label><input id="mkL" maxlength="90" placeholder="Two batteries, charger and case, light use"></div>
+   <div><label for="mkPic">Picture</label><input id="mkPic" type="file" accept="image/*"></div>
+   <div class="cta"><button class="btn hv" type="submit">Post listing</button></div>
+   <p class="note" id="mkNote" aria-live="polite">Signed in, your listings are saved to your JEDI account. Not signed in, they stay on this device.</p>
+  </form>
+ </div>
+</div></section>
+
+<section id="cards" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>JEDI Battle Cards</h2><p>Six cards each, dealt from the 22 trades and your own listings. Pick the stat you think beats Michael's card. Take all twelve to win.</p></div>
+ <div class="score"><span>You <b id="bcMe">0</b></span><span>Michael <b id="bcMk">0</b></span><span>Decks won <b id="bcWins">0</b></span><button class="btn alt" type="button" id="bcNew" style="padding:9px 13px;font-size:13.5px;margin-left:auto">New game</button></div>
+ <div class="arena" id="bcArena"></div>
+ <p id="bcMsg" aria-live="polite"></p>
+</div></section>
+
+<section id="search" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>Search everything</h2><p>One box. Search every JEDI portal, this page, the market and the trades register at once, or hand the same words to a web search engine.</p></div>
+ <div class="srch">
+  <form id="sForm" role="search"><label for="sQ" style="position:absolute;left:-9999px">Search</label><input id="sQ" type="search" placeholder="plumber, fleet, invoices…" autocomplete="off"><button class="btn hv" type="submit">Search</button></form>
+  <div class="srch-t" role="tablist" id="sTabs"></div>
+  <div class="srch-b" id="sBody" role="tabpanel"></div>
+ </div>
+</div></section>
+
+<section id="ops" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>Operations list</h2><p>Every TradesMate operation, what to say to Michael, and the Python Hitch script it runs. Tick several and run them as one batch. Star any to pin it to Quick access.</p></div>
+ <div class="opbar">
+  <label for="opF" style="position:absolute;left:-9999px">Filter operations</label><input id="opF" type="search" placeholder="Filter: beacons, viewer, kind:batch…" autocomplete="off">
+  <label class="opg"><input type="checkbox" id="opG" checked> Group by type</label>
+  <button class="btn hv" type="button" id="opRun" disabled>Run batch (0)</button>
+  <button class="btn alt" type="button" id="opCopy">Copy script</button>
+  <button class="btn alt" type="button" id="opNone">Clear ticks</button>
+ </div>
+ <div class="board" role="region" aria-label="Operations" tabindex="0"><table class="ops" id="opT"></table></div>
+ <p class="note" id="opNote" aria-live="polite" style="margin-top:8px">Keyboard: <b>/</b> search · <b>Alt+M</b> Michael · <b>Alt+T</b> terminal · <b>Alt+N</b> navigation · <b>Alt+P</b> profile · <b>Alt+O</b> this list · <b>Alt+2/3/4</b> market views · <b>Alt+←/→</b> viewer back and forward · <b>Alt+↑</b> top of page · middle-click a portal for a new viewer tab. In the terminal, separate commands with a semicolon to run them as a batch.</p>
+</div></section>
+
+<section id="questions" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>Common questions</h2><p>TradesMate for customers, tradies and small trade businesses.</p></div>
+ <div class="faq">
+  <details open><summary>What is TradesMate?</summary><p>TradesMate is a trading post for trade work. Customers post the job they need done, local tradies quote on it, and the work is booked, signed off and invoiced in one place.</p></details>
+  <details><summary>Which trades can I find?</summary><p>There are 22 trades on the register, including builders, carpenters, electricians, plumbers, gas fitters, painters, roofers, tilers, fencers, landscapers, air-conditioning and solar installers, cleaners and pest control.</p></details>
+  <details><summary>How does a tradie or trade business use it?</summary><p>Register as a tradie or trade business, then run your job board, weekly booking sheet, estimates, invoices, timesheets and stock from TradesMate Enterprise. It is small business management built around trade jobs.</p></details>
+  <details><summary>Can I install TradesMate like an app?</summary><p>Yes. Press Install app at the top of the page on a phone, tablet or computer. It then opens in its own window from your home screen, without the browser address bar.</p></details>
+  <details><summary>How do I advertise my business?</summary><p>Book a ticker line, a standard bay or a featured bay by the month using the advertising form. Rates are on request.</p></details>
+  <details><summary>Do I need a separate login for each JEDI system?</summary><p>No. One JEDI account from JEDI Central Auth signs you in to TradesMate and the other JEDI portals.</p></details>
+ </div>
+</div></section>
+
+<section id="map" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>Network map</h2><p>How the JEDI infrastructure fits together, from the people using it down to the databases. Every sign-in, registration and payment passes through JEDI Central Auth.</p></div>
+ <div class="tiers">
+  <div class="tier"><h3>People<small>WHO CONNECTS</small></h3><div class="nodes">
+   <span class="node">Customers<small>free</small></span><span class="node">Students<small>free · High JEDI Council</small></span><span class="node">Tradies<small>JEDI Master when paid</small></span><span class="node">Trade businesses<small>Enterprise</small></span><span class="node">Alpha Bravo Network<small>VPN clients</small></span></div></div>
+  <div class="tier"><h3>Gateways<small>BEACONS AND RELAYS</small></h3><div class="nodes">
+   <a class="node" href="https://bro.jeditek.net/wongi/" target="_blank" rel="noopener">Wongi VPN Browser<small>bro.jeditek.net/wongi</small></a><a class="node" href="https://fleet.jeditek.net/fleet/" target="_blank" rel="noopener">Homing beacons<small>fleet.jeditek.net/fleet</small></a><a class="node" href="https://claude.ai/artifact/4GaELri7ia1DDrHU3md7ej" target="_blank" rel="noopener">Relay tricorders<small>JEDI Fleet Companion</small></a><a class="node" href="https://jedi-command.manus.space" target="_blank" rel="noopener">Command chair<small>jedi-command.manus.space</small></a><a class="node" href="https://jeditek.net.au/connection/" target="_blank" rel="noopener">Connection relay<small>jeditek.net.au/connection</small></a><a class="node" href="https://jeditek.net.au/integrate/" target="_blank" rel="noopener">JEDI WAN button<small>jeditek.net.au/integrate</small></a></div></div>
+  <div class="tier"><h3>JEDI Central Auth<small>SIGN-IN · REGISTRATION · PAYMENTS</small></h3><div class="nodes">
+   <a class="node core" href="https://auth.jeditek.net/" target="_blank" rel="noopener">auth.jeditek.net<small>primary</small></a><span class="node plan-n">auth.jeditek.com.au<small>second address · planned</small></span><a class="node" href="https://jedi-central-auth.manus.space" target="_blank" rel="noopener">jedi-central-auth.manus.space<small>Manus app</small></a><span class="node">Hand-offs<small>Google · Microsoft · Apple · Facebook · Manus</small></span><span class="node">Billing<small>Stripe · PayPal · direct deposit · PayID</small></span><span class="node">Membership<small>JEDI Master on every paid plan</small></span></div></div>
+  <div class="tier"><h3>Apps<small>WHAT YOU SIGN IN TO</small></h3><div class="nodes">
+   <a class="node core" href="#top">TradesMate<small>this page</small></a><a class="node" href="https://jeditek.net.au/" target="_blank" rel="noopener">Culture Club Enterprise<small>jeditek.net.au</small></a><a class="node" href="https://jeditek.net.au/app/" target="_blank" rel="noopener">Culture Club app<small>jeditek.net.au/app</small></a><a class="node" href="https://jeditek.net/" target="_blank" rel="noopener">JEDITek.net<small>jeditek.net</small></a><a class="node" href="https://jeditek.com.au/" target="_blank" rel="noopener">J.E.D.iTech<small>jeditek.com.au</small></a><a class="node" href="https://fleet.jeditek.net/" target="_blank" rel="noopener">Fleet home<small>fleet.jeditek.net</small></a><a class="node" href="https://jeditek.net.au/wongi/" target="_blank" rel="noopener">WONGI Gateway<small>wongi.com.au</small></a><a class="node" href="https://fleet.jeditek.net/fleet/" target="_blank" rel="noopener">JEDI Fleet<small>fleet.jeditek.net/fleet</small></a><a class="node" href="https://jedi-opps.manus.space" target="_blank" rel="noopener">JEDI Opps<small>jedi-opps.manus.space</small></a><a class="node" href="https://jedi-bridge.manus.space" target="_blank" rel="noopener">JEDI Bridge<small>jedi-bridge.manus.space</small></a><a class="node" href="https://lock-on-target-jeditek.manus.space" target="_blank" rel="noopener">Lock On Target<small>lock-on-target-jeditek.manus.space</small></a><a class="node" href="https://jedi-tag-at.manus.space" target="_blank" rel="noopener">JEDI Tag-At<small>God Mode</small></a><a class="node" href="https://jedi-eko.manus.space" target="_blank" rel="noopener">JEDI Ecosystem<small>jedi-eko.manus.space</small></a></div></div>
+  <div class="tier"><h3>Data<small>WHERE RECORDS LIVE</small></h3><div class="nodes">
+   <a class="node" href="https://iskooledu.jeditek.com.au/fmi/webd" target="_blank" rel="noopener">FileMaker WebDirect<small>iskooledu.jeditek.com.au/fmi/webd</small></a><a class="node" href="https://iskooledu.fmcloud.fm/fmi/webd" target="_blank" rel="noopener">FileMaker Cloud<small>iskooledu.fmcloud.fm/fmi/webd</small></a><a class="node" href="https://jeditek.net.au/wongi/#open=isu" target="_blank" rel="noopener">iSkooledU databases<small>59 published</small></a></div></div>
+ </div>
+ <div class="kpis" aria-label="Service targets for JEDI Central Auth">
+  <div><b>99.9%</b><span>uptime target</span></div><div><b>&lt; 500 ms</b><span>sign-in response target</span></div><div><b>&lt; 1%</b><span>failed sign-ins target</span></div><div><b>100%</b><span>audit log target</span></div>
+ </div>
+ <p class="note" style="margin-top:8px">These are the service targets set for JEDI Central Auth, not measured results. For live checks, open the Python Hitch terminal and run <b>hitch.status()</b> or <b>hitch.beacons()</b>.</p>
+</div></section>
+
+<div class="tape" aria-hidden="true"><div class="wrap" id="tape3"></div></div>
+
+<section id="network"><div class="wrap">
+ <div class="sh"><h2>JEDI network</h2><p>Every JEDI system page, the FileMaker databases behind TradesMate, and the J.E.D.iTech Claude artifacts.</p></div>
+ <div class="net">
+  <div><h3>JEDI systems</h3><ul>
+   <li><a href="https://jeditek.net.au/" target="_blank" rel="noopener"><b>Culture Club Enterprise</b><small>jeditek.net.au</small></a></li>
+   <li><a href="https://jeditek.net.au/#wan=trades" target="_blank" rel="noopener"><b>TradesMate Enterprise</b><small>jeditek.net.au · trades module</small></a></li>
+   <li><a href="https://jeditek.net.au/wongi/" target="_blank" rel="noopener"><b>WONGI Gateway</b><small>wongi.com.au · jeditek.net.au/wongi</small></a></li>
+   <li><a href="https://jeditek.net.au/#wan=zone" target="_blank" rel="noopener"><b>SchoolZone</b><small>TeacherZone · StudentZone · ParentZone</small></a></li>
+   <li><a href="https://jeditek.net.au/#wan=medi" target="_blank" rel="noopener"><b>MediVac One</b><small>jeditek.net.au · medivac module</small></a></li>
+   <li><a href="https://jeditek.net.au/integrate/" target="_blank" rel="noopener"><b>JEDI WAN connector</b><small>add the JEDI button to any site</small></a></li>
+   <li><a href="https://www.jeditek.com.au" target="_blank" rel="noopener"><b>JediTek · App Hitcher</b><small>jeditek.com.au</small></a></li>
+   <li><a href="https://jeditek.org" target="_blank" rel="noopener"><b>JediTek.org</b><small>jeditek.org</small></a></li>
+   <li><a href="https://schoolzone.pro" target="_blank" rel="noopener"><b>SchoolZone Pro</b><small>schoolzone.pro</small></a></li>
+  </ul></div>
+  <div><h3>Command portals</h3><ul>
+   <li><a href="https://jedi-command.manus.space" target="_blank" rel="noopener"><b>JEDI Command</b><small>jedi-command.manus.space</small></a></li>
+   <li><a href="https://jedi-c-c-m-j-m-c-c.manus.space" target="_blank" rel="noopener"><b>JEDI C-C-M-J-M-C-C</b><small>jedi-c-c-m-j-m-c-c.manus.space</small></a></li>
+   <li><a href="https://lock-on-target-jeditek.manus.space" target="_blank" rel="noopener"><b>Lock On Target</b><small>lock-on-target-jeditek.manus.space</small></a></li>
+   <li><a href="https://falcon.manus.space" target="_blank" rel="noopener"><b>Falcon</b><small>falcon.manus.space</small></a></li>
+   <li><a href="https://jedi-wongi.manus.space" target="_blank" rel="noopener"><b>JEDI Wongi</b><small>jedi-wongi.manus.space</small></a></li>
+   <li><a href="https://jeditek-wongi.manus.space" target="_blank" rel="noopener"><b>JediTek Wongi</b><small>jeditek-wongi.manus.space</small></a></li>
+   <li><a href="https://death-star.vip" target="_blank" rel="noopener"><b>Death Star</b><small>death-star.vip</small></a></li>
+  </ul>
+  <h3 style="margin-top:22px">TradesMate databases</h3><ul>
+   <li><a href="https://iskooledu.jeditek.com.au/fmi/webd/JEDI-Build-%3ETradesMate_ENT" target="_blank" rel="noopener"><b>JEDI-Build TradesMate ENT</b><small>FileMaker WebDirect</small></a></li>
+   <li><a href="https://iskooledu.jeditek.com.au/fmi/webd/ISU-MindProbe_TradesMate" target="_blank" rel="noopener"><b>MindProbe TradesMate</b><small>FileMaker WebDirect</small></a></li>
+   <li><a href="https://iskooledu.jeditek.com.au/fmi/webd/TheSchoolZone_ENT" target="_blank" rel="noopener"><b>TheSchoolZone ENT</b><small>FileMaker WebDirect</small></a></li>
+   <li><a href="https://iskooledu.jeditek.com.au/fmi/webd/Enterprise_L1_Star-Fleet_Academy" target="_blank" rel="noopener"><b>Enterprise L1 Star-Fleet Academy</b><small>FileMaker WebDirect</small></a></li>
+  </ul></div>
+  <div><h3>Claude artifacts</h3><ul>
+   <li><a href="https://claude.ai/artifact/NzmuWa4QeG6CgdBeZLxvST" target="_blank" rel="noopener"><b>JediTek.net Project Management</b><small>claude.ai artifact</small></a></li>
+   <li><a href="https://claude.ai/artifact/DgYJscQtMKyzsfpaPq4Per" target="_blank" rel="noopener"><b>JEDI Fleet Companion</b><small>claude.ai artifact</small></a></li>
+   <li><a href="https://claude.ai/artifact/5JqE5QNBXPrpZW1spBsN8F" target="_blank" rel="noopener"><b>JediTek · App Hitcher</b><small>claude.ai artifact</small></a></li>
+   <li><a href="https://claude.ai/artifact/5SMJUNoeJhc3WCoqgN9xKF" target="_blank" rel="noopener"><b>App Hitcher Landing Bay</b><small>claude.ai artifact</small></a></li>
+   <li><a href="https://claude.ai/artifact/Dodwr5emtB7MphZ1EURXVH" target="_blank" rel="noopener"><b>Culture Club Enterprise</b><small>claude.ai artifact</small></a></li>
+   <li><a href="https://claude.ai/artifact/KKCbxGMc9TwiWnMWc5keWY" target="_blank" rel="noopener"><b>JEDI MainFrame</b><small>claude.ai artifact</small></a></li>
+   <li><a href="https://claude.ai/artifact/96V95Wpi6wkbNXHBdfJT7m" target="_blank" rel="noopener"><b>Orazi Engine · Unified Platform v11</b><small>claude.ai artifact</small></a></li>
+   <li><a href="https://claude.ai/artifact/3VwW6rk6F53fxBCXX1U1B6" target="_blank" rel="noopener"><b>Orazi Theory Interactive</b><small>claude.ai artifact</small></a></li>
+   <li><a href="https://claude.ai/artifact/PS9x1sRoHsQq6qgvVYQLvb" target="_blank" rel="noopener"><b>Orazi Saga Michael</b><small>claude.ai artifact</small></a></li>
+   <li><a href="https://claude.ai/artifact/DQXrkARyFDA6w1VZgNKLMf" target="_blank" rel="noopener"><b>Goldfields NeuroSwim Explorer</b><small>claude.ai artifact</small></a></li>
+  </ul><p class="note" style="margin-top:8px">Claude artifacts open for their owner and anyone they have been shared with.</p></div>
+ </div>
+</div></section>
+</main>
+
+
+<aside class="inst" id="inst" hidden aria-label="Install TradesMate">
+ <span class="ic" aria-hidden="true">T</span><b>Install TradesMate</b><button class="x" id="instX" aria-label="Close">✕</button>
+ <p id="instP">Opens in its own window from your home screen, with no browser address bar.</p>
+ <ol id="instIos" hidden><li>Tap the Share button in Safari.</li><li>Choose <b style="font:inherit;font-weight:600;text-transform:none">Add to Home Screen</b>.</li><li>Tap Add.</li></ol>
+ <div class="row"><button class="btn hv" id="instGo">Install</button><button class="btn alt" id="instLater">Not now</button></div>
+</aside>
+
+<button class="mk-fab" id="mkFab" aria-expanded="false" aria-controls="mk"><i aria-hidden="true"></i><span>Ask Michael Arch-Net</span><span aria-hidden="true" style="display:inline">🛰</span></button>
+<aside class="mk" id="mk" hidden aria-label="Michael Arch-Net guide">
+ <header><div style="flex:1"><b>Michael Arch-Net</b><small>JEDI guide · answers from the TradesMate and JEDI knowledge base</small></div><button id="mkX" aria-label="Close Michael">✕</button></header>
+ <div class="mk-log" id="mkLog" aria-live="polite"></div>
+ <div class="mk-q" id="mkQ"></div>
+ <form id="mkF"><label for="mkI" style="position:absolute;left:-9999px">Ask Michael</label><input id="mkI" placeholder="Ask about jobs, quotes, sign-in…" autocomplete="off"><button>Ask</button></form>
+</aside>
+
+
+<footer><div class="wrap">
+ <span>TradesMate is part of the J.E.D.iTech network · Junction, Education, Directory Integration.</span>
+ <small>J.E.D.iTech Pty Ltd · © SMPO · We acknowledge the Traditional Owners of the Goldfields and pay our respects to Elders past and present.</small>
+</div></footer>
+
+<script>
+(function(){
+ var TRADES=['Builder','Carpenter','Electrician','Plumber','Gas fitter','Painter','Roofer','Tiler','Plasterer','Bricklayer','Concreter','Landscaper','Fencer','Glazier','Air-con & refrigeration','Solar installer','Cabinet maker','Handyman','Cleaner','Pest control','Architect','Engineer'];
+ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ document.getElementById('tradelist').innerHTML=TRADES.map(function(t){return '<a href="https://jeditek.net.au/#wan=trades" target="_blank" rel="noopener">'+esc(t)+'</a>'}).join('');
+ document.getElementById('eTrade').innerHTML=TRADES.map(function(t){return '<option>'+esc(t)+'</option>'}).join('');
+ var notes=[['Get me a tradie: 22 trades on the register','https://jeditek.net.au/#wan=trades'],['WONGI Gateway is live at wongi.com.au','https://jeditek.net.au/wongi/'],['SchoolZone: TeacherZone, StudentZone and ParentZone','https://jeditek.net.au/#wan=zone'],['Ad bays open for local trade businesses','#advertise'],['Add the JEDI button to your own site','https://jeditek.net.au/integrate/'],['MediVac One: site first-aid and incident records','https://jeditek.net.au/#wan=medi']];
+ var line=notes.map(function(n){return '<a href="'+n[1]+'"'+(n[1][0]==='#'?'':' target="_blank" rel="noopener"')+'>▲ '+esc(n[0])+'</a>'}).join('');
+ document.getElementById('run').innerHTML=line+line;
+ ['tape','tape2','tape3'].forEach(function(id){var h='';for(var i=0;i<40;i++)h+='<span>'+(i*10)+'</span>';document.getElementById(id).innerHTML=h});
+
+ /* JEDI Central Auth handoff: the provider and the account type travel to auth.jeditek.net; credentials never touch this page */
+ var AUTH='https://auth.jeditek.net',CLIENT='tradesmate';
+ var here=function(){try{return location.origin&&location.origin!=='null'?location.origin+location.pathname:'https://jeditek.net.au/tradesmate/'}catch(e){return 'https://jeditek.net.au/tradesmate/'}};
+ var mode='login';
+ function authURL(provider,client,ret){var q={client_id:client||CLIENT,response_type:'code',redirect_uri:ret||here(),mode:mode,scope:'openid profile email'};if(provider)q.provider=provider;
+  if(mode==='register'){var r=document.querySelector('input[name=role]:checked');q.account_type=r?r.value:'customer';if(q.account_type==='tradie'||q.account_type==='business')q.trade=document.getElementById('regTrade').value}
+  return AUTH+'/'+(mode==='register'?'register':'authorize')+'?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&')}
+ function paint(){document.getElementById('tabLogin').setAttribute('aria-selected',mode==='login');document.getElementById('tabReg').setAttribute('aria-selected',mode==='register');
+  document.getElementById('regRoles').hidden=mode!=='register';document.getElementById('jcaTxt').textContent=mode==='register'?'Create my JEDI account':'Continue with JEDI Central Auth';
+  var r=document.querySelector('input[name=role]:checked');document.getElementById('tradeWrap').hidden=!(mode==='register'&&r&&(r.value==='tradie'||r.value==='business'));
+  document.getElementById('jcaBtn').href=authURL('');[].forEach.call(document.querySelectorAll('.prov a'),function(a){a.href=authURL(a.dataset.p)});
+  var m0=mode;mode='login';[].forEach.call(document.querySelectorAll('[data-sso]'),function(a){a.href=authURL('',a.dataset.sso,a.dataset.url)});mode=m0}
+ document.getElementById('regTrade').innerHTML=TRADES.map(function(t){return '<option>'+esc(t)+'</option>'}).join('');
+ [].forEach.call(document.querySelectorAll('[data-mode]'),function(b){b.addEventListener('click',function(){mode=b.dataset.mode;paint()})});
+ [].forEach.call(document.querySelectorAll('input[name=role]'),function(i){i.addEventListener('change',paint)});
+ document.getElementById('regTrade').addEventListener('change',paint);
+ var APPS=[['Lock On Target','lock-on-target','https://lock-on-target-jeditek.manus.space','JEDI command and targeting portal',true],['JEDI Tag-At','jedi-tag-at','https://jedi-tag-at.manus.space','Offline: the Manus site shows "Site Unavailable" until its billing is updated',false],['JEDI Bridge','jedi-bridge','https://jedi-bridge.manus.space','JEDI bridge portal',true],['JEDI Opps','jedi-opps','https://jedi-opps.manus.space','WONGI VPN Browser: secure cloud browser and file manager',true]];
+ document.getElementById('apps').innerHTML=APPS.map(function(a){return '<div class="app'+(a[4]?'':' off')+'"><b>'+esc(a[0])+'</b>'+(a[4]?'':'<span class="pill">OFFLINE</span>')+'<small>'+esc(a[3])+'</small><code>'+esc(a[2].replace('https://',''))+'</code><div class="acts"><a class="s" data-sso="'+a[1]+'" data-url="'+a[2]+'/" href="'+a[2]+'" target="_blank" rel="noopener">Sign in &amp; open</a><a href="'+a[2]+'" target="_blank" rel="noopener">Open</a></div></div>'}).join('');
+ /* returning from JEDI Central Auth */
+ try{var sp=new URLSearchParams(location.search),st=sessionStorage;var show=function(){var n=st.getItem('tm_name');document.getElementById('signedTxt').textContent=n?'Signed in as '+n+'.':'Signed in with JEDI Central Auth.';document.getElementById('signedIn').hidden=false;document.body.classList.add('signed')};
+  var code=sp.get('code');if(code){history.replaceState(null,'',location.pathname+'#account');
+   fetch(AUTH+'/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=authorization_code&client_id='+CLIENT+'&code='+encodeURIComponent(code)+'&redirect_uri='+encodeURIComponent(here())}).then(function(r){return r.json()}).then(function(j){if(j.access_token){st.setItem('tm_signed','1');st.setItem('tm_token',j.access_token);if(j.user&&j.user.name)st.setItem('tm_name',j.user.name);show()}}).catch(function(){})}
+  if(st.getItem('tm_signed')==='1')show()}catch(e){}
+ document.getElementById('signOut').addEventListener('click',function(){try{sessionStorage.removeItem('tm_signed');sessionStorage.removeItem('tm_token');sessionStorage.removeItem('tm_name')}catch(e){}document.getElementById('signedIn').hidden=true;document.body.classList.remove('signed')});
+ paint();
+
+ /* ---------- JEDI portal menu (categorised) ---------- */
+ var CC='https://jeditek.net.au/',WG=CC+'wongi/',AR='https://claude.ai/artifact/';
+ var PORTAL=[
+  ['Trades & business',[['TradesMate Enterprise',CC+'#wan=trades'],['Projects',CC+'#wan=projects'],['JEDI Council',CC+'#wan=crossover'],['App Hitcher','https://www.jeditek.com.au'],['TradesMate ENT','https://iskooledu.jeditek.com.au/fmi/webd/JEDI-Build-%3ETradesMate_ENT','WebDirect'],['MindProbe TradesMate','https://iskooledu.jeditek.com.au/fmi/webd/ISU-MindProbe_TradesMate','WebDirect']]],
+  ['Education',[['SchoolZone',CC+'#wan=zone'],['Teacher Desk',CC+'#wan=desk'],['Lesson Plan Present',CC+'#wan=lessons'],['Marks Book',CC+'#wan=marks'],['Dat Diary',CC+'#wan=diary'],['Arcade',CC+'#wan=arcade'],['SchoolZone Pro','https://schoolzone.pro']]],
+  ['Command & comms',[['WONGI Gateway',WG],['Command Center',WG+'#open=command'],['Coms Tower',WG+'#open=coms'],['Phone-Jack SMS',WG+'#open=phone'],['WONGI Web',WG+'#open=web'],['Michael Arch-Net',CC+'#wan=michael'],['Wongi Djäpana',CC+'#wan=djapana']]],
+  ['Health, safety & data',[['MediVac One',CC+'#wan=medi'],['iSkooledU databases',WG+'#open=isu'],['Files',CC+'#wan=files'],['Proc.Head cluster',CC+'#wan=cluster']]],
+  ['Command portals',[['JEDI Command','https://jedi-command.manus.space'],['JEDI C-C-M-J-M-C-C','https://jedi-c-c-m-j-m-c-c.manus.space'],['Lock On Target','https://lock-on-target-jeditek.manus.space'],['JEDI Bridge','https://jedi-bridge.manus.space'],['JEDI Opps','https://jedi-opps.manus.space'],['JEDI Tag-At','https://jedi-tag-at.manus.space','offline'],['Falcon','https://falcon.manus.space'],['JEDI Wongi','https://jedi-wongi.manus.space'],['Death Star','https://death-star.vip']]],
+  ['Account & integration',[['JEDI Central Auth','https://auth.jeditek.net/'],['JEDI WAN connector',CC+'integrate/'],['Connection relay',CC+'connection/'],['Culture Club home',CC],['JediTek.org','https://jeditek.org']]],
+  ['Claude artifacts',[['JediTek.net Project Management',AR+'NzmuWa4QeG6CgdBeZLxvST'],['JEDI Fleet Companion',AR+'DgYJscQtMKyzsfpaPq4Per'],['JediTek · App Hitcher',AR+'5JqE5QNBXPrpZW1spBsN8F'],['App Hitcher Landing Bay',AR+'5SMJUNoeJhc3WCoqgN9xKF'],['Culture Club Enterprise',AR+'Dodwr5emtB7MphZ1EURXVH'],['JEDI MainFrame',AR+'KKCbxGMc9TwiWnMWc5keWY']]],
+  ['Orazi & Goldfields',[['Orazi Engine v11',AR+'96V95Wpi6wkbNXHBdfJT7m'],['Orazi Theory Interactive',AR+'3VwW6rk6F53fxBCXX1U1B6'],['Orazi Saga Michael',AR+'PS9x1sRoHsQq6qgvVYQLvb'],['Goldfields NeuroSwim Explorer',AR+'DQXrkARyFDA6w1VZgNKLMf']]]];
+ PORTAL.splice(4,0,['Fleet & beacons',[['JEDI Fleet hub','https://fleet.jeditek.net/fleet/'],['Wongi VPN Browser','https://bro.jeditek.net/wongi/'],['Launch Bay','https://bro.jeditek.net/'],['JEDI Fleet',AR+'Q4EtMkWwoUr9ykxMjvpXhU'],['JEDI Fleet Companion',AR+'4GaELri7ia1DDrHU3md7ej'],['JEDI Ecosystem','https://jedi-eko.manus.space'],['Android beta opt-in','https://play.google.com/apps/testing/net.jeditek.ecosystem']]]);
+ document.getElementById('pmBody').innerHTML=PORTAL.map(function(c){return '<div><h3>'+esc(c[0])+'</h3>'+c[1].map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+(l[2]?'<small>'+esc(l[2])+'</small>':'')+'</a>'}).join('')+'</div>'}).join('');
+ var pmB=document.getElementById('pmBtn'),pm=document.getElementById('pm');pmB.addEventListener('click',function(){pm.hidden=!pm.hidden;pmB.setAttribute('aria-expanded',String(!pm.hidden))});
+ /* ---------- integration status ---------- */
+ function pill(id,cls,txt){var e=document.getElementById(id);e.className='pill2 '+cls;e.textContent=txt}
+ function chk(url,ok,bad){var done=false,t=setTimeout(function(){if(!done){done=true;bad()}},7000);try{fetch(url).then(function(r){return r.json()}).then(function(j){if(done)return;done=true;clearTimeout(t);j&&j.ok?ok(j):bad()}).catch(function(){if(done)return;done=true;clearTimeout(t);bad()})}catch(e){bad()}}
+ chk(AUTH+'/api/health',function(j){pill('igAuth','live','Live');if(j.providers){var on=0;[].forEach.call(document.querySelectorAll('#igProv span'),function(s){var k=s.textContent.toLowerCase();if(j.providers[k]){s.className='on';on++}});document.getElementById('igProvTxt').textContent=on?on+' of 5 switched on. JEDI accounts work now.':'None switched on yet. JEDI accounts work now.'}},function(){pill('igAuth','','Check on the live site')});
+ chk(CC+'connection/api.php?a=health',function(){pill('igRelay','live','Live')},function(){pill('igRelay','','Check on the live site')});
+ /* ---------- workspace previews (example data until signed in) ---------- */
+ var WS={'Job board':['trades','<table><thead><tr><th>Job</th><th>Client</th><th>Trade</th><th>Priority</th><th>Status</th><th>Quote</th></tr></thead><tbody><tr><td class="n">TM-0147</td><td>Example client A</td><td>Plumber</td><td>Urgent</td><td><span class="st u">Booked</span></td><td class="n">$340</td></tr><tr><td class="n">TM-0146</td><td>Example client B</td><td>Electrician</td><td>High</td><td><span class="st b">In progress</span></td><td class="n">$1,180</td></tr><tr><td class="n">TM-0143</td><td>Example client C</td><td>Air-con &amp; refrigeration</td><td>Medium</td><td><span class="st q">Quoted</span></td><td class="n">$2,450</td></tr><tr><td class="n">TM-0139</td><td>Example client D</td><td>Fencer</td><td>Low</td><td><span class="st c">Invoiced</span></td><td class="n">$3,920</td></tr><tr><td class="n">TM-0131</td><td>Example client E</td><td>Painter</td><td>Low</td><td><span class="st c">Closed</span></td><td class="n">$1,760</td></tr></tbody></table>'],
+  'Booking sheet':['trades','<div class="wk"><div class="h"></div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div><div class="h">7:00</div><div class="j">TM-0146 rewire</div><div class="j">TM-0146 rewire</div><div></div><div class="j">TM-0143 install</div><div></div><div class="h">10:00</div><div></div><div class="j">Site quote</div><div class="j">TM-0139 fence</div><div class="j">TM-0143 install</div><div class="j">Stock take</div><div class="h">2:30</div><div class="u">TM-0147 burst pipe</div><div></div><div class="j">TM-0139 fence</div><div></div><div class="j">Invoices</div></div>'],
+  'Estimates & invoices':['trades','<table><thead><tr><th>Number</th><th>Type</th><th>Job</th><th>Ex GST</th><th>GST</th><th>Total</th><th>Status</th></tr></thead><tbody><tr><td class="n">EST-0212</td><td>Estimate</td><td class="n">TM-0143</td><td class="n">$2,227.27</td><td class="n">$222.73</td><td class="n">$2,450.00</td><td><span class="st q">Sent</span></td></tr><tr><td class="n">INV-0398</td><td>Invoice</td><td class="n">TM-0139</td><td class="n">$3,563.64</td><td class="n">$356.36</td><td class="n">$3,920.00</td><td><span class="st u">Due in 7 days</span></td></tr><tr><td class="n">INV-0391</td><td>Invoice</td><td class="n">TM-0131</td><td class="n">$1,600.00</td><td class="n">$160.00</td><td class="n">$1,760.00</td><td><span class="st c">Paid</span></td></tr></tbody></table>'],
+  'Timesheets':['trades','<table><thead><tr><th>Worker</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Hours</th></tr></thead><tbody><tr><td>Example worker 1</td><td class="n">8.0</td><td class="n">8.0</td><td class="n">7.5</td><td class="n">8.0</td><td class="n">6.0</td><td class="n">37.5</td></tr><tr><td>Example worker 2</td><td class="n">7.5</td><td class="n">8.0</td><td class="n">8.0</td><td class="n">4.0</td><td class="n">8.0</td><td class="n">35.5</td></tr><tr><td>Example apprentice</td><td class="n">8.0</td><td class="n">0.0</td><td class="n">8.0</td><td class="n">8.0</td><td class="n">8.0</td><td class="n">32.0</td></tr></tbody></table>'],
+  'Mind Probe':['trades','<div class="hb" role="img" aria-label="Example revenue by trade: Electrical 18,400 dollars, Plumbing 12,950, Air-con 9,800, Fencing 7,840, Painting 5,280"><div><span>Electrical</span><i><u style="width:100%"></u></i><span>$18,400</span></div><div><span>Plumbing</span><i><u style="width:70%"></u></i><span>$12,950</span></div><div><span>Air-con</span><i><u style="width:53%"></u></i><span>$9,800</span></div><div><span>Fencing</span><i><u style="width:43%"></u></i><span>$7,840</span></div><div><span>Painting</span><i><u style="width:29%"></u></i><span>$5,280</span></div></div><p class="cap" style="padding-left:0">Example revenue by trade for one month.</p>'],
+  'SchoolZone':['zone','<table><thead><tr><th>Zone</th><th>Who it is for</th><th>What they see</th></tr></thead><tbody><tr><td>TeacherZone</td><td>Teachers and admin</td><td>Classes, rolls, assignments, marks, communication</td></tr><tr><td>StudentZone</td><td>Students</td><td>Diary, tasks, scores, questions for the SchoolZone Wizard</td></tr><tr><td>ParentZone</td><td>Parents</td><td>Attendance, reports, fees, BoardRoom chat with the school</td></tr></tbody></table>'],
+  'MediVac':['medi','<table><thead><tr><th>Record</th><th>Example</th><th>Status</th></tr></thead><tbody><tr><td>Incident</td><td>Minor cut, workshop bench</td><td><span class="st c">Treated on site</span></td></tr><tr><td>First-aid kit check</td><td>Ute 2</td><td><span class="st q">Restock due</span></td></tr><tr><td>Evacuation drill</td><td>Depot</td><td><span class="st b">Booked</span></td></tr></tbody></table>']};
+ var wsT=document.getElementById('wsTabs'),wsB=document.getElementById('wsBody'),wsCur=Object.keys(WS)[0];
+ function wsDraw(){wsT.innerHTML=Object.keys(WS).map(function(k){return '<button role="tab" aria-selected="'+(k===wsCur)+'" data-ws="'+esc(k)+'">'+esc(k)+'</button>'}).join('');wsB.innerHTML=WS[wsCur][1];document.getElementById('wsOpen').href=CC+'#wan='+WS[wsCur][0]}
+ wsT.addEventListener('click',function(e){var b=e.target.closest('[data-ws]');if(b){wsCur=b.dataset.ws;wsDraw()}});wsDraw();
+ /* ---------- Michael Arch-Net: scripted guide for this page ---------- */
+ var KB=[
+  [['job','log','book','tradie','hire','fix','repair','urgent'],'To log a job, press "Log a job" at the top. Say what needs doing, where, and how urgent it is. Matched tradies then quote, you pick one and book a time.','#how','How it works'],
+  [['quote','price','cost','estimate','cheap'],'Tradies quote on your job after you log it. You compare price and availability, then book. TradesMate itself does not set tradie prices.','#how','How it works'],
+  [['sign','login','log in','account','register','join','password'],'One JEDI account covers TradesMate and the other JEDI portals. Use Sign in or Register, and you go to JEDI Central Auth at auth.jeditek.net. Your password is only ever typed there.','#account','Go to your account'],
+  [['google','microsoft','apple','facebook','manus','social'],'Google, Microsoft, Apple, Facebook and Manus sign-in each switch on once their keys are added to the auth server. Until then, a JEDI account with email and password works.','#integrations','See integration status'],
+  [['claude'],'There is no "Sign in with Claude". Anthropic does not offer one for other websites. The Claude artifacts are linked in the JEDI portal menu.','#network','JEDI network'],
+  [['advert','ad ','ads','bay','promote','sponsor'],'There are three ad sizes: a ticker line, a standard bay and a featured bay, booked by the month. Fill in the form to prepare a booking request. Rates are on request.','#advertise','Advertise with TradesMate'],
+  [['business','invoice','timesheet','staff','stock','booking sheet','enterprise'],'TradesMate Enterprise gives a trade business a job board, a weekly booking sheet, estimates that become invoices, timesheets, stock take and Mind Probe reports. The Workspace section shows a preview of each.','#workspace','See the workspace previews'],
+  [['trade','plumber','electric','builder','carpenter','painter','fenc'],'There are 22 trades on the register, from builders and electricians to pest control and engineers.','#trades','Find a tradie'],
+  [['school','teacher','student','parent','zone'],'SchoolZone has a TeacherZone, StudentZone and ParentZone. It runs inside Culture Club.',CC+'#wan=zone','Open SchoolZone'],
+  [['wongi','command','coms','sms','phone'],'The WONGI Gateway holds the Command Center, Coms Tower, Phone-Jack SMS and WONGI Web.',WG,'Open WONGI'],
+  [['medivac','first aid','incident','safety'],'MediVac One keeps incident, first-aid and evacuation records.',CC+'#wan=medi','Open MediVac One'],
+  [['install','app','home screen','download','offline'],'Press Install app at the top of the page. TradesMate then opens in its own window from your home screen, without the browser address bar. On iPhone, use Share then Add to Home Screen in Safari.','#questions','Common questions'],
+  [['portal','menu','link','site','system','integrat','button','wan'],'The ☰ JEDI portal button at the top opens every JEDI system by category. The Integrations section shows what is live right now.','#integrations','See integrations'],
+  [['who','michael','what are you','help'],'I am Michael Arch-Net, the JEDI guide. On this page I answer from a small TradesMate and JEDI knowledge base, so I match keywords and do not understand everything. The full Michael is in Culture Club.',CC+'#wan=michael','Open the full Michael']];
+ var mk=document.getElementById('mk'),mkL=document.getElementById('mkLog'),fab=document.getElementById('mkFab');
+ function say(html,u){var d=document.createElement('div');d.className='mk-m'+(u?' u':'');d.innerHTML=html;mkL.appendChild(d);mkL.scrollTop=mkL.scrollHeight}
+ function answer(q){var t=' '+q.toLowerCase()+' ',best=null,bs=0;KB.forEach(function(k){var sc=0;k[0].forEach(function(w){if(t.indexOf(w)>-1)sc+=w.length});if(sc>bs){bs=sc;best=k}});
+  if(best)return esc(best[1])+' <a href="'+best[2]+'"'+(best[2][0]==='#'?'':' target="_blank" rel="noopener"')+'>'+esc(best[3])+' →</a>';
+  return 'I do not have that in this page\'s knowledge base. Try the full Michael in Culture Club, or the JEDI portal menu. <a href="'+CC+'#wan=michael" target="_blank" rel="noopener">Open the full Michael →</a>'}
+ function mkOpen(o){mk.hidden=!o;fab.setAttribute('aria-expanded',String(o));if(o){if(!mkL.children.length)say('G\'day. I am Michael Arch-Net, the JEDI guide. Ask me about logging a job, quotes, your account, advertising or any JEDI system.');document.getElementById('mkI').focus()}}
+ fab.addEventListener('click',function(){mkOpen(mk.hidden)});document.getElementById('mkX').addEventListener('click',function(){mkOpen(false);fab.focus()});
+ document.getElementById('igMk').addEventListener('click',function(e){e.preventDefault();mkOpen(true)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mk.hidden){mkOpen(false);fab.focus()}});
+ document.getElementById('mkQ').innerHTML=['How do I log a job?','How do I sign in?','How do I advertise?','What is in the workspace?'].map(function(q){return '<button type="button">'+q+'</button>'}).join('');
+ document.getElementById('mkQ').addEventListener('click',function(e){var b=e.target.closest('button');if(b){say(esc(b.textContent),1);say(answer(b.textContent))}});
+ document.getElementById('mkF').addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('mkI'),q=i.value.trim();if(!q)return;say(esc(q),1);say(answer(q));i.value=''});
+ mkL.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&window.innerWidth<700)mkOpen(false)});
+
+ /* ---------- loading bar ---------- */
+ var lb=document.getElementById('loadbar');if(lb){var lp=20;lb.style.width=lp+'%';var lt=setInterval(function(){lp=Math.min(90,lp+(90-lp)*.25);lb.style.width=lp+'%';lb.setAttribute('aria-valuenow',Math.round(lp))},180);
+  var fin=function(){clearInterval(lt);lb.classList.add('done');lb.setAttribute('aria-valuenow','100');setTimeout(function(){lb.hidden=true},900)};if(document.readyState==='complete')setTimeout(fin,350);else window.addEventListener('load',fin)}
+ /* ---------- install as an app (web wrap): own window, no address bar ---------- */
+ var hostOK=/(^|\.)jeditek\.(com\.au|net\.au|net)$/.test(location.hostname),deferred=null,inst=document.getElementById('inst'),instBtn=document.getElementById('instBtn');
+ var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ var isIos=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var dismissed=false;try{dismissed=localStorage.getItem('tm_inst_no')==='1'}catch(e){}
+ function instShow(pop){if(standalone)return;instBtn.hidden=false;if(pop&&!dismissed)inst.hidden=false}
+ if(hostOK&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;instShow(true)});
+ window.addEventListener('appinstalled',function(){inst.hidden=true;instBtn.hidden=true});
+ if(hostOK&&isIos&&!standalone){document.getElementById('instIos').hidden=false;document.getElementById('instGo').hidden=true;document.getElementById('instP').textContent='On iPhone and iPad, install from Safari:';instShow(true)}
+ instBtn.addEventListener('click',function(){inst.hidden=!inst.hidden});
+ document.getElementById('instGo').addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;inst.hidden=true})});
+ function instNo(){inst.hidden=true;try{localStorage.setItem('tm_inst_no','1')}catch(e){}}
+ document.getElementById('instX').addEventListener('click',instNo);document.getElementById('instLater').addEventListener('click',instNo);
+ var out=document.getElementById('enqOut'),f=document.getElementById('enq');
+ function build(){var v=function(id){return document.getElementById(id).value.trim()};
+  return 'TRADESMATE AD BOOKING REQUEST\nBusiness: '+(v('eBiz')||'-')+'\nTrade: '+v('eTrade')+'\nBay: '+v('eBay')+' for '+(v('eMonths')||'1')+' month(s)\nPhone: '+(v('ePhone')||'-')+'\nWebsite: '+(v('eWeb')||'-')+'\nAd line: '+(v('eLine')||'-')}
+ f.addEventListener('submit',function(e){e.preventDefault();if(!document.getElementById('eBiz').value.trim()){document.getElementById('eBiz').focus();out.textContent='Add your business name first.';return}out.textContent=build()});
+ document.getElementById('eCopy').addEventListener('click',function(){var t=build();out.textContent=t;var done=function(){out.textContent=t+'\n\n(Copied)'};
+  try{navigator.clipboard.writeText(t).then(done,function(){sel()})}catch(e){sel()}
+  function sel(){var r=document.createRange();r.selectNodeContents(out);var s=getSelection();s.removeAllRanges();s.addRange(r)}});
+ window.TM={TRADES:TRADES,PORTAL:PORTAL,esc:esc,say:say,answer:answer,mkOpen:mkOpen};
+})();
+</script>
+<style>
+/* Holographic nav, Python Hitch terminal and web viewer: one fixed look in both themes, laid over the page */
+:root{--holo:#5ef2ff;--holo2:#b6ff5e;--holo-bg:rgba(6,20,28,.74);--holo-ink:#e9fbff;--holo-dim:#9fd3dc;--holo-line:rgba(94,242,255,.45);--term-bg:rgba(7,12,10,.8);--term-ink:#c9f7d4;--term-dim:#86ad92;--term-warn:#ffd23f;--term-link:#7fd6ff}
+.holo{position:fixed;z-index:42;right:calc(max(16px,env(safe-area-inset-right,0px)) + min(380px,100vw - 32px) + 12px);bottom:calc(72px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100vw - 440px));max-height:min(540px,calc(100vh - 110px));display:flex;flex-direction:column;color:var(--holo-ink);background:linear-gradient(var(--holo-bg),var(--holo-bg)),repeating-linear-gradient(0deg,rgba(94,242,255,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(7px) saturate(1.3);backdrop-filter:blur(7px) saturate(1.3);border:1px solid var(--holo-line);border-radius:10px;box-shadow:0 0 0 1px rgba(182,255,94,.15),0 0 28px rgba(94,242,255,.35),inset 0 0 40px rgba(94,242,255,.08);overflow:hidden;transform-origin:100% 100%;transform:scaleX(.15);opacity:0;transition:transform .28s ease,opacity .2s ease}
+.holo.on{transform:none;opacity:1}
+.holo-h{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid var(--holo-line)}
+.holo-h b{font:800 19px/1 var(--f-display);letter-spacing:.12em;color:var(--holo);text-shadow:0 0 10px var(--holo)}
+.holo-h small{font:600 10.5px/1 var(--f-mono);letter-spacing:.14em;color:var(--holo-dim);text-transform:uppercase}
+.holo-h .sp,.term-h .sp{flex:1}
+.holo-h button,.term-h button,.wv-h button{flex:none;min-width:30px;height:30px;border-radius:4px;border:1px solid var(--holo-line);background:rgba(94,242,255,.08);color:var(--holo-ink);cursor:pointer;font:600 13px/1 var(--f-mono)}
+.holo-h button:hover,.term-h button:hover,.wv-h button:hover,.wv-h button[aria-pressed="true"]{background:var(--holo);color:#04202a}
+.god{flex:none;font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-decoration:none;padding:8px 9px;border-radius:4px;color:#1a1206;background:var(--holo2);box-shadow:0 0 12px rgba(182,255,94,.6)}
+.holo-cats{display:flex;gap:5px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid var(--holo-line);scrollbar-width:thin}
+.holo-cats button{flex:none;font:600 11.5px/1 var(--f-mono);letter-spacing:.06em;padding:7px 9px;border-radius:14px;border:1px solid var(--holo-line);background:transparent;color:var(--holo-dim);cursor:pointer;white-space:nowrap}
+.holo-cats button[aria-selected="true"]{background:var(--holo);color:#04202a;border-color:var(--holo);box-shadow:0 0 12px rgba(94,242,255,.7)}
+.holo-grid{flex:1;overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;align-content:start}
+.hb{display:grid;gap:3px;padding:9px 10px;border:1px solid var(--holo-line);border-radius:6px;background:rgba(94,242,255,.06);color:var(--holo-ink);text-decoration:none;min-width:0}
+.hb b{font:600 13.5px/1.2 var(--f-body)}
+.hb small{font:10.5px/1.2 var(--f-mono);color:var(--holo-dim);overflow-wrap:anywhere}
+.hb:hover,.hb:focus-visible{background:rgba(94,242,255,.22);border-color:var(--holo);box-shadow:0 0 14px rgba(94,242,255,.5)}
+.hb.hot{border-color:var(--holo2);box-shadow:0 0 14px rgba(182,255,94,.55)}
+.holo-f{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--holo-line);font:11.5px/1.2 var(--f-mono);color:var(--holo-dim)}
+.holo-f label{display:flex;gap:6px;align-items:center;cursor:pointer;color:var(--holo-ink)}
+.holo.min .holo-grid,.holo.min .holo-f{display:none}
+.holo :focus-visible,.term :focus-visible,.wv :focus-visible{outline:2px solid var(--holo2);outline-offset:2px}
+/* Michael extras */
+.mk header .mkb{font:600 12px/1 var(--f-mono)}
+.mk header .mkb[aria-pressed="true"]{background:var(--holo);color:#04202a;border-color:var(--holo)}
+.mk form .mic{padding:9px 10px;background:var(--ground);color:var(--ink);border:1px solid var(--line)}
+.mk form .mic.rec{background:var(--hivis);color:var(--hivis-ink);border-color:var(--hivis);animation:micp 1.1s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--hivis) 30%,transparent)}}
+.mk-m button[data-copy]{font:600 12px/1 var(--f-body);margin-top:6px;padding:6px 8px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+/* Python Hitch terminal */
+.tm-fab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px;align-items:center;padding:11px 14px;border-radius:28px;border:1px solid var(--holo-line);background:var(--term-bg);color:var(--term-ink);font:600 13px/1 var(--f-mono);cursor:pointer;box-shadow:0 0 18px rgba(94,242,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tm-fab b{color:var(--holo2)}
+.term{position:fixed;z-index:43;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));width:min(470px,calc(100vw - 32px));height:min(340px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--term-bg);color:var(--term-ink);border:1px solid var(--holo-line);border-radius:10px;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 0 26px rgba(94,242,255,.28);overflow:hidden}
+.term-h{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--holo-line)}
+.term-h b{font:800 17px/1 var(--f-display);letter-spacing:.12em;color:var(--holo2)}
+.term-h small{font:11px/1 var(--f-mono);color:var(--term-dim)}
+.term-log{flex:1;overflow:auto;margin:0;padding:10px 12px;font:12.5px/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.term-log .c{color:var(--holo)}.term-log .d{color:var(--term-dim)}.term-log .w{color:var(--term-warn)}
+.term-log a{color:var(--term-link)}
+.term-f{display:flex;gap:6px;align-items:center;padding:8px 10px;border-top:1px solid var(--holo-line);font:13px var(--f-mono)}
+.term-f span{color:var(--holo2)}
+.term-f input{flex:1;min-width:0;font:13px var(--f-mono);padding:7px 8px;border:1px solid var(--holo-line);border-radius:4px;background:rgba(0,0,0,.35);color:var(--term-ink)}
+.term-f button{padding:7px 11px;border-radius:4px;border:0;background:var(--holo2);color:#1a1206;font:700 12px/1 var(--f-mono);cursor:pointer}
+body.live .tm-fab{bottom:calc(68px + env(safe-area-inset-bottom,0px))}body.live .term{bottom:calc(124px + env(safe-area-inset-bottom,0px));height:min(340px,calc(100vh - 172px))}
+/* web viewer folding out of the terminal */
+.wv{position:fixed;z-index:39;left:0;top:env(safe-area-inset-top,0px);width:50vw;height:50vh;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:1px solid var(--holo-line);box-shadow:0 0 30px rgba(94,242,255,.3);transition:width .25s ease,height .25s ease}
+.wv[data-size="half"]{height:calc(100vh - env(safe-area-inset-top,0px))}
+.wv[data-size="full"]{width:100vw;height:calc(100vh - env(safe-area-inset-top,0px))}
+.wv-h{display:flex;gap:6px;align-items:center;padding:7px 8px;background:#0b1a22;color:var(--holo-ink)}
+.wv-h form{flex:1;display:flex;gap:6px;min-width:0}
+.wv-h input{flex:1;min-width:0;font:12.5px var(--f-mono);padding:7px 8px;border:1px solid var(--holo-line);border-radius:4px;background:rgba(0,0,0,.35);color:var(--holo-ink)}
+.wv-h a{flex:none;display:grid;place-items:center;min-width:30px;height:30px;border-radius:4px;border:1px solid var(--holo-line);color:var(--holo-ink);text-decoration:none}
+.wv-sz{display:flex;gap:3px}
+.wv-h button:disabled{opacity:.4;cursor:default}
+.wv-t{display:flex;gap:4px;overflow-x:auto;padding:5px 8px;background:#0f232d;scrollbar-width:thin}
+.wt{flex:none;display:flex;border:1px solid var(--holo-line);border-radius:5px;overflow:hidden}
+.wt button,.wnew{border:0;background:transparent;color:var(--holo-dim);font:600 11.5px/1 var(--f-mono);padding:7px 8px;cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt.on{background:var(--holo)}.wt.on button{color:#04202a}
+.wnew{flex:none;border:1px solid var(--holo-line);border-radius:5px;color:var(--holo-ink)}
+.wv-b{flex:1;min-height:0;display:flex;position:relative}
+.wv-b iframe{flex:1;border:0;width:100%;height:100%;background:#fff}
+.wv-card{margin:auto;max-width:42ch;padding:20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.wv-card b{font:800 26px/1 var(--f-display);text-transform:uppercase}
+.wv-card p{margin:0;color:var(--mute);font-size:14.5px}
+.wv-n{font:11px/1.3 var(--f-mono);color:var(--mute);padding:4px 8px;border-bottom:1px solid var(--line);background:var(--panel)}
+/* plans and network map */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.plan.jm{border-top:4px solid var(--hivis)}
+.plan h3{font-size:26px;font-weight:800;text-transform:uppercase}
+.plan .pr{font:800 34px/1 var(--f-display)}
+.plan .pr small{font:600 12px/1 var(--f-mono);color:var(--mute);margin-left:4px}
+.plan ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--mute)}
+.plan .btn{justify-self:start;margin-top:4px;padding:10px 14px;font-size:14px}
+.jmtag{justify-self:start;font:700 10.5px/1 var(--f-mono);letter-spacing:.12em;padding:5px 7px;border-radius:3px;background:var(--ink);color:var(--tape)}
+.tiers{display:grid;gap:0}
+.tier{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:2px solid var(--ink);position:relative}
+.tier+.tier::before{content:"▼";position:absolute;left:70px;top:-13px;font-size:14px;color:var(--hivis);background:var(--ground);padding:0 6px}
+.tier h3{font-size:22px;font-weight:800;text-transform:uppercase}
+.tier h3 small{display:block;font:600 11px/1.4 var(--f-mono);letter-spacing:.1em;color:var(--mute);margin-top:4px}
+.nodes{display:flex;flex-wrap:wrap;gap:7px}
+.node{display:grid;gap:2px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:4px;font-size:14px;text-decoration:none;min-width:0}
+a.node:hover{border-color:var(--hivis)}
+.node small{font:11px/1.3 var(--f-mono);color:var(--mute);overflow-wrap:anywhere}
+.node.core{border-color:var(--ink);border-width:2px}
+.node.plan-n{border-style:dashed}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.kpis div{padding:10px 12px;border-left:4px solid var(--steel);background:var(--panel)}
+.kpis b{display:block;font:800 26px/1 var(--f-display)}
+.kpis span{font:12px/1.3 var(--f-mono);color:var(--mute)}
+@media (min-width:901px){body.term-on .holo{width:clamp(240px,calc(100vw - 930px),560px)}}
+@media (max-width:900px){.holo{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;width:auto;max-height:46vh;transform-origin:50% 100%;transform:scaleY(.2)}body.holo-on .mk{max-height:calc(54vh - 96px)}.wv{width:100vw;height:45vh}.wv[data-size="half"]{height:70vh}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tier{grid-template-columns:1fr}.tier+.tier::before{left:16px}}
+@media (max-width:520px){.plans{grid-template-columns:1fr}.tm-fab span{display:none}.holo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.holo,.wv{transition:none}.mk form .mic.rec{animation:none}}
+</style>
+
+<button class="tm-fab" id="tmFab" aria-expanded="false" aria-controls="term"><b aria-hidden="true">&gt;_</b><span>Python Hitch</span></button>
+<div class="term" id="term" hidden role="region" aria-label="Python Hitch terminal">
+ <div class="term-h"><b>PYTHON HITCH</b><small id="termProc">0 proc</small><span class="sp"></span><button id="termWeb" title="Open the web viewer" aria-label="Open the web viewer">◫ web</button><button id="termClr" title="Clear" aria-label="Clear the terminal">clr</button><button id="termX" aria-label="Close the terminal">✕</button></div>
+ <div class="term-log" id="termLog" aria-live="polite"></div>
+ <form class="term-f" id="termF"><span aria-hidden="true">&gt;&gt;&gt;</span><label for="termI" style="position:absolute;left:-9999px">Hitch command</label><input id="termI" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder='help   or   hitch.open("fleet")'><button>Run</button></form>
+</div>
+<div class="wv" id="wv" hidden data-size="quarter" role="region" aria-label="Web viewer">
+ <div class="wv-h"><button id="wvBk" aria-label="Back" title="Back (Alt+Left)" disabled>←</button><button id="wvFw" aria-label="Forward" title="Forward (Alt+Right)" disabled>→</button><form id="wvF"><label for="wvU" style="position:absolute;left:-9999px">Address</label><input id="wvU" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://"><button>Go</button></form>
+  <div class="wv-sz" role="group" aria-label="Viewer size"><button data-sz="quarter" aria-pressed="true" title="Quarter screen">¼</button><button data-sz="half" aria-pressed="false" title="Half screen">½</button><button data-sz="full" aria-pressed="false" title="Full screen">▣</button></div>
+  <a id="wvExt" href="#" target="_blank" rel="noopener" title="Open in a new tab" aria-label="Open in a new tab">↗</a><button id="wvX" aria-label="Close the web viewer">✕</button></div>
+ <div class="wv-n">If a page stays blank, that site does not allow itself to be shown inside another page. Use ↗ to open it in a new tab.</div>
+ <div class="wv-t" id="wvT" role="tablist" aria-label="Viewer tabs"></div>
+ <div class="wv-b" id="wvB"></div>
+</div>
+<aside class="holo" id="holo" hidden aria-label="JEDI Campus navigation display">
+ <div class="holo-h"><b>JEDI CAMPUS</b><small>holo nav</small><span class="sp"></span><a class="god" href="https://jedi-tag-at.manus.space" target="_blank" rel="noopener" data-index-id="JEDI-TM-B-000" title="Opens JEDI Tag-At">GOD MODE ↗</a><button id="holoMM" aria-label="Minimise navigation" title="Fold in or out">–</button><button id="holoX" aria-label="Close navigation">✕</button></div>
+ <div class="holo-cats" id="holoCats" role="tablist" aria-label="Portal categories"></div>
+ <div class="holo-grid" id="holoGrid" role="tabpanel"></div>
+ <div class="holo-f"><label><input type="checkbox" id="holoView"> Open in the web viewer</label><span id="holoId">JEDI-TM index ready</span></div>
+</aside>
+
+<script>
+(function(){
+ var T=window.TM;if(!T)return;var esc=T.esc,$=function(i){return document.getElementById(i)};
+ var LIVE=/(^|\.)jeditek\.(net|net\.au|com\.au)$/.test(location.hostname);if(LIVE)document.body.classList.add('live');
+ var SECT=[['account','Sign in or register',['account','sign in','signin','login','log in','register','registration','rego']],['plans','Plans and membership',['plans','plan','pricing','price','membership','jedi master','enterprise','upgrade','payment','payments','pay']],['integrations','Integrations',['integrations','integration']],['workspace','Workspace',['workspace','job board','bookings','invoices']],['how','How it works',['how it works','how']],['trades','Find a tradie',['trades','tradie','find a tradie']],['ads','Ad bays',['ads','ad bays']],['advertise','Advertise',['advertise','advertising']],['questions','Common questions',['questions','faq']],['economy','TradesMate Economy',['economy','market','market board','listings']],['cards','JEDI Battle Cards',['cards','battle cards','battle']],['search','Search everything',['search']],['ops','Operations list',['ops','operations','operations list']],['map','Network map',['map','network map','infrastructure','beacons map']],['network','JEDI network',['network','jedi network','links']]];
+ var IDX=[];T.PORTAL.forEach(function(c){c[1].forEach(function(l){IDX.push({cat:c[0],name:l[0],url:l[1],note:l[2]||'',id:'JEDI-TM-B-'+('00'+(IDX.length+1)).slice(-3)})})});
+ var host=function(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+ function find(q){q=q.toLowerCase().replace(/^(the|my)\s+/,'').replace(/\s+(portal|page|site|app|system)$/,'').trim();if(!q)return null;var best=null,bs=0;
+  IDX.forEach(function(p){var n=p.name.toLowerCase(),s=0;if(n===q)s=100;else if(n.indexOf(q)===0)s=80;else if(n.indexOf(q)>-1)s=60;else if(host(p.url).indexOf(q.replace(/\s+/g,'-'))>-1)s=50;else{var w=q.split(/\s+/),hit=w.filter(function(x){return x.length>2&&n.indexOf(x)>-1}).length;if(hit&&hit===w.filter(function(x){return x.length>2}).length)s=40}
+   if(s>bs){bs=s;best=p}});return best}
+ function findSect(q){q=q.toLowerCase().trim();for(var i=0;i<SECT.length;i++)if(SECT[i][2].indexOf(q)>-1)return SECT[i];return null}
+
+ /* ---------- terminal ---------- */
+ var term=$('term'),tLog=$('termLog'),tFab=$('tmFab'),procs=[],pid=100;
+ function out(html,cls){var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;tLog.appendChild(d);tLog.scrollTop=tLog.scrollHeight}
+ function link(u,t){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t||u)+' ↗</a>'}
+ function proc(name){var p={pid:++pid,name:name,state:'running',t:Date.now()};procs.push(p);paintProc();out('['+p.pid+'] '+esc(name)+' started','d');return p}
+ function done(p,state){p.state=state||'done';p.ms=Date.now()-p.t;paintProc()}
+ function paintProc(){$('termProc').textContent=procs.filter(function(p){return p.state==='running'}).length+' proc'}
+ function termOpen(o,auto){if(o&&auto&&window.innerWidth<900)return;term.hidden=!o;document.body.classList.toggle('term-on',o);tFab.setAttribute('aria-expanded',String(o));if(o){if(!tLog.children.length){out('Python Hitch console · TradesMate','c');out('Runs in this browser and steers this page. Server jobs run from the Hitch tab of JEDI Fleet.','d');out('Type help for the command list.','d')}if(!auto){if(window.innerWidth<900){T.mkOpen(false);holoOpen(false)}$('termI').focus()}}}
+ tFab.addEventListener('click',function(){termOpen(term.hidden)});$('termX').addEventListener('click',function(){termOpen(false);tFab.focus()});
+ $('termClr').addEventListener('click',function(){tLog.innerHTML=''});$('termWeb').addEventListener('click',function(){wvOpen(wvCur||'https://jeditek.net.au/')});
+ var HELP=[['help','this list'],['hitch.list("category")','portals, all or by category'],['hitch.open("name")','open a JEDI portal by name'],['hitch.view("name or address")','show it in the web viewer'],['viewer.size("quarter" | "half" | "full")','resize the web viewer'],['viewer.tab("name or address")','open it in a new viewer tab'],['viewer.back()  viewer.forward()','move through the tab history'],['viewer.closetab()','close the current viewer tab'],['viewer.close()','close the web viewer'],['hitch.goto("section")','jump to a section of this page'],['hitch.nav("on" | "off")','fold the holo navigation out or in'],['hitch.status()','JEDI Central Auth and relay status'],['hitch.beacons()','ping the JEDI homing beacons'],['hitch.map()','print the infrastructure map'],['hitch.procs()','processes started this session'],['hitch.whoami()','your sign-in state'],['hitch.god()','God Mode at JEDI Tag-At'],['1 to 13 (in Michael)','fast commands: open a portal in the web viewer'],['clear','clear the terminal']];
+ var BEACONS=[['JEDI Central Auth','https://auth.jeditek.net/api/health'],['Culture Club','https://jeditek.net.au/'],['Connection relay','https://jeditek.net.au/connection/api.php?a=health'],['Fleet hub','https://fleet.jeditek.net/fleet/'],['Wongi VPN Browser','https://bro.jeditek.net/wongi/'],['WONGI Gateway','https://jeditek.net.au/wongi/']];
+ var XC={},HOOK=[];
+ function run(line,quiet){line=String(line).trim();if(!line)return '';if(window.TMRECENT)try{window.TMRECENT(line)}catch(e){}out('&gt;&gt;&gt; '+esc(line),'c');
+  var m=line.match(/^(?:(?:hitch|viewer)\.)?([a-z_]+)\s*(?:\(\s*(.*?)\s*\)|\s+(.*))?$/i);if(!m){out('SyntaxError: I could not read that. Type help.','w');return 'I could not read that command.'}
+  var cmd=m[1].toLowerCase(),arg=(m[2]!==undefined?m[2]:(m[3]||'')).replace(/^["']|["']$/g,'').trim(),p,r;
+  switch(cmd){
+   case 'help':HELP.forEach(function(h){out(esc(h[0])+'  <span class="d"># '+esc(h[1])+'</span>')});return 'The command list is in the terminal.';
+   case 'clear':tLog.innerHTML='';return 'Cleared.';
+   case 'list':r=IDX.filter(function(x){return !arg||x.cat.toLowerCase().indexOf(arg.toLowerCase())>-1});if(!r.length){out('No category matches "'+esc(arg)+'".','w');return 'No category matches that.'}
+    var c='';r.forEach(function(x){if(x.cat!==c){c=x.cat;out(esc(c),'c')}out('  '+x.id+'  '+link(x.url,x.name)+(x.note?' <span class="w">'+esc(x.note)+'</span>':''))});return r.length+' portals listed in the terminal.';
+   case 'open':case 'launch':p=find(arg);if(!p){out('NameError: no portal called "'+esc(arg)+'". Try hitch.list().','w');return 'I could not find a portal called '+esc(arg)+'.'}
+    out(p.id+'  '+link(p.url,p.name));if(LIVE){wvOpen(p.url);return 'Opening '+esc(p.name)+' in the web viewer. '+link(p.url,'New tab')}return esc(p.name)+' is ready: '+link(p.url,'open it');
+   case 'tab':p=arg?(/[.\/]/.test(arg)?null:find(arg)):null;r=wvOpen(p?p.url:(arg||'https://jeditek.net.au/'),true);if(r)out('viewer → tab '+tabs.length+' · '+esc(host(r)));return r?'New viewer tab: '+esc(p?p.name:host(r))+'.':'That address is not one I can open.';
+   case 'back':case 'forward':r=wvNav(cmd==='back'?-1:1);out(r?'viewer → '+cmd:'viewer: nothing to go '+cmd+' to',r?'':'w');return r?'Went '+cmd+' in the web viewer.':'There is nothing to go '+cmd+' to.';
+   case 'closetab':if(ti<0){out('viewer: no tab open','w');return 'No viewer tab is open.'}wvTabClose(ti);out('viewer → tab closed');return 'Viewer tab closed.';
+   case 'view':if(arg.charAt(0)==='#'){return run('hitch.goto("'+arg.slice(1)+'")')}if(!arg){wvOpen(wvCur||'https://jeditek.net.au/');return 'Web viewer open.'}p=/[.\/]/.test(arg)?null:find(arg);r=wvOpen(p?p.url:arg);return r?'Showing '+esc(p?p.name:host(r))+' in the web viewer.':'That address is not one I can open.';
+   case 'size':if(['quarter','half','full'].indexOf(arg.toLowerCase())<0){out('ValueError: use quarter, half or full.','w');return 'Use quarter, half or full.'}wvSize(arg.toLowerCase());if(wv.hidden)wvOpen(wvCur||'https://jeditek.net.au/');out('viewer → '+arg.toLowerCase());return 'Web viewer set to '+arg.toLowerCase()+' screen.';
+   case 'close':wvClose();out('viewer closed');return 'Web viewer closed.';
+   case 'goto':case 'go':r=findSect(arg);if(!r){out('NameError: no section "'+esc(arg)+'".','w');return 'I do not have a section called '+esc(arg)+'.'}location.hash='#'+r[0];var el=$(r[0]);if(el)el.scrollIntoView({block:'start'});out('page → #'+r[0]);return 'Here is '+esc(r[1])+'.';
+   case 'nav':holoOpen(arg.toLowerCase()!=='off');out('holo nav → '+(arg.toLowerCase()==='off'?'folded in':'folded out'));return arg.toLowerCase()==='off'?'Navigation folded away.':'Navigation is out.';
+   case 'status':out('JEDI Central Auth: '+esc($('igAuth').textContent));out('Connection relay: '+esc($('igRelay').textContent));out('Sign-in hand-offs: '+esc($('igProvTxt').textContent),'d');return 'JEDI Central Auth: '+esc($('igAuth').textContent)+'. Connection relay: '+esc($('igRelay').textContent)+'.';
+   case 'beacons':if(!LIVE){out('Network checks are blocked in this preview. Run hitch.beacons() on the live site.','w');BEACONS.forEach(function(b){out('  '+esc(b[0])+'  <span class="d">'+esc(host(b[1]))+'</span>')});return 'Beacon pings only run on the live site. The beacon list is in the terminal.'}
+    BEACONS.forEach(function(b){var q=proc('ping '+host(b[1])),ac=new AbortController(),tm=setTimeout(function(){ac.abort()},7000);fetch(b[1],{mode:'no-cors',cache:'no-store',signal:ac.signal}).then(function(){clearTimeout(tm);done(q);out('['+q.pid+'] '+esc(b[0])+' answered in '+q.ms+' ms')}).catch(function(){clearTimeout(tm);done(q,'failed');out('['+q.pid+'] '+esc(b[0])+' gave no answer','w')})});return 'Pinging '+BEACONS.length+' beacons. Results are in the terminal.';
+   case 'map':[].forEach.call(document.querySelectorAll('#map .tier'),function(t){out(esc(t.querySelector('h3').firstChild.textContent.trim()),'c');[].forEach.call(t.querySelectorAll('.node'),function(n){out('  └ '+esc(n.firstChild.textContent.trim())+'  <span class="d">'+esc(n.querySelector('small')?n.querySelector('small').textContent:'')+'</span>')})});location.hash='#map';return 'The infrastructure map is printed in the terminal and shown in the Network map section.';
+   case 'procs':if(!procs.length){out('No processes yet.','d');return 'No processes yet.'}procs.forEach(function(q){out('['+q.pid+'] '+esc(q.name)+'  '+q.state+(q.ms!==undefined?'  '+q.ms+' ms':''))});return procs.length+' processes listed.';
+   case 'whoami':var n='';try{n=sessionStorage.getItem('tm_name')||''}catch(e){}r=document.body.classList.contains('signed')?'signed in'+(n?' as '+n:''):'not signed in (preview mode)';out(esc(r));return 'You are '+esc(r)+'.';
+   case 'god':out('JEDI-TM-B-000  '+link('https://jedi-tag-at.manus.space','God Mode · JEDI Tag-At'));if(LIVE)wvOpen('https://jedi-tag-at.manus.space');return 'God Mode lives at JEDI Tag-At: '+link('https://jedi-tag-at.manus.space','open it')+'. You sign in there.';
+   default:if(XC[cmd])return XC[cmd](arg);out('NameError: "'+esc(cmd)+'" is not a Hitch command. Type help.','w');return 'That is not a Hitch command. Say help for the list.'}}
+ $('termF').addEventListener('submit',function(e){e.preventDefault();var i=$('termI');run(i.value);i.value=''});
+
+ /* ---------- web viewer ---------- */
+ var wv=$('wv'),wvB=$('wvB'),wvCur='',wvP=null,tabs=[],ti=-1;
+ function norm(u){u=String(u).trim();if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;try{var x=new URL(u);return (x.protocol==='https:'||x.protocol==='http:')?x.href:''}catch(e){return ''}}
+ function wvOpen(u,nt){u=norm(u);if(!u){out('ValueError: only http and https addresses open in the viewer.','w');return ''}
+  if(nt||ti<0){if(tabs.length>=8){tabs.shift();out('viewer: oldest tab closed, eight is the limit','d')}tabs.push({h:[u],p:0});ti=tabs.length-1}else{var t=tabs[ti];t.h=t.h.slice(0,t.p+1);t.h.push(u);t.p++}
+  wvShow();return u}
+ function wvShow(){var t=tabs[ti];if(!t){wvClose();return}var u=t.h[t.p];wvCur=u;wv.hidden=false;$('wvU').value=u;$('wvExt').href=u;if(wvP)done(wvP,'closed');wvP=proc('viewer '+host(u));wvB.innerHTML='';
+  $('wvBk').disabled=t.p<=0;$('wvFw').disabled=t.p>=t.h.length-1;
+  $('wvT').innerHTML=tabs.map(function(x,k){return '<span class="wt'+(k===ti?' on':'')+'"><button type="button" role="tab" aria-selected="'+(k===ti)+'" data-wt="'+k+'">'+esc(tname(x.h[x.p]))+'</button><button type="button" data-wx="'+k+'" aria-label="Close tab '+esc(host(x.h[x.p]))+'">×</button></span>'}).join('')+'<button type="button" class="wnew" id="wvNew" aria-label="New tab" title="New tab">+</button>';
+  if(LIVE){var f=document.createElement('iframe');f.src=u;f.title='Web viewer: '+host(u);f.referrerPolicy='no-referrer';f.setAttribute('sandbox','allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox');wvB.appendChild(f)}
+  else{wvB.innerHTML='<div class="wv-card"><b>'+esc(host(u))+'</b><p>Pages cannot be shown inside this Claude preview. On the live TradesMate site this page loads right here.</p><a class="btn hv" href="'+esc(u)+'" target="_blank" rel="noopener">Open in a new tab ↗</a></div>'}}
+ function tname(u){var p=IDX.filter(function(x){return norm(x.url)===u})[0];return p?p.name:host(u)}
+ function wvNav(d){var t=tabs[ti];if(!t)return false;var p=t.p+d;if(p<0||p>=t.h.length)return false;t.p=p;wvShow();return true}
+ function wvTabClose(k){tabs.splice(k,1);if(!tabs.length){ti=-1;wvClose();return}if(ti>=tabs.length||k<ti)ti=Math.max(0,ti-1);wvShow()}
+ function wvClose(){wv.hidden=true;wvB.innerHTML='';tabs=[];ti=-1;if(wvP){done(wvP,'closed');wvP=null}}
+ function wvSize(s){wv.dataset.size=s;[].forEach.call(wv.querySelectorAll('[data-sz]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.sz===s))})}
+ $('wvF').addEventListener('submit',function(e){e.preventDefault();var v=$('wvU').value;run('hitch.view("'+v.replace(/"/g,'')+'")')});
+ wv.querySelector('.wv-sz').addEventListener('click',function(e){var b=e.target.closest('[data-sz]');if(b)wvSize(b.dataset.sz)});$('wvX').addEventListener('click',wvClose);
+ $('wvT').addEventListener('click',function(e){var b;if((b=e.target.closest('[data-wx]')))wvTabClose(+b.dataset.wx);else if((b=e.target.closest('[data-wt]'))){ti=+b.dataset.wt;wvShow()}else if(e.target.closest('#wvNew'))wvOpen('https://jeditek.net.au/',true)});
+ $('wvBk').addEventListener('click',function(){wvNav(-1)});$('wvFw').addEventListener('click',function(){wvNav(1)});
+ setTimeout(function(){hGrid.addEventListener('auxclick',function(e){if(e.button!==1)return;var a=e.target.closest('a.hb[data-n]');if(!a)return;e.preventDefault();run('viewer.tab("'+a.dataset.n.replace(/"/g,'')+'")')})},0);
+
+ /* ---------- holographic navigation ---------- */
+ var holo=$('holo'),hCats=$('holoCats'),hGrid=$('holoGrid'),hCur='This page',navBtn;
+ var CATS=['This page'].concat(T.PORTAL.map(function(c){return c[0]}));
+ function holoDraw(){hCats.innerHTML=CATS.map(function(c){return '<button role="tab" aria-selected="'+(c===hCur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+  hGrid.innerHTML=hCur==='This page'?SECT.map(function(s,i){return '<a class="hb" href="#'+s[0]+'" data-index-id="JEDI-TM-L-'+('00'+(i+1)).slice(-3)+'"><b>'+esc(s[1])+'</b><small>#'+s[0]+'</small></a>'}).join('')
+   :IDX.filter(function(x){return x.cat===hCur}).map(function(x){return '<a class="hb" href="'+esc(x.url)+'" target="_blank" rel="noopener" data-index-id="'+x.id+'" data-n="'+esc(x.name)+'"><b>'+esc(x.name)+'</b><small>'+esc(x.note||host(x.url))+'</small></a>'}).join('')}
+ function holoOpen(o){if(o===!holo.hidden&&holo.classList.contains('on')===o)return;document.body.classList.toggle('holo-on',o);if(navBtn)navBtn.setAttribute('aria-pressed',String(o));
+  if(o){holoDraw();holo.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){holo.classList.add('on')})})}else{holo.classList.remove('on');holo.hidden=true}}
+ function holoMin(m){holo.classList.toggle('min',m);$('holoMM').textContent=m?'+':'–';$('holoMM').setAttribute('aria-label',m?'Maximise navigation':'Minimise navigation')}
+ hCats.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;hCur=b.dataset.c;holoMin(false);holoDraw()});
+ $('holoMM').addEventListener('click',function(){holoMin(!holo.classList.contains('min'))});$('holoX').addEventListener('click',function(){holoOpen(false)});
+ hGrid.addEventListener('click',function(e){var a=e.target.closest('a.hb');if(!a)return;$('holoId').textContent=a.dataset.indexId;
+  if(a.dataset.n){out('&gt;&gt;&gt; hitch.open("'+esc(a.dataset.n)+'")  <span class="d"># '+a.dataset.indexId+'</span>','c');if($('holoView').checked){e.preventDefault();wvOpen(a.href)}}
+  else{out('&gt;&gt;&gt; hitch.goto("'+esc(a.getAttribute('href').slice(1))+'")  <span class="d"># '+a.dataset.indexId+'</span>','c');if(window.innerWidth<900)holoOpen(false)}});
+ function holoHot(name){hCur=name.cat;holoOpen(true);holoMin(false);holoDraw();var a=hGrid.querySelector('[data-index-id="'+name.id+'"]');if(a){a.classList.add('hot');a.scrollIntoView({block:'nearest'})}}
+
+ /* ---------- Michael: navigation, terminal and voice ---------- */
+ var mk=$('mk'),mkI=$('mkI'),mkF=$('mkF'),hdr=mk.querySelector('header'),xb=$('mkX');
+ function hbtn(txt,label){var b=document.createElement('button');b.type='button';b.className='mkb';b.textContent=txt;b.setAttribute('aria-label',label);b.title=label;b.style.width='auto';b.style.padding='0 8px';hdr.insertBefore(b,xb);return b}
+ navBtn=hbtn('⌖ nav','Fold the JEDI navigation out or in');navBtn.setAttribute('aria-pressed','false');navBtn.addEventListener('click',function(){holoOpen(holo.hidden)});
+ hbtn('>_','Open the Python Hitch terminal').addEventListener('click',function(){termOpen(term.hidden)});
+ var mic=document.createElement('button');mic.type='button';mic.className='mic';mic.textContent='🎙';mic.setAttribute('aria-label','Speak a command');mic.title='Speak a command';mkF.insertBefore(mic,mkF.querySelector('button'));
+ mkI.placeholder='Ask, or say: open fleet, show navigation…';
+ var q2=document.createElement('div');q2.className='mk-q';q2.innerHTML=['Show navigation','Open terminal','Ask the High JEDI Council'].map(function(t){return '<button type="button">'+t+'</button>'}).join('');mk.insertBefore(q2,$('mkQ'));
+ q2.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.textContent.indexOf('Council')>-1){T.say('Type or speak your question and start it with the word council. Students ask for free.');mkI.value='council ';mkI.focus();return}T.say(esc(b.textContent),1);T.say(command(b.textContent)||'')});
+ var CCU='https://jeditek.net.au/',FAST=[['TradesMate Enterprise',CCU+'#wan=trades'],['Culture Club',CCU],['WONGI Gateway',CCU+'wongi/'],['SchoolZone',CCU+'#wan=zone'],['MediVac One',CCU+'#wan=medi'],['JEDI Fleet hub','https://fleet.jeditek.net/fleet/'],['Wongi VPN Browser','https://bro.jeditek.net/wongi/'],['JEDI Central Auth','https://auth.jeditek.net/'],['JEDI Command','https://jedi-command.manus.space'],['JEDI Opps','https://jedi-opps.manus.space'],['JEDI Bridge','https://jedi-bridge.manus.space'],['Lock On Target','https://lock-on-target-jeditek.manus.space'],['God Mode','https://jedi-tag-at.manus.space']];
+ function fast(n){var f=FAST[n-1];if(!f)return '';termOpen(true,true);out('# fast command '+n+': '+esc(f[0]),'d');var u=run('hitch.view("'+f[1]+'")');return 'Fast command '+n+'. '+u.replace(/Showing .*? in/,'Showing '+esc(f[0])+' in')+(LIVE?'':' '+link(f[1],'Open '+f[0]))}
+ var fq=document.createElement('div');fq.className='mk-q';fq.innerHTML='<button type="button" id="fastT" aria-expanded="false">⚡ 13 fast commands</button><span id="fastL" hidden style="display:contents">'+FAST.map(function(f,i){return '<button type="button" data-f="'+(i+1)+'"><b>'+(i+1)+'</b> '+esc(f[0])+'</button>'}).join('')+'</span>';mk.insertBefore(fq,$('mkQ'));
+ fq.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='fastT'){var l=$('fastL');l.hidden=!l.hidden;b.setAttribute('aria-expanded',String(!l.hidden));return}T.say(esc(b.textContent),1);T.say(fast(+b.dataset.f))});
+ var observer=new MutationObserver(function(){if(mk.hidden)holoOpen(false)});observer.observe(mk,{attributes:true,attributeFilter:['hidden']});
+ function hitch(line){termOpen(true,true);return run(line)}
+ function command(q){var t=q.toLowerCase().replace(/[.!?]+$/,'').trim(),m,p,s;
+  for(var hi=0;hi<HOOK.length;hi++){var hr=HOOK[hi](q,t);if(hr){termOpen(true,true);return hr}}
+  if((m=t.match(/^(?:ask )?(?:the )?(?:high )?(?:jedi )?council[,: ]+(.+)/))){var ques=q.replace(/^.*?council[,: ]+/i,'');return 'High JEDI Council desk. '+T.answer(ques)+'<br><span style="font-size:12.5px">You are not signed in, so this answer comes from my knowledge base. Sign in and your question goes straight to the Council inbox.</span><br><button type="button" data-copy="'+esc('Question for the High JEDI Council: '+ques)+'">Copy my question</button>'}
+  if((m=t.match(/^(?:fast |command |f|#)?\s*(\d{1,2})$/))&&+m[1]>=1&&+m[1]<=13)return fast(+m[1]);
+  if((m=q.match(/^(?:run|hitch|python)[: ]+(.+)/i)))return hitch(m[1])+' <span style="font-size:12.5px">Ran in the terminal.</span>';
+  if(/\bgod ?mode\b/.test(t))return hitch('hitch.god()');
+  if((m=t.match(/\b(full|half|quarter)[ -]?(screen|size)?\b/))&&/(viewer|screen|browser|window|web)/.test(t))return hitch('viewer.size("'+m[1]+'")');
+  if(/^(go )?(back|forward)$/.test(t))return hitch('viewer.'+t.replace('go ','')+'()');
+  if(/\bclose\b.*\btab\b/.test(t))return hitch('viewer.closetab()');
+  if((m=t.match(/^(?:open|new)\s+(.+?)\s+in (?:a )?new tab$/))||(m=t.match(/^new tab\s+(.+)/)))return hitch('viewer.tab("'+m[1].replace(/"/g,'')+'")');
+  if(/\b(close|shut|hide)\b.*\b(viewer|browser|web)/.test(t))return hitch('viewer.close()');
+  if(/\b(hide|close|fold (in|away)|minimi[sz]e)\b.*\b(nav|navigation|menu|holo)/.test(t))return hitch('hitch.nav("off")');
+  if(/\b(show|open|fold out|unfold|maximi[sz]e)\b.*\b(nav|navigation|menu|holo)/.test(t)||/^(nav|navigation|menu)$/.test(t))return hitch('hitch.nav("on")');
+  if(/\b(open|show|start)\b.*\bterminal\b/.test(t)||t==='terminal'){termOpen(true);return 'The Python Hitch terminal is open, bottom left. Say help for its commands.'}
+  if(/\b(ping|boost|check)\b.*\bbeacons?\b/.test(t)||t==='beacons')return hitch('hitch.beacons()');
+  if(/\b(map|infrastructure)\b/.test(t)&&/\b(show|open|map out|print|display|see)\b/.test(t))return hitch('hitch.map()');
+  if(/^(system )?status$/.test(t)||/\bis (the )?auth\b/.test(t))return hitch('hitch.status()');
+  if(/^who ?am ?i$/.test(t))return hitch('hitch.whoami()');
+  if(/^(help|commands|what can you do)$/.test(t))return hitch('help')+' You can also just say: open fleet, go to plans, show navigation, half screen, ping the beacons, status.';
+  if((m=t.match(/^(?:please )?(?:open|go to|goto|launch|show me|show|take me to|navigate to|bring up|load|view)\s+(.+)/))){
+   if((s=findSect(m[1])))return hitch('hitch.goto("'+s[0]+'")');
+   if((p=find(m[1]))){holoHot(p);return hitch('hitch.open("'+p.name+'")')}
+   if(/^(https?:\/\/|[a-z0-9-]+(\.[a-z0-9-]+)+)/.test(m[1]))return hitch('hitch.view("'+m[1].replace(/"/g,'')+'")')}
+  return ''}
+ document.addEventListener('submit',function(e){if(e.target!==mkF)return;var q=mkI.value.trim();if(!q)return;var r=command(q);if(!r)return;e.preventDefault();e.stopImmediatePropagation();T.say(esc(q),1);T.say(r);mkI.value=''},true);
+ $('mkLog').addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.dataset.copy;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent=t})}catch(x){b.textContent=t}});
+ /* voice: Claude dictation inside Claude, the browser's speech recognition on the live site */
+ var DICT=null,listening=false,SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,heard='';
+ function micState(on){listening=on;mic.classList.toggle('rec',on);mic.setAttribute('aria-label',on?'Stop listening':'Speak a command')}
+ function send(){if(mkI.value.trim()){if(mkF.requestSubmit)mkF.requestSubmit();else mkF.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}}
+ try{if(window.claude&&window.claude.use)window.claude.use('dictation').then(function(d){if(!d)return;DICT=d;d.onPartial(function(x){mkI.value=(heard+' '+x.text).trim()});d.onFinal(function(x){heard=(heard+' '+x.text).trim();mkI.value=heard});d.onState(function(x){if(x.state==='listening')micState(true);else if(x.state==='idle'){var was=listening;micState(false);if(was)send()}})}).catch(function(){})}catch(e){}
+ mic.addEventListener('click',function(){
+  if(DICT){if(listening){DICT.stop().catch(function(){});return}heard='';DICT.start().catch(function(er){micState(false);T.say(er&&er.code==='not_granted'?'Voice input is switched off for this page. You can still type.':'I could not start listening. Try again, or type.')});return}
+  if(!SR){T.say('Voice input is not available in this browser. It works in Chrome and Edge. You can still type any command.');return}
+  if(rec){rec.stop();return}var fin=false;rec=new SR();rec.lang='en-AU';rec.interimResults=true;
+  rec.onresult=function(ev){var s='';for(var i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;mkI.value=s.trim();fin=ev.results[ev.results.length-1].isFinal};
+  rec.onerror=function(ev){T.say(ev.error==='not-allowed'||ev.error==='service-not-allowed'?'The microphone is blocked. Allow it for this site and try again, or type.':'I did not catch that. Try again.')};
+  rec.onend=function(){micState(false);rec=null;if(fin)send()};try{rec.start();micState(true)}catch(x){rec=null;micState(false)}});
+ /* plans: pick the role, then go to register */
+ document.addEventListener('click',function(e){var a=e.target.closest('[data-role]');if(a){var r=document.querySelector('input[name=role][value="'+a.dataset.role+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}
+  var c=e.target.closest('[data-council]');if(c){e.preventDefault();T.mkOpen(true);mkI.value='council ';mkI.focus()}});
+ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!wv.hidden&&wv.dataset.size==='full'){wvSize('half')}else if(!term.hidden&&term.contains(document.activeElement)){termOpen(false);tFab.focus()}});
+ window.TMX={viewerOpen:function(){return !wv.hidden},run:function(l){termOpen(true,true);return run(l)},command:function(q){return command(q)},out:out,IDX:IDX,LIVE:LIVE,cmd:XC,hook:HOOK,help:HELP};
+})();
+</script>
+<style>
+/* TradesMate Economy: market board, battle cards, multi-search, profile drawer */
+.mkt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.bc{position:relative;display:grid;grid-template-rows:auto auto 1fr;background:var(--panel);border:2px solid var(--ink);border-radius:10px;overflow:hidden;min-width:0;box-shadow:0 10px 22px -16px #0008}
+.bc .art{aspect-ratio:4/3;display:grid;place-items:center;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bch,var(--steel)) 82%,#000) 0 10px,var(--bch,var(--steel)) 10px 20px);color:#fff;font:900 46px/1 var(--f-display);letter-spacing:.04em;text-shadow:0 2px 0 #0006;overflow:hidden}
+.bc .art img{width:100%;height:100%;object-fit:cover;display:block}
+.bc .hd{padding:8px 10px 4px;display:grid;gap:2px}
+.bc .hd b{font:800 19px/1.05 var(--f-display);text-transform:uppercase;overflow-wrap:anywhere}
+.bc .hd small{font:600 10.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.bc .bd{padding:4px 10px 10px;display:grid;gap:5px;font-size:13.5px;align-content:start}
+.bc .bd p{margin:0;color:var(--mute)}
+.bc .pr{font:800 20px/1 var(--f-display)}
+.bc .tg{position:absolute;left:6px;top:6px;font:700 10px/1 var(--f-mono);letter-spacing:.1em;padding:4px 6px;border-radius:3px;background:var(--ink);color:var(--tape)}
+.bc .rm{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.stats>button,.stats>span{min-width:0;display:flex;justify-content:space-between;gap:6px;padding:5px 7px;border-radius:4px;border:1px solid var(--line);background:var(--ground);color:var(--ink);font:600 12px/1.2 var(--f-mono)}
+.stats>button{cursor:pointer}.stats>button:hover{border-color:var(--hivis);background:color-mix(in srgb,var(--hivis) 16%,var(--ground))}
+.stats .win{border-color:var(--ok);color:var(--ok)}.stats .lose{border-color:var(--hivis);color:var(--hivis)}
+.bc.back .art{aspect-ratio:auto;height:100%;min-height:250px;grid-row:1/-1;background:repeating-linear-gradient(45deg,var(--ink) 0 12px,color-mix(in srgb,var(--ink) 80%,var(--tape)) 12px 24px);color:var(--tape);font-size:30px}
+.arena{display:grid;grid-template-columns:minmax(0,230px) auto minmax(0,230px);gap:18px;align-items:center;justify-content:center}
+.arena .vs{font:900 40px/1 var(--f-display);color:var(--hivis)}
+.score{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font:600 14px/1.3 var(--f-mono)}
+.score b{font:800 26px/1 var(--f-display)}
+#bcMsg{font-weight:600;min-height:1.5em;margin:12px 0 0;text-align:center}
+.srch{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.srch form{display:flex;gap:8px;padding:12px}
+.srch input{flex:1;min-width:0;font:16px var(--f-body);padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--ground);color:var(--ink)}
+.srch-t{display:flex;overflow-x:auto;border-block:1px solid var(--line)}
+.srch-t button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px;font:800 16px/1 var(--f-display);text-transform:uppercase;color:var(--mute);cursor:pointer}
+.srch-t button[aria-selected="true"]{color:var(--ink);border-color:var(--hivis)}
+.srch-b{padding:14px;display:grid;gap:8px;min-height:120px;align-content:start}
+.sr{display:grid;gap:2px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.sr b{font-weight:600}.sr small{font:12px/1.3 var(--f-mono);color:var(--mute);overflow-wrap:anywhere}
+.sr:hover b{color:var(--hivis)}
+.engs{display:flex;flex-wrap:wrap;gap:8px}
+/* profile drawer */
+.pf-btn{font:600 13px/1 var(--f-body);padding:8px 12px;border-radius:3px;border:2px solid var(--hivis-ink);background:var(--hivis-ink);color:var(--tape);cursor:pointer}
+.pf{position:fixed;z-index:50;top:0;right:0;bottom:0;width:min(420px,94vw);display:flex;flex-direction:column;color:var(--holo-ink);background:linear-gradient(var(--holo-bg),var(--holo-bg)),repeating-linear-gradient(0deg,rgba(94,242,255,.08) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);border-left:1px solid var(--holo-line);box-shadow:-10px 0 40px rgba(94,242,255,.25);transform:translateX(104%);transition:transform .28s ease;padding-top:env(safe-area-inset-top,0px)}
+.pf.on{transform:none}
+.pf-h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--holo-line)}
+.pf-h b{flex:1;font:800 22px/1 var(--f-display);letter-spacing:.12em;color:var(--holo);text-shadow:0 0 10px var(--holo)}
+.pf-h button{min-width:32px;height:32px;border-radius:4px;border:1px solid var(--holo-line);background:rgba(94,242,255,.08);color:var(--holo-ink);cursor:pointer}
+.pf-s{flex:1;overflow:auto;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;align-content:start}
+.pf details{border:1px solid var(--holo-line);border-radius:8px;background:rgba(94,242,255,.05)}
+.pf summary{cursor:pointer;padding:10px 12px;font:800 17px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--holo2)}
+.pf .in{padding:0 12px 12px;display:grid;gap:9px;font-size:14px}
+.pf .in p{margin:0;color:var(--holo-dim);font-size:13px}
+.pf label{font:600 10.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--holo-dim)}
+.pf input[type=text],.pf select{width:100%;font:14px var(--f-body);padding:8px 9px;border:1px solid var(--holo-line);border-radius:4px;background:rgba(0,0,0,.35);color:var(--holo-ink)}
+.pf :focus-visible{outline:2px solid var(--holo2);outline-offset:2px}
+.pb{display:flex;flex-wrap:wrap;gap:6px}
+.pb button,.pb a{font:600 12px/1 var(--f-mono);padding:8px 9px;border-radius:4px;border:1px solid var(--holo-line);background:rgba(94,242,255,.08);color:var(--holo-ink);cursor:pointer;text-decoration:none}
+.pb button:hover,.pb a:hover{background:var(--holo);color:#04202a}
+.pb .hot{background:var(--holo2);color:#1a1206;border-color:var(--holo2)}
+.who{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}
+.who svg{width:84px;height:84px;filter:drop-shadow(0 0 10px rgba(94,242,255,.6))}
+.who b{font:800 24px/1 var(--f-display);text-transform:uppercase;overflow-wrap:anywhere}
+.who small{display:block;font:12px/1.4 var(--f-mono);color:var(--holo-dim)}
+.gg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.gg svg{width:100%;max-width:72px;display:block;margin:0 auto}
+.gg span{font:600 10px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--holo-dim)}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sw button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 10px currentColor}
+.dv{display:grid;gap:4px;font:12.5px/1.4 var(--f-mono)}
+.dv div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--holo-line);padding:3px 0}
+.dv div span:first-child{color:var(--holo-dim)}
+.dv div span:last-child{text-align:right;overflow-wrap:anywhere}
+.mtb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.mtb input{flex:1;min-width:150px;font:14.5px var(--f-body);padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink)}
+.mtb select{font:14px var(--f-body);padding:9px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink)}
+.mvb{display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.mvb button{border:0;background:var(--panel);color:var(--ink);font:600 12px/1 var(--f-mono);padding:10px 10px;cursor:pointer}
+.mvb button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.lst.v-list{grid-template-columns:1fr;gap:8px}
+.lst.v-list .bc{grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto 1fr}
+.lst.v-list .bc .art{grid-row:1/3;aspect-ratio:auto;min-height:92px;font-size:28px}
+.lst.v-list .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lst.v-details{display:block}
+.mkt>*{min-width:0}
+.go2{font:600 12px/1 var(--f-mono);padding:6px 9px;border-radius:3px;border:1px solid var(--line);background:var(--ground);color:var(--ink);cursor:pointer}
+@media (max-width:520px){.lst.v-list .stats{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.mkt{grid-template-columns:1fr}.arena{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}.arena .vs{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.pf{transition:none}}
+</style>
+
+<aside class="pf" id="pf" hidden aria-label="Your JEDI profile">
+ <div class="pf-h"><b>JEDI PROFILE</b><button id="pfX" aria-label="Close profile">✕</button></div>
+ <div class="pf-s">
+  <div class="who"><div id="pfAv"></div><div><b id="pfName">Guest</b><small id="pfRole">Not signed in · preview</small><small id="pfPlan"></small></div></div>
+  <div class="gg" id="pfG" aria-label="Profile gauges"></div>
+  <div class="pb"><a class="hot" id="pfSign" href="#account">Sign in</a><a href="https://auth.jeditek.net/profile" target="_blank" rel="noopener">Profile at JEDI Central Auth ↗</a><a href="#plans">Plans</a></div>
+  <details open><summary>Membership</summary><div class="in" id="pfMem"></div></details>
+  <details><summary>Avatar builder</summary><div class="in">
+   <label for="pfIni">Initials</label><input type="text" id="pfIni" maxlength="3" autocomplete="off">
+   <label>Shape</label><div class="pb" id="pfShape"></div>
+   <label>Colour</label><div class="sw" id="pfCol"></div>
+   <div class="pb"><a href="https://jedi-camp.manus.space" target="_blank" rel="noopener">3D builder · JEDI Camp ↗</a></div>
+   <p>Signed in, the badge is saved to your JEDI account and shows in JEDI Central Auth too. The 3D builder opens the JEDI Camp portal.</p></div></details>
+  <details open><summary>Control panel</summary><div class="in">
+   <div class="pb" id="pfCmd"></div>
+   <p>Each button runs a Python Hitch command. You can also ask Michael for any of them.</p></div></details>
+  <details><summary>Device tracker</summary><div class="in">
+   <div class="dv" id="pfDev"></div>
+   <label for="pfDn">Name this device</label><input type="text" id="pfDn" maxlength="30" autocomplete="off" placeholder="Ute tablet">
+   <div class="pb"><button type="button" id="pfDadd">Add this device</button><a href="https://lock-on-target-jeditek.manus.space" target="_blank" rel="noopener">Track on Lock On Target ↗</a></div>
+   <div class="dv" id="pfDl"></div>
+   <p>When you are signed in, your devices are saved to your JEDI account. Live tracking is done in Lock On Target.</p></div></details>
+  <details><summary>Integrations</summary><div class="in">
+   <div class="pb"><button type="button" data-v="https://jedi-tag-at.manus.space">JEDI Tag-At · rank, permissions, God Mode</button><button type="button" data-v="https://lock-on-target-jeditek.manus.space">Lock On Target · devices</button><button type="button" data-v="https://jedi-opps.manus.space">JEDI Opps · operations</button></div>
+   <p>Each one opens through the terminal in the web viewer on the live site, or in a new tab here. They share your JEDI account once each portal has its sign-in hook.</p></div></details>
+  <details><summary>Storage</summary><div class="in">
+   <div class="dv" id="pfSt"></div>
+   <div class="pb"><button type="button" id="pfExp">Copy my data</button><button type="button" id="pfClr">Clear everything</button></div>
+   <p id="pfStN" aria-live="polite">◐ means saved on this device only. Nothing here is on your account yet.</p></div></details>
+  <details><summary>User manager</summary><div class="in">
+   <p>Your sign-in, password and membership are managed at JEDI Central Auth. Enterprise accounts add and remove staff there.</p>
+   <div class="pb"><a href="https://auth.jeditek.net/" target="_blank" rel="noopener">Open user manager ↗</a><a href="#economy">My listings</a><a href="#cards">My battle cards</a></div></div></details>
+ </div>
+</aside>
+
+<script>
+(function(){
+ var T=window.TM,X=window.TMX;if(!T||!X)return;var esc=T.esc,$=function(i){return document.getElementById(i)};
+ var ls={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));sync(k);return true}catch(e){return false}}};
+ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+ var STAT=['Power','Speed','Craft','Reach'],HUES=['#2e5f80','#b5670a','#2f8a4a','#7a3f9d','#b0343c','#3d6b6b'];
+ function mk(name,kind,extra){var h=hash(name.toLowerCase());var c={name:name,kind:kind,hue:HUES[h%HUES.length],s:STAT.map(function(_,i){return 20+((h>>>(i*7))%80)})};if(extra)for(var k in extra)c[k]=extra[k];return c}
+ function ini(n){return n.split(/[\s&-]+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
+ function card(c,o){o=o||{};if(o.back)return '<div class="bc back"><div class="art">MICHAEL</div></div>';
+  return '<div class="bc" style="--bch:'+c.hue+'">'+(c.tag?'<span class="tg">'+esc(c.tag)+'</span>':'')+(o.rm?'<button class="rm" data-rm="'+o.rm+'" aria-label="Remove '+esc(c.name)+'">✕</button>':'')
+   +'<div class="art">'+(c.img?'<img alt="" src="'+c.img+'">':esc(ini(c.name)))+'</div><div class="hd"><b>'+esc(c.name)+'</b><small>'+esc(c.kind)+(c.where?' · '+esc(c.where):'')+'</small></div><div class="bd">'
+   +(c.price?'<span class="pr">'+esc(c.price)+'</span>':'')+(c.line?'<p>'+esc(c.line)+'</p>':'')+(c.contact?'<p>'+esc(c.contact)+'</p>':'')
+   +'<div class="stats">'+STAT.map(function(n,i){var cl=o.res?(o.res[i]||''):'';return o.play?'<button type="button" data-st="'+i+'"><span>'+n+'</span><b>'+c.s[i]+'</b></button>':'<span class="'+cl+'"><span>'+n+'</span><b>'+c.s[i]+'</b></span>'}).join('')+'</div></div></div>'}
+
+ /* ---------- market board ---------- */
+ var EX=[mk('Reo mesh offcuts','Product',{price:'$40 the lot',where:'Boulder',line:'Six sheets of SL72, cut ends, pick up only.',tag:'EXAMPLE'}),mk('Mini excavator hire','Hire',{price:'By the day',where:'Kalgoorlie',line:'1.7 tonne with trailer and three buckets.',tag:'EXAMPLE'}),mk('Split system install','Service',{price:'Quote on request',where:'Goldfields',line:'Licensed air-con and refrigeration, back-to-back installs.',tag:'EXAMPLE'})];
+ var mine=ls.get('tm_market',[]),img='';
+ var MV=ls.get('tm_mview',{v:'icons',s:'new'});
+ function mItems(){var f=$('mkQ2').value.toLowerCase(),k='',d='';f=f.replace(/\bkind:(\S+)/,function(_,x){k=x;return ''}).replace(/\bdate:(\S+)/,function(_,x){d=x;return ''}).trim();var w=f.split(/\s+/).filter(Boolean),now=Date.now(),day=864e5;
+  var a=mine.map(function(c,i){return {c:c,i:i+1}}).concat(EX.map(function(c){return {c:c,i:0}})).filter(function(x){var c=x.c;if(k&&c.kind.toLowerCase().indexOf(k)!==0)return false;if(d){var age=now-(c.t||0);if(!c.t||(d==='today'&&age>day)||(d==='week'&&age>7*day))return false}var s=(c.name+' '+c.kind+' '+(c.line||'')+' '+(c.where||'')).toLowerCase();return w.every(function(y){return s.indexOf(y)>-1})});
+  if(MV.s==='name')a.sort(function(x,y){return x.c.name.localeCompare(y.c.name)});else if(MV.s==='power')a.sort(function(x,y){return y.c.s[0]-x.c.s[0]});else if(MV.s==='kind')a.sort(function(x,y){return x.c.kind.localeCompare(y.c.kind)||x.c.name.localeCompare(y.c.name)});return a}
+ function drawMkt(){var a=mItems(),L=$('mkList');L.className='lst v-'+MV.v;$('mkS').value=MV.s;[].forEach.call(document.querySelectorAll('[data-mv]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.mv===MV.v))});
+  if(!a.length)L.innerHTML='<p class="note">No listing matches that filter.</p>';
+  else if(MV.v==='details')L.innerHTML='<div class="board" role="region" aria-label="Listings" tabindex="0"><table><thead><tr><th>Listing</th><th>Kind</th><th>Price</th><th>Where</th><th>Power</th><th>Saved</th><th></th></tr></thead><tbody>'+a.map(function(x){var c=x.c;return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.kind)+'</td><td>'+esc(c.price||'')+'</td><td>'+esc(c.where||'')+'</td><td class="n">'+c.s[0]+'</td><td>'+(x.i?(window.TMSYNCED?'● On your account':'◐ On this device'):'Example')+'</td><td>'+(x.i?'<button type="button" class="go2" data-rm="'+x.i+'" aria-label="Remove '+esc(c.name)+'">Remove</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+  else L.innerHTML=a.map(function(x){return card(x.c,x.i?{rm:String(x.i)}:{})}).join('');
+  $('mkCount').textContent=(mine.length?mine.length+' of yours, 3 examples':'3 examples')+(a.length<mine.length+3?' · showing '+a.length:'');gauges();if(window.TMSTORE)window.TMSTORE()}
+ $('mkQ2').addEventListener('input',drawMkt);$('mkS').addEventListener('change',function(){MV.s=this.value;ls.set('tm_mview',MV);drawMkt()});
+ document.querySelector('.mvb').addEventListener('click',function(e){var b=e.target.closest('[data-mv]');if(b){MV.v=b.dataset.mv;ls.set('tm_mview',MV);drawMkt()}});
+ $('mkList').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;mine.splice(+b.dataset.rm-1,1);ls.set('tm_market',mine);drawMkt()});
+ $('mkPic').addEventListener('change',function(){var f=this.files&&this.files[0];img='';if(!f||!/^image\//.test(f.type))return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var w=360,h=Math.round(im.height*w/im.width),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);try{img=cv.toDataURL('image/jpeg',.72)}catch(e){img=''}$('mkNote').textContent=img?'Picture ready.':'That picture could not be read.'};im.src=r.result};r.readAsDataURL(f)});
+ $('mkForm').addEventListener('submit',function(e){e.preventDefault();var v=function(i){return $(i).value.trim()};if(!v('mkT'))return;if(mine.length>=24){$('mkNote').textContent='You have 24 listings. Remove one first.';return}
+  var c=mk(v('mkT'),$('mkK').value,{price:v('mkP'),where:v('mkW'),line:v('mkL'),contact:v('mkC'),tag:'YOURS',t:Date.now()});if(img)c.img=img;mine.unshift(c);
+  if(!ls.set('tm_market',mine)){delete c.img;ls.set('tm_market',mine);$('mkNote').textContent='Posted without the picture: this device is out of storage.'}else $('mkNote').textContent=tok()?'Posted and saved to your JEDI account. It is also in your battle deck.':'Posted. It is also in your battle deck.';this.reset();img='';drawMkt();X.out('market: listing posted · '+esc(c.name),'d')});
+
+ /* ---------- battle cards ---------- */
+ var G=null,wins=ls.get('tm_wins',0);
+ function deck(){return T.TRADES.map(function(t){return mk(t,'Trade')}).concat(mine.map(function(c){var d={};for(var k in c)d[k]=c[k];d.price='';d.line='';d.contact='';return d}))}
+ function newGame(){var d=deck();for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=d[i];d[i]=d[j];d[j]=t}var h=Math.min(6,d.length>>1);G={me:d.slice(0,h),mk:d.slice(h,h*2),pot:[],over:false};drawGame('Pick the stat you think beats Michael\'s card.')}
+ function drawGame(msg,res){if(!G)return;$('bcMe').textContent=G.me.length;$('bcMk').textContent=G.mk.length;$('bcWins').textContent=wins;$('bcMsg').textContent=msg||'';
+  if(G.over){$('bcArena').innerHTML='';return}
+  $('bcArena').innerHTML=(res?card(res.a,{res:res.ra}):card(G.me[0],{play:true}))+'<span class="vs" aria-hidden="true">VS</span>'+(res?card(res.b,{res:res.rb}):card(null,{back:true}))+(res?'<div style="grid-column:1/-1;text-align:center"><button class="btn hv" type="button" id="bcNext">Next card</button></div>':'')}
+ function play(i){if(!G||G.over)return;var a=G.me.shift(),b=G.mk.shift(),ra=[],rb=[],msg;G.pot.push(a,b);
+  if(a.s[i]>b.s[i]){G.me=G.me.concat(G.pot);G.pot=[];ra[i]='win';rb[i]='lose';msg=STAT[i]+' '+a.s[i]+' beats '+b.s[i]+'. You take the cards.'}
+  else if(a.s[i]<b.s[i]){G.mk=G.mk.concat(G.pot);G.pot=[];ra[i]='lose';rb[i]='win';msg=STAT[i]+' '+b.s[i]+' beats '+a.s[i]+'. Michael takes the cards.'}
+  else msg='A draw on '+STAT[i]+'. The cards stay in the pot for the next round.';
+  G.last={a:a,b:b,ra:ra,rb:rb};drawGame(msg,G.last)}
+ function next(){if(!G.me.length||!G.mk.length){G.over=true;var won=G.me.length>G.mk.length;if(won){wins++;ls.set('tm_wins',wins)}drawGame(won?'You won the deck. Well played.':'Michael won the deck this time.');gauges();return}drawGame('Pick a stat.')}
+ $('bcArena').addEventListener('click',function(e){var s=e.target.closest('[data-st]');if(s){play(+s.dataset.st);var n=$('bcNext');if(n)n.focus();return}if(e.target.closest('#bcNext'))next()});
+ $('bcNew').addEventListener('click',newGame);
+
+ /* ---------- multi-search ---------- */
+ var ENG=[['JEDI sites',''],['Google','https://www.google.com/search?q='],['Bing','https://www.bing.com/search?q='],['DuckDuckGo','https://duckduckgo.com/?q='],['Brave','https://search.brave.com/search?q='],['Wikipedia','https://en.wikipedia.org/w/index.php?search='],['YouTube','https://www.youtube.com/results?search_query=']],sCur='JEDI sites';
+ function local(q){var kd='';q=q.replace(/\bkind:(\S+)/i,function(_,x){kd=x.toLowerCase();return ''});var w=q.toLowerCase().split(/\s+/).filter(Boolean),hit=function(s){s=s.toLowerCase();return w.every(function(x){return s.indexOf(x)>-1})},r=[];
+  X.IDX.forEach(function(p){if(hit(p.name+' '+p.cat+' '+p.url))r.push([p.name,p.cat+' · '+p.url,p.url,1,'portal'])});
+  [].forEach.call(document.querySelectorAll('main section[id]'),function(s){var h=s.querySelector('h2');if(h&&hit(s.textContent))r.push([h.textContent,'On this page · #'+s.id,'#'+s.id,0,'section'])});
+  mine.concat(EX).forEach(function(c){if(hit(c.name+' '+c.kind+' '+(c.line||'')+' '+(c.where||'')))r.push([c.name,'Market listing · '+c.kind,'#economy',0,'listing'])});
+  T.TRADES.forEach(function(t){if(hit(t))r.push([t,'Trade on the register','#trades',0,'trade'])});(window.TMOPS||[]).forEach(function(o){if(hit(o[1]+' '+o[2]+' '+o[0]))r.push([o[1],'Operation · say “'+o[2]+'”','#ops',0,'operation'])});return kd?r.filter(function(x){return x[4].indexOf(kd)===0}):r}
+ function drawS(){var q=$('sQ').value.trim();$('sTabs').innerHTML=ENG.map(function(e){return '<button role="tab" aria-selected="'+(e[0]===sCur)+'" data-e="'+e[0]+'">'+e[0]+'</button>'}).join('');var b=$('sBody');
+  if(!q){b.innerHTML='<p class="note">Type what you are looking for. JEDI sites searches every portal, this page, the market, the trades register and the operations list at once. Narrow it with kind:portal, kind:section, kind:listing, kind:trade or kind:operation. The other tabs hand the same words to that search engine.</p>';return}
+  if(sCur==='JEDI sites'){var r=local(q);b.innerHTML=r.length?r.map(function(x){return '<a class="sr" href="'+esc(x[2])+'"'+(x[3]?' target="_blank" rel="noopener"':'')+'><b>'+esc(x[0])+(x[3]?' ↗':'')+'</b><small>'+esc(x[1])+'</small></a>'}).join(''):'<p class="note">Nothing in the JEDI index matches. Try the web tabs.</p>';return r.length}
+  var e=ENG.filter(function(x){return x[0]===sCur})[0],u=e[1]+encodeURIComponent(q);
+  b.innerHTML='<p style="margin:0">Search engines do not allow their results to be shown inside another page, so this opens in a new tab.</p><div class="engs"><a class="btn hv" href="'+esc(u)+'" target="_blank" rel="noopener">Search '+esc(sCur)+' for “'+esc(q)+'” ↗</a></div><p class="note">All at once:</p><div class="engs">'+ENG.slice(1).map(function(x){return '<a class="btn alt" style="padding:9px 12px;font-size:13.5px" href="'+esc(x[1]+encodeURIComponent(q))+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>'}).join('')+'</div>'}
+ $('sForm').addEventListener('submit',function(e){e.preventDefault();drawS()});$('sQ').addEventListener('input',function(){if(sCur==='JEDI sites')drawS()});
+ $('sTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){sCur=b.dataset.e;drawS()}});
+ function search(q,eng){if(eng){var m=ENG.filter(function(x){return x[0].toLowerCase().indexOf(eng)===0})[0];if(m)sCur=m[0]}else sCur='JEDI sites';$('sQ').value=q;var n=drawS();location.hash='#search';$('search').scrollIntoView({block:'start'});return sCur==='JEDI sites'?(n||0)+' matches across the JEDI index for '+esc(q)+'. They are in the Search section.':'Ready to search '+sCur+' for '+esc(q)+'. Press the button in the Search section.'}
+
+ /* ---------- profile drawer ---------- */
+ var pf=$('pf'),P=ls.get('tm_profile',{ini:'',shape:0,col:0}),COL=['#5ef2ff','#b6ff5e','#ff8a33','#ffd23f','#d59bff','#ff6b7d'],SH=['Shield','Hex','Disc','Diamond'];
+ function shape(i,c){var p=['M50 4 92 20v30c0 24-18 40-42 46C26 90 8 74 8 50V20z','M50 4 90 27v46L50 96 10 73V27z','','M50 4 96 50 50 96 4 50z'][i];return i===2?'<circle cx="50" cy="50" r="46" fill="'+c+'" fill-opacity=".18" stroke="'+c+'" stroke-width="3"/>':'<path d="'+p+'" fill="'+c+'" fill-opacity=".18" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>'}
+ function signed(){return document.body.classList.contains('signed')}
+ function nm(){var n='';try{n=sessionStorage.getItem('tm_name')||''}catch(e){}return n}
+ function arc(v,lab,txt){var c=2*Math.PI*30,f=Math.max(0,Math.min(1,v));return '<div><svg viewBox="0 0 72 72" role="img" aria-label="'+esc(lab+': '+txt)+'"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(94,242,255,.2)" stroke-width="6"/><circle cx="36" cy="36" r="30" fill="none" stroke="#b6ff5e" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle" fill="#e9fbff" font-size="15" font-weight="700" font-family="monospace">'+esc(txt)+'</text></svg><span>'+esc(lab)+'</span></div>'}
+ function gauges(){if(!$('pfG'))return;var dev=ls.get('tm_devices',[]),done=[signed(),!!P.ini,mine.length>0,dev.length>0].filter(Boolean).length;
+  $('pfG').innerHTML=arc(done/4,'Profile',done*25+'%')+arc(Math.min(mine.length,24)/24,'Listings',String(mine.length))+arc(Math.min(wins,10)/10,'Deck wins',String(wins))+arc(Math.min(dev.length,5)/5,'Devices',String(dev.length))}
+ function drawPf(){var n=nm(),c=COL[P.col]||COL[0],i=(P.ini||ini(n||'Guest')).slice(0,3).toUpperCase();
+  $('pfAv').innerHTML='<svg viewBox="0 0 100 100" role="img" aria-label="Your avatar badge">'+shape(P.shape,c)+'<text x="50" y="61" text-anchor="middle" fill="'+c+'" font-size="30" font-weight="800" font-family="Big Shoulders Display,Arial Narrow,sans-serif">'+esc(i)+'</text></svg>';
+  $('pfName').textContent=n||'Guest';$('pfRole').textContent=signed()?'Signed in with JEDI Central Auth':'Not signed in · preview';$('pfPlan').textContent=signed()?(ME&&ME.user.jedi_master?'JEDI Master':'Membership details are below.'):'Sign in to see your plan and membership.';$('pfSign').hidden=signed();
+  $('pfShape').innerHTML=SH.map(function(s,k){return '<button type="button" data-sh="'+k+'" aria-pressed="'+(k===P.shape)+'"'+(k===P.shape?' class="hot"':'')+'>'+s+'</button>'}).join('');
+  $('pfCol').innerHTML=COL.map(function(x,k){return '<button type="button" data-co="'+k+'" aria-pressed="'+(k===P.col)+'" aria-label="Colour '+(k+1)+'" style="background:'+x+';color:'+x+'"></button>'}).join('');
+  if(document.activeElement!==$('pfIni'))$('pfIni').value=P.ini;devs();gauges();store();drawMem();loadMe()}
+ function devInfo(){var u=navigator.userAgent,os=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Mac OS/.test(u)?'macOS':/Linux/.test(u)?'Linux':'Unknown',br=/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser',tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+  return [['System',os+' · '+br],['Screen',screen.width+' × '+screen.height],['Network',navigator.onLine?'online':'offline'],['Language',navigator.language||''],['Time zone',tz],['Installed app',matchMedia('(display-mode: standalone)').matches?'yes':'no']]}
+ function devs(){$('pfDev').innerHTML=devInfo().map(function(r){return '<div><span>'+r[0]+'</span><span>'+esc(r[1])+'</span></div>'}).join('');var d=ls.get('tm_devices',[]);
+  $('pfDl').innerHTML=d.map(function(x,k){return '<div><span>'+esc(x.name)+'</span><span>'+esc(x.sys)+' · seen '+esc(new Date(x.t).toLocaleDateString())+' <button type="button" data-dd="'+k+'" aria-label="Remove '+esc(x.name)+'" style="background:none;border:0;color:inherit;cursor:pointer">✕</button></span></div>'}).join('')}
+ $('pfDadd').addEventListener('click',function(){var d=ls.get('tm_devices',[]),n=$('pfDn').value.trim()||'This device';if(d.length>=12)return;d.unshift({name:n.slice(0,30),sys:devInfo()[0][1],t:Date.now()});ls.set('tm_devices',d);$('pfDn').value='';drawPf();X.out('device tracker: '+esc(n)+' added','d')});
+ $('pfDl').addEventListener('click',function(e){var b=e.target.closest('[data-dd]');if(!b)return;var d=ls.get('tm_devices',[]);d.splice(+b.dataset.dd,1);ls.set('tm_devices',d);drawPf()});
+ $('pfShape').addEventListener('click',function(e){var b=e.target.closest('[data-sh]');if(b){P.shape=+b.dataset.sh;ls.set('tm_profile',P);drawPf()}});
+ $('pfCol').addEventListener('click',function(e){var b=e.target.closest('[data-co]');if(b){P.col=+b.dataset.co;ls.set('tm_profile',P);drawPf()}});
+ $('pfIni').addEventListener('input',function(){P.ini=this.value.replace(/[^A-Za-z0-9]/g,'').slice(0,3);ls.set('tm_profile',P);drawPf()});
+ var CMD=[['Status','hitch.status()'],['Ping beacons','hitch.beacons()'],['Network map','hitch.map()'],['Processes','hitch.procs()'],['Who am I','hitch.whoami()'],['List portals','hitch.list()'],['Navigation','hitch.nav("on")'],['Fleet hub','hitch.view("https://fleet.jeditek.net/fleet/")'],['God Mode','hitch.god()'],['Market','hitch.market()'],['Battle cards','hitch.cards()']];
+ $('pfCmd').innerHTML=CMD.map(function(c,i){return '<button type="button" data-c="'+i+'" title="'+esc(c[1])+'">'+c[0]+'</button>'}).join('');
+ $('pfCmd').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b)X.run(CMD[+b.dataset.c][1])});
+ pf.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b)X.run('hitch.view("'+b.dataset.v+'")');var a=e.target.closest('a[href^="#"]');if(a)pfOpen(false)});
+ var pfBtn=document.createElement('button');pfBtn.className='pf-btn';pfBtn.id='pfBtn';pfBtn.textContent='◉ Profile';pfBtn.setAttribute('aria-expanded','false');pfBtn.setAttribute('aria-controls','pf');var ab=document.querySelector('.acct-btns');ab.parentNode.insertBefore(pfBtn,ab);
+ function pfOpen(o){pfBtn.setAttribute('aria-expanded',String(o));if(o){drawPf();pf.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){pf.classList.add('on')})});$('pfX').focus()}else{pf.classList.remove('on');setTimeout(function(){if(!pf.classList.contains('on'))pf.hidden=true},300)}}
+ pfBtn.addEventListener('click',function(){pfOpen(pf.hidden)});$('pfX').addEventListener('click',function(){pfOpen(false);pfBtn.focus()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pf.hidden){pfOpen(false);pfBtn.focus()}});
+
+ /* ---------- terminal commands and what Michael knows ---------- */
+ function go(id){location.hash='#'+id;var el=$(id);if(el)el.scrollIntoView({block:'start'})}
+ X.cmd.profile=function(){pfOpen(true);X.out('profile drawer → open');return 'Your profile is open on the right: avatar, gauges, control panel, device tracker and integrations.'};
+ X.cmd.market=function(){go('economy');X.out('page → #economy · '+mine.length+' of your listings');return 'Here is the market board. Any account can post a listing for any product or service.'};
+ X.cmd.cards=function(){go('cards');if(!G)newGame();X.out('battle cards → deck of '+deck().length);return 'JEDI Battle Cards are ready. Pick a stat to play your top card against mine.'};
+ X.cmd.search=function(a){if(!a){go('search');return 'The Search section is open.'}var m=a.match(/^(.*?)["']?\s*,\s*["']?(\w+)$/);X.out('search → '+esc(a));return search(m?m[1]:a,m?m[2].toLowerCase():'')};
+ X.cmd.devices=function(){pfOpen(true);var d=pf.querySelectorAll('details')[2];if(d)d.open=true;devInfo().forEach(function(r){X.out('  '+r[0]+': '+esc(r[1]))});return 'This device is listed in the terminal and in the Device tracker in your profile.'};
+ X.help.push(['hitch.profile()','open your profile drawer'],['hitch.devices()','this device and your device list'],['hitch.market()','the market board'],['hitch.cards()','play JEDI Battle Cards'],['hitch.search("words", "google")','search JEDI sites, or hand off to an engine']);
+ var KB2=[[['economy','market','listing','sell','product','post an ad','buy'],'The TradesMate Economy is the market board. Any account can post a listing for any product, service, hire or job, with a picture and a price. Every listing also becomes a JEDI Battle Card.','#economy','Open the market'],
+  [['battle card','cards','card game','deck','play'],'JEDI Battle Cards is a top-trumps game. Cards are dealt from the 22 trades plus your own listings, six each. Pick the stat you think beats my card: Power, Speed, Craft or Reach. Take all twelve to win.','#cards','Play a round'],
+  [['profile','avatar','badge','3d'],'Your profile slides out from the right. It holds your avatar badge, the link to the 3D builder, gauges, the control panel, the device tracker and the Tag-At, Lock On Target and Opps integrations. Say "open profile".','#top','Back to the top'],
+  [['device','tracker','track','lock on'],'The device tracker in your profile shows this device and the ones you have added. Live tracking is done in Lock On Target. Say "my devices".','#top','Back to the top'],
+  [['search','find','google','bing','look up'],'Say "search" and your words to search every JEDI portal, this page, the market and the trades register at once. Add "on google", "on bing", "on duckduckgo", "on brave", "on wikipedia" or "on youtube" to hand the words to that engine.','#search','Open search'],
+  [['price','cost','plan','trial','jedi master','enterprise','membership','student','free'],'Customers and students are free. Tradies get 30 days free with no card, then it is $60 per month, and paying makes you a JEDI Master. Enterprise for trade businesses is $100 per month and includes JEDI Master. Paying happens in your account at JEDI Central Auth.','#plans','See the plans'],
+  [['terminal','hitch','python','command'],'The Python Hitch terminal is the >_ button, bottom left. It shows every command I run. Type help in it for the full list, or use the control panel buttons in your profile.','#top','Back to the top'],
+  [['beacon','tricorder','command chair','vpn','alpha bravo','infrastructure'],'Homing beacons report to the Fleet hub, relay tricorders are the JEDI Fleet Companion, and the command chair is JEDI Command. Alpha Bravo Network clients come in through the Wongi VPN Browser. The Network map section shows how they connect.','#map','Open the network map'],
+  [['god mode','tag-at','rank','permission'],'God Mode, ranks and permissions live at JEDI Tag-At. The God Mode button is in the navigation display and in your profile control panel. You sign in there.','#top','Back to the top']];
+ X.hook.push(function(q,t){var m;
+  if((m=q.match(/^(?:ask )?(?:the )?(?:high )?(?:jedi )?council[,: ]+(.+)/i))&&tok()){var cq=m[1].trim();
+   if(/^(answers?|replies|reply|inbox)$/i.test(cq)){api('/council').then(function(j){var l=j.questions||[];T.say(l.length?l.map(function(x){return '<b>'+esc(x.reference)+'</b> '+esc(x.question)+'<br>'+(x.answer?'Council: '+esc(x.answer):'<i>Waiting for an answer.</i>')}).join('<br><br>'):'You have not asked the Council anything yet.')}).catch(function(er){T.say(esc(er.message))});return 'Checking the Council inbox…'}
+   api('/council',{question:cq}).then(function(j){T.say('Sent to the High JEDI Council. Your reference is <b>'+esc(j.reference)+'</b>. Say “council answers” to check for a reply.');X.out('council: question '+esc(j.reference)+' sent','d')}).catch(function(er){T.say(esc(er.message))});return 'Sending your question to the High JEDI Council…'}
+  if(/\b(open|show|my)\b.*\bprofile\b/.test(t)||t==='profile')return X.run('hitch.profile()');
+  if(/\b(my )?devices?\b/.test(t)&&/\b(my|show|track|list|open)\b/.test(t))return X.run('hitch.devices()');
+  if(/\b(storage|saved data|clean ?up|what is saved)\b/.test(t))return X.run('hitch.storage()');
+  if(/\b(open|show|go to)\b.*\b(market|economy|listings?)\b/.test(t))return X.run('hitch.market()');
+  if(/\b(play|open|start|deal)\b.*\b(cards?|battle)\b/.test(t))return X.run('hitch.cards()');
+  if((m=q.match(/^(?:search|find|look up|google|bing)\s+(?:for\s+)?(.+?)(?:\s+(?:on|in|with)\s+(google|bing|duckduckgo|brave|wikipedia|youtube))?$/i))){var e=(m[2]||(/^(google|bing)/i.test(q)?q.match(/^(\w+)/)[1]:'')).toLowerCase();return X.run('hitch.search("'+m[1].replace(/"/g,'')+(e?'", "'+e:'')+'")')}
+  var best=null,bs=0;KB2.forEach(function(k){var s=0;k[0].forEach(function(w){if((' '+t+' ').indexOf(w)>-1)s+=w.length});if(s>bs){bs=s;best=k}});
+  if(best&&bs>=4)return best[1]+' <a href="'+best[2]+'">'+best[3]+' →</a>';return ''});
+ /* membership and in-app payments, all through JEDI Central Auth */
+ var AUTH='https://auth.jeditek.net',ME=null,meT=0,memMsg='',bankShow='';
+ function tok(){try{return sessionStorage.getItem('tm_token')||''}catch(e){return ''}}
+ function api(path,body){return fetch(AUTH+path,{method:body?'POST':'GET',headers:body?{'Authorization':'Bearer '+tok(),'Content-Type':'application/x-www-form-urlencoded'}:{'Authorization':'Bearer '+tok()},body:body?new URLSearchParams(body).toString():undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'The request did not go through.');return j})})}
+ function loadMe(force){if(!tok())return;if(!force&&Date.now()-meT<60000)return;meT=Date.now();api('/me').then(function(j){ME=j;drawMem()}).catch(function(){ME=null;drawMem()})}
+ function drawMem(){var el=$('pfMem');if(!el)return;
+  if(!signed()||!tok()){el.innerHTML='<p>Sign in to see your plan, your free trial and your JEDI Master membership.</p>';return}
+  if(!ME){el.innerHTML='<p>Your membership could not be loaded just now. JEDI Central Auth may be busy.</p><div class="pb"><button type="button" data-mem="reload">Try again</button></div>';return}
+  var u=ME.user,b=ME.billing,pl={free:'Free account',trial:'Free trial · '+u.days_left+' days left',active:'Paid · '+u.days_left+' days left',expired:'Trial ended'}[u.plan]||u.plan;
+  var h='<div class="dv"><div><span>Plan</span><span>'+esc(pl)+'</span></div><div><span>JEDI Master</span><span>'+(u.jedi_master?'Yes':(u.plan==='free'?'Not on a free account':'When you pay'))+'</span></div>'+(u.username?'<div><span>Username</span><span>'+esc(u.username)+'</span></div>':'')+(u.plan!=='free'&&b.price?'<div><span>'+esc(b.plan_name)+'</span><span>$'+esc(b.price)+' per '+b.period_days+' days</span></div>':'')+'</div>';
+  if(u.plan!=='free'){var m=[];if(b.stripe)m.push('<button type="button" class="hot" data-mem="stripe">Pay by card</button>');if(b.paypal)m.push('<button type="button" data-mem="paypal">PayPal</button>');if(b.bank)m.push('<button type="button" data-mem="showbank">Direct deposit</button>');if(b.payid)m.push('<button type="button" data-mem="showpayid">PayID</button>');
+   h+=m.length?'<div class="pb">'+m.join('')+'</div>':'<p>Paying is not switched on yet. Your trial keeps running until it is.</p>';
+   if(bankShow==='bank'&&b.bank)h+='<div class="dv"><div><span>Account name</span><span>'+esc(b.bank.name)+'</span></div><div><span>BSB</span><span>'+esc(b.bank.bsb)+'</span></div><div><span>Account</span><span>'+esc(b.bank.account)+'</span></div><div><span>Reference</span><span>'+esc(b.reference)+'</span></div></div><div class="pb"><button type="button" data-mem="paidbank">I have paid by direct deposit</button></div>';
+   if(bankShow==='payid'&&b.payid)h+='<div class="dv"><div><span>PayID</span><span>'+esc(b.payid)+'</span></div><div><span>Reference</span><span>'+esc(b.reference)+'</span></div></div><div class="pb"><button type="button" data-mem="paidpayid">I have paid by PayID</button></div>';
+   if((ME.pending||[]).length)h+='<p>A deposit is waiting to be confirmed. Your membership starts when it is.</p>'}
+  el.innerHTML=h+(memMsg?'<p role="status" style="color:var(--holo2)">'+esc(memMsg)+'</p>':'')}
+ $('pfMem').addEventListener('click',function(e){var b=e.target.closest('[data-mem]');if(!b)return;var a=b.dataset.mem,ret=location.origin+location.pathname;
+  if(a==='reload'){loadMe(true);return}
+  if(a==='showbank'||a==='showpayid'){bankShow=a==='showbank'?'bank':'payid';drawMem();return}
+  if(a==='stripe'||a==='paypal'){b.disabled=true;memMsg='Opening the payment page…';drawMem();api('/pay/'+a,{return_url:ret}).then(function(j){X.out('payment: handing off to '+a,'d');location.href=j.url}).catch(function(er){memMsg=er.message;drawMem()});return}
+  if(a==='paidbank'||a==='paidpayid'){api('/pay/bank',{method:a==='paidbank'?'bank':'payid'}).then(function(j){memMsg='Thanks. Your payment will be confirmed when it arrives. Reference '+j.reference+'.';bankShow='';loadMe(true)}).catch(function(er){memMsg=er.message;drawMem()})}});
+ (function(){var q;try{q=new URLSearchParams(location.search)}catch(e){return}var p=q.get('paid');if(!p)return;var fin=function(msg){memMsg=msg;try{history.replaceState(null,'',location.pathname)}catch(e){}pfOpen(true);loadMe(true)};
+  if(p==='cancelled'){fin('The payment was cancelled. Nothing was charged.');return}
+  if(p==='stripe'&&q.get('session_id'))api('/pay/stripe/confirm',{session_id:q.get('session_id')}).then(function(){fin('Payment received. You are now a JEDI Master.')}).catch(function(er){fin(er.message)});
+  else if(p==='paypal'&&q.get('token'))api('/pay/paypal/confirm',{order_id:q.get('token')}).then(function(){fin('Payment received. You are now a JEDI Master.')}).catch(function(er){fin(er.message)})})();
+ /* account storage: what you save follows your JEDI account */
+ var SYNCK={tm_market:'market',tm_devices:'devices',tm_profile:'profile',tm_pins:'pins',tm_wins:'wins'},syncT=0,dirty={},synced=false,pulling=false;
+ function push(){if(!tok())return;var body={},ks=Object.keys(dirty);if(!ks.length)return;ks.forEach(function(k){body[SYNCK[k]]=ls.get(k,null)});dirty={};
+  fetch(AUTH+'/me/data',{method:'POST',headers:{'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j.error){$('pfStN').textContent=j.error;X.out('account storage: '+esc(j.error),'w')}else{synced=true;window.TMSYNCED=true;X.out('account storage: saved '+ks.map(function(k){return SYNCK[k]}).join(', '),'d')}store()}).catch(function(){})}
+ function sync(k){if(!SYNCK[k]||!tok()||pulling)return;dirty[k]=1;clearTimeout(syncT);syncT=setTimeout(push,1200)}
+ window.TMSYNC=sync;
+ function pull(){if(!tok()||synced||pulling)return;pulling=true;api('/me/data').then(function(j){var d=j.data||{};Object.keys(SYNCK).forEach(function(k){var v=d[SYNCK[k]];if(v!==undefined&&v!==null){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}else if(raw(k))dirty[k]=1});
+   pulling=false;synced=true;window.TMSYNCED=true;mine=ls.get('tm_market',[]);if(!Array.isArray(mine))mine=[];wins=+ls.get('tm_wins',0)||0;P=ls.get('tm_profile',null)||{ini:'',shape:0,col:0};drawMkt();if(window.TMREDRAW)window.TMREDRAW();if(!pf.hidden)drawPf();X.out('account storage: loaded from your JEDI account','d');$('mkNote').textContent='Your listings are saved to your JEDI account.';push()}).catch(function(){pulling=false})}
+ new MutationObserver(function(){if(signed())setTimeout(pull,300)}).observe(document.body,{attributes:true,attributeFilter:['class']});setTimeout(pull,1500);
+ var KEYS=[['tm_market','Listings'],['tm_devices','Devices'],['tm_pins','Quick access pins'],['tm_recent','Recent commands'],['tm_profile','Avatar badge'],['tm_wins','Deck wins'],['tm_mview','Market view']],armed=0;
+ function raw(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+ function wipe(k){try{localStorage.removeItem(k)}catch(e){}sync(k);if(k==='tm_market'){mine=[];drawMkt()}if(k==='tm_wins'){wins=0;if(G)drawGame($('bcMsg').textContent,G.last&&!$('bcArena').querySelector('[data-st]')?G.last:null)}if(k==='tm_profile')P={ini:'',shape:0,col:0};if(k==='tm_mview'){MV={v:'icons',s:'new'};drawMkt()}if(window.TMREDRAW)window.TMREDRAW();drawPf()}
+ function store(){if(!$('pfSt'))return;var tot=0;$('pfSt').innerHTML=KEYS.map(function(k){var v=raw(k[0]),n=v.length;tot+=n;var c='';try{var j=JSON.parse(v||'null');c=Array.isArray(j)?j.length+' · ':''}catch(e){}return '<div><span>'+(synced&&SYNCK[k[0]]?'● ':'◐ ')+k[1]+'</span><span>'+c+(n?(n/1024).toFixed(1)+' KB':'empty')+(n?' <button type="button" data-wk="'+k[0]+'" aria-label="Clear '+k[1]+'" style="background:none;border:1px solid var(--holo-line);border-radius:3px;color:inherit;cursor:pointer;font:inherit;padding:1px 6px">Clear</button>':'')+'</span></div>'}).join('')+'<div><span>Total</span><span>'+(tot/1024).toFixed(1)+' KB</span></div>';if(synced&&$('pfStN'))$('pfStN').textContent='● is saved to your JEDI account and follows you to any device. ◐ stays on this device.'}
+ window.TMSTORE=store;
+ $('pfSt').addEventListener('click',function(e){var b=e.target.closest('[data-wk]');if(b){wipe(b.dataset.wk);X.out('storage: '+esc(b.dataset.wk)+' cleared','d')}});
+ $('pfClr').addEventListener('click',function(){var b=this;if(!armed){armed=1;b.textContent='Press again to clear everything';b.classList.add('hot');setTimeout(function(){armed=0;b.textContent='Clear everything';b.classList.remove('hot')},4000);return}armed=0;b.textContent='Clear everything';b.classList.remove('hot');KEYS.forEach(function(k){wipe(k[0])});$('pfStN').textContent='Everything saved on this device has been cleared.';X.out('storage: everything cleared','w')});
+ $('pfExp').addEventListener('click',function(){var o={};KEYS.forEach(function(k){try{o[k[0]]=JSON.parse(raw(k[0])||'null')}catch(e){}});var t=JSON.stringify(o),b=this;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy my data'},1500)},function(){$('pfStN').textContent='Copying is blocked here.'})}catch(x){$('pfStN').textContent='Copying is blocked here.'}});
+ X.cmd.storage=function(){pfOpen(true);var d=pf.querySelectorAll('details');[].forEach.call(d,function(x){if(x.querySelector('#pfSt'))x.open=true});KEYS.forEach(function(k){var n=raw(k[0]).length;X.out('  ◐ '+k[1]+': '+(n?(n/1024).toFixed(1)+' KB':'empty'))});return 'What is saved on this device is listed in the terminal and under Storage in your profile.'};
+ X.help.push(['hitch.storage()','what is saved on this device']);
+ drawMkt();drawS();newGame();gauges();
+})();
+</script>
+<style>
+/* quick access, operations list, context menu */
+.qa{background:var(--panel);border-bottom:1px solid var(--line)}
+.qa .wrap{display:flex;gap:8px;align-items:center;padding-block:8px;overflow-x:auto}
+.qa b{flex:none;font:600 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.qa button{flex:none;font:600 13px/1 var(--f-body);padding:8px 11px;border-radius:16px;border:1px solid var(--line);background:var(--ground);color:var(--ink);cursor:pointer;white-space:nowrap}
+.qa button:hover{border-color:var(--hivis);color:var(--hivis)}
+.opbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.opbar input[type=search]{flex:1;min-width:200px;font:15px var(--f-body);padding:10px 11px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink)}
+.opbar .btn{padding:10px 13px;font-size:13.5px}.opbar .btn:disabled{opacity:.5;cursor:default;transform:none}
+.opg{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+.ops{min-width:820px}
+.ops th button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.ops th[aria-sort] button::after{content:" ▲"}.ops th[aria-sort="descending"] button::after{content:" ▼"}
+.ops td{vertical-align:top}
+.ops code{font:12.5px/1.45 var(--f-mono);white-space:pre-wrap;color:var(--steel)}
+.ops .grp td{font:800 17px/1 var(--f-display);text-transform:uppercase;background:var(--ground);border-bottom:2px solid var(--ink)}
+.ops .say{color:var(--mute)}
+.ops kbd,.note kbd{font:600 11.5px/1 var(--f-mono);padding:3px 5px;border:1px solid var(--line);border-radius:3px;background:var(--ground)}
+.ops .pin{background:none;border:0;font-size:17px;line-height:1;cursor:pointer;color:var(--mute);padding:2px 4px}
+.ops .pin[aria-pressed="true"]{color:var(--hivis)}
+.ops .go{font:600 12px/1 var(--f-mono);padding:6px 9px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--ground);cursor:pointer}
+.cx{position:fixed;z-index:60;min-width:200px;display:grid;padding:5px;background:var(--panel);color:var(--ink);border:1px solid var(--ink);border-radius:6px;box-shadow:0 14px 34px -12px #000c}
+.cx button{text-align:left;font:500 14px/1 var(--f-body);padding:9px 10px;border:0;border-radius:4px;background:none;color:inherit;cursor:pointer}
+.cx button:hover,.cx button:focus-visible{background:var(--ink);color:var(--ground)}
+</style>
+<div class="cx" id="cx" hidden role="menu" aria-label="Portal options"></div>
+<script>
+(function(){
+ var T=window.TM,X=window.TMX;if(!T||!X)return;var esc=T.esc,$=function(i){return document.getElementById(i)};
+ var ls={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(window.TMSYNC)window.TMSYNC(k)}catch(e){}}};
+ var CC='https://jeditek.net.au/',V=function(u){return 'hitch.view("'+u+'")'};
+ /* [type, operation, what to say, script, key] */
+ var OPS=[
+  ['Navigate','Show navigation','show navigation','hitch.nav("on")','Alt+N'],['Navigate','Hide navigation','hide navigation','hitch.nav("off")',''],['Navigate','Sign in or register','go to account','hitch.goto("account")',''],['Navigate','Plans and membership','go to plans','hitch.goto("plans")',''],['Navigate','Workspace','go to workspace','hitch.goto("workspace")',''],['Navigate','Network map','show the map','hitch.map()',''],['Navigate','Operations list','go to operations','hitch.goto("ops")','Alt+O'],
+  ['System','Status','status','hitch.status()',''],['System','Ping beacons','ping the beacons','hitch.beacons()',''],['System','Processes','run procs','hitch.procs()',''],['System','Who am I','who am I','hitch.whoami()',''],['System','List portals','run list','hitch.list()',''],['System','Open terminal','open terminal','help','Alt+T'],
+  ['Economy','Market board','open the market','hitch.market()',''],['Economy','Battle cards','play cards','hitch.cards()',''],['Economy','Search JEDI sites','search plumber','hitch.search("plumber")','/'],['Economy','Search the web','search solar panels on bing','hitch.search("solar panels", "bing")',''],
+  ['Profile','Open profile','open profile','hitch.profile()','Alt+P'],['Profile','Device tracker','my devices','hitch.devices()',''],['Profile','Storage','what is saved','hitch.storage()',''],['Profile','God Mode','god mode','hitch.god()',''],
+  ['Viewer','Quarter screen','quarter screen viewer','viewer.size("quarter")',''],['Viewer','Half screen','half screen viewer','viewer.size("half")',''],['Viewer','Full screen','full screen viewer','viewer.size("full")',''],['Viewer','New viewer tab','new tab fleet','viewer.tab("JEDI Fleet hub")','middle-click'],['Viewer','Back','back','viewer.back()','Alt+←'],['Viewer','Forward','forward','viewer.forward()','Alt+→'],['Viewer','Close tab','close the tab','viewer.closetab()',''],['Viewer','Close viewer','close the viewer','viewer.close()',''],
+  ['Fast command','TradesMate Enterprise','1',V(CC+'#wan=trades'),'1'],['Fast command','Culture Club','2',V(CC),'2'],['Fast command','WONGI Gateway','3',V(CC+'wongi/'),'3'],['Fast command','SchoolZone','4',V(CC+'#wan=zone'),'4'],['Fast command','MediVac One','5',V(CC+'#wan=medi'),'5'],['Fast command','JEDI Fleet hub','6',V('https://fleet.jeditek.net/fleet/'),'6'],['Fast command','Wongi VPN Browser','7',V('https://bro.jeditek.net/wongi/'),'7'],['Fast command','JEDI Central Auth','8',V('https://auth.jeditek.net/'),'8'],['Fast command','JEDI Command','9',V('https://jedi-command.manus.space'),'9'],['Fast command','JEDI Opps','10',V('https://jedi-opps.manus.space'),'10'],['Fast command','JEDI Bridge','11',V('https://jedi-bridge.manus.space'),'11'],['Fast command','Lock On Target','12',V('https://lock-on-target-jeditek.manus.space'),'12'],['Fast command','God Mode portal','13',V('https://jedi-tag-at.manus.space'),'13'],
+  ['Batch','Morning check','batch morning check','hitch.status()\nhitch.beacons()\nhitch.procs()',''],['Batch','Open the bridge','batch open the bridge','hitch.nav("on")\n'+V('https://fleet.jeditek.net/fleet/')+'\nviewer.size("half")',''],['Batch','Trade desk','batch trade desk','hitch.goto("workspace")\nhitch.market()\nhitch.whoami()',''],['Batch','Close everything','batch close everything','viewer.close()\nhitch.nav("off")\nclear','']];
+ OPS.forEach(function(o,i){o.id=i});window.TMOPS=OPS;
+ function runOp(o){return batch(o[3].split('\n'),o[1])}
+ function batch(lines,label){lines=lines.map(function(x){return x.trim()}).filter(Boolean);if(!lines.length)return 'Nothing to run.';if(lines.length>1)X.out('# batch'+(label?': '+esc(label):'')+' · '+lines.length+' steps','d');var last='';lines.forEach(function(l,i){if(lines.length>1)X.out('# step '+(i+1)+' of '+lines.length,'d');last=X.run(l)});if(lines.length>1)X.out('# batch finished','d');return lines.length>1?'Batch'+(label?' "'+esc(label)+'"':'')+' ran '+lines.length+' steps. The last one said: '+last:last}
+ function splitCmds(s){var out=[],cur='',q='';for(var i=0;i<s.length;i++){var c=s[i];if(q){if(c===q)q='';cur+=c}else if(c==='"'||c==="'"){q=c;cur+=c}else if(c===';'||c==='\n'){out.push(cur);cur=''}else cur+=c}out.push(cur);return out}
+ X.cmd.batch=function(a){return batch(splitCmds(a))};
+ X.cmd.ops=function(){OPS.forEach(function(o){X.out(esc(o[0])+' · '+esc(o[1])+'  <span class="d"># '+esc(o[3].replace(/\n/g,'; '))+'</span>')});location.hash='#ops';return OPS.length+' operations listed. They are in the Operations list section too.'};
+ X.help.push(['hitch.batch("status; map; procs")','run several commands in order'],['hitch.ops()','every operation and its script']);
+ document.addEventListener('submit',function(e){if(e.target.id!=='termF')return;var i=$('termI'),v=i.value;if(v.indexOf(';')<0||/^\s*(hitch\.)?batch\b/.test(v))return;e.preventDefault();e.stopImmediatePropagation();i.value='';batch(splitCmds(v))},true);
+
+ /* quick access */
+ var pins=ls.get('tm_pins',['Status','JEDI Fleet hub','Market board','Open profile','Morning check']);
+ var qa=document.createElement('div');qa.className='qa';qa.innerHTML='<div class="wrap" id="qaB"></div><div class="wrap" id="qaR" style="padding-top:0"></div>';var band=document.querySelector('.band');band.parentNode.insertBefore(qa,band.nextSibling);
+ function drawQA(){var ok=pins.filter(function(n){return OPS.some(function(o){return o[1]===n})||X.IDX.some(function(p){return p.name===n})});$('qaB').innerHTML='<b>Quick access</b>'+(ok.length?ok.map(function(n){return '<button type="button" data-q="'+esc(n)+'">'+esc(n)+'</button>'}).join(''):'<span class="note">Star an operation or right-click a portal to pin it here.</span>')}
+ function pin(n){var i=pins.indexOf(n);if(i>-1)pins.splice(i,1);else{if(pins.length>=12)pins.shift();pins.push(n)}ls.set('tm_pins',pins);drawQA();drawOps()}
+ $('qaB').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var n=b.dataset.q,o=OPS.filter(function(x){return x[1]===n})[0];if(o)runOp(o);else X.run('hitch.open("'+n.replace(/"/g,'')+'")')});
+
+ /* recent: the Home view */
+ var rec=ls.get('tm_recent',[]);
+ function label(l){var o=OPS.filter(function(x){return x[3]===l})[0];if(o)return o[1];var m=l.match(/^(?:hitch|viewer)\.(\w+)\("?(.*?)"?\)$/);if(!m)return l;var a=m[2];try{if(/^https?:/.test(a))a=new URL(a).hostname.replace(/^www\./,'')}catch(e){}return m[1]+(a?' '+a:'')}
+ function drawRec(){$('qaR').innerHTML=rec.length?'<b>Recent</b>'+rec.map(function(l,i){return '<button type="button" data-rc="'+i+'" title="'+esc(l)+'">'+esc(label(l).slice(0,30))+'</button>'}).join(''):''}
+ window.TMRECENT=function(l){if(!/^(hitch|viewer)\.\w+\(.*\)$/.test(l)||/^hitch\.(batch|ops)\(/.test(l)||/^viewer\.(size|close|back|forward|closetab)/.test(l))return;var i=rec.indexOf(l);if(i>-1)rec.splice(i,1);rec.unshift(l);rec=rec.slice(0,6);ls.set('tm_recent',rec);drawRec()};
+ $('qaR').addEventListener('click',function(e){var b=e.target.closest('[data-rc]');if(b)X.run(rec[+b.dataset.rc])});
+ window.TMREDRAW=function(){pins=ls.get('tm_pins',[]);rec=ls.get('tm_recent',[]);drawQA();drawRec();drawOps()};
+ /* operations table: details view with sort, group, filter, batch */
+ var sel={},sortC=-1,sortD=1;
+ function rows(){var f=$('opF').value.toLowerCase().trim(),k='';f=f.replace(/\bkind:(\S+)/,function(_,x){k=x;return ''}).trim();var w=f.split(/\s+/).filter(Boolean);
+  var r=OPS.filter(function(o){if(k&&o[0].toLowerCase().indexOf(k)!==0)return false;var s=(o[0]+' '+o[1]+' '+o[2]+' '+o[3]).toLowerCase();return w.every(function(x){return s.indexOf(x)>-1})});
+  if(sortC>-1)r=r.slice().sort(function(a,b){return String(a[sortC]).localeCompare(String(b[sortC]),undefined,{numeric:true})*sortD});return r}
+ function drawOps(){var r=rows(),g=$('opG').checked&&sortC<0,h=['Type','Operation','Say to Michael','Python Hitch script','Key'],last='';
+  var html='<thead><tr><th><span style="position:absolute;left:-9999px">Tick</span></th><th><span style="position:absolute;left:-9999px">Pin</span></th>'+h.map(function(x,i){return '<th'+(sortC===i?' aria-sort="'+(sortD>0?'ascending':'descending')+'"':'')+'><button type="button" data-s="'+i+'">'+x+'</button></th>'}).join('')+'<th></th></tr></thead><tbody>';
+  r.forEach(function(o){if(g&&o[0]!==last){last=o[0];html+='<tr class="grp"><td colspan="8">'+esc(last)+'</td></tr>'}
+   html+='<tr><td><input type="checkbox" data-t="'+o.id+'"'+(sel[o.id]?' checked':'')+' aria-label="Add '+esc(o[1])+' to the batch"></td><td><button type="button" class="pin" data-p="'+o.id+'" aria-pressed="'+(pins.indexOf(o[1])>-1)+'" aria-label="Pin '+esc(o[1])+' to Quick access">'+(pins.indexOf(o[1])>-1?'★':'☆')+'</button></td><td>'+esc(o[0])+'</td><td><b>'+esc(o[1])+'</b></td><td class="say">“'+esc(o[2])+'”</td><td><code>'+esc(o[3])+'</code></td><td>'+(o[4]?'<kbd>'+esc(o[4])+'</kbd>':'')+'</td><td><button type="button" class="go" data-r="'+o.id+'">Run</button></td></tr>'});
+  $('opT').innerHTML=html+(r.length?'':'<tr><td colspan="8">No operation matches that filter.</td></tr>')+'</tbody>';var n=Object.keys(sel).length;$('opRun').textContent='Run batch ('+n+')';$('opRun').disabled=!n}
+ function picked(){return OPS.filter(function(o){return sel[o.id]})}
+ $('opT').addEventListener('click',function(e){var b;if((b=e.target.closest('[data-s]'))){var c=+b.dataset.s;if(sortC===c){if(sortD>0)sortD=-1;else{sortC=-1;sortD=1}}else{sortC=c;sortD=1}drawOps()}
+  else if((b=e.target.closest('[data-p]')))pin(OPS[+b.dataset.p][1]);else if((b=e.target.closest('[data-r]')))$('opNote').textContent=runOp(OPS[+b.dataset.r]).replace(/<[^>]+>/g,'')});
+ $('opT').addEventListener('change',function(e){var c=e.target.closest('[data-t]');if(!c)return;if(c.checked)sel[c.dataset.t]=1;else delete sel[c.dataset.t];var n=Object.keys(sel).length;$('opRun').textContent='Run batch ('+n+')';$('opRun').disabled=!n});
+ $('opF').addEventListener('input',drawOps);$('opG').addEventListener('change',drawOps);
+ $('opNone').addEventListener('click',function(){sel={};drawOps()});
+ $('opRun').addEventListener('click',function(){var p=picked();$('opNote').textContent=batch(p.map(function(o){return o[3]}).join('\n').split('\n'),p.length+' operations').replace(/<[^>]+>/g,'')});
+ $('opCopy').addEventListener('click',function(){var p=picked();if(!p.length)p=rows();var t='# TradesMate · Python Hitch batch\n'+p.map(function(o){return '# '+o[1]+'\n'+o[3]}).join('\n');var b=this;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy script'},1500)},function(){$('opNote').textContent=t})}catch(x){$('opNote').textContent=t}});
+
+ /* right-click menu on navigation buttons */
+ var cx=$('cx'),cxA=null;
+ function cxClose(){cx.hidden=true;cxA=null}
+ $('holoGrid').addEventListener('contextmenu',function(e){var a=e.target.closest('a.hb[data-n]');if(!a)return;e.preventDefault();cxA={n:a.dataset.n,u:a.href};var on=pins.indexOf(cxA.n)>-1;
+  cx.innerHTML='<button role="menuitem" data-a="view">Open in the web viewer</button><button role="menuitem" data-a="vtab">Open in a new viewer tab</button><button role="menuitem" data-a="tab">Open in a new tab</button><button role="menuitem" data-a="copy">Copy address</button><button role="menuitem" data-a="pin">'+(on?'Unpin from':'Pin to')+' Quick access</button>';
+  cx.hidden=false;cx.style.left=Math.min(e.clientX,innerWidth-220)+'px';cx.style.top=Math.min(e.clientY,innerHeight-230)+'px';cx.querySelector('button').focus()});
+ cx.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||!cxA)return;var a=b.dataset.a,c=cxA;cxClose();if(a==='view')X.run(V(c.u));else if(a==='vtab')X.run('viewer.tab("'+c.u+'")');else if(a==='tab')X.out('<a href="'+esc(c.u)+'" target="_blank" rel="noopener">'+esc(c.n)+' ↗</a>')||0,window.open(c.u,'_blank','noopener');else if(a==='copy'){try{navigator.clipboard.writeText(c.u).catch(function(){})}catch(x){}X.out('copied: '+esc(c.u),'d')}else pin(c.n)});
+ document.addEventListener('click',function(e){if(!cx.hidden&&!cx.contains(e.target))cxClose()});
+
+ /* keyboard shortcuts */
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cx.hidden){cxClose();return}var t=e.target,typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
+  if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();location.hash='#search';$('sQ').focus();return}
+  if(!e.altKey||e.ctrlKey||e.metaKey)return;var k=e.key.toLowerCase();
+  if((k==='arrowleft'||k==='arrowright')&&X.viewerOpen()){e.preventDefault();X.run(k==='arrowleft'?'viewer.back()':'viewer.forward()');return}
+  if(k==='arrowup'&&!typing){e.preventDefault();scrollTo({top:0});return}
+  if(k==='2'||k==='3'||k==='4'){var mb=document.querySelector('[data-mv="'+['icons','list','details'][+k-2]+'"]');if(mb){e.preventDefault();location.hash='#economy';mb.click()}return}
+  if(k==='m'){e.preventDefault();T.mkOpen($('mk').hidden)}else if(k==='t'){e.preventDefault();$('tmFab').click()}else if(k==='n'){e.preventDefault();X.run('hitch.nav("'+($('holo').hidden?'on':'off')+'")')}else if(k==='p'){e.preventDefault();$('pfBtn').click()}else if(k==='o'){e.preventDefault();location.hash='#ops';$('opF').focus()}});
+
+ /* Michael: batches, chains, operations */
+ X.hook.unshift(function(q,t){var m,o;
+  if((m=t.match(/^(?:run )?(?:a )?batch[: ]+(.+)/))){o=OPS.filter(function(x){return x[0]==='Batch'&&x[1].toLowerCase()===m[1].trim()})[0];if(o)return runOp(o);
+   var parts=m[1].split(/\s*(?:,|;|\bthen\b|\band then\b)\s*/).filter(Boolean),done=0;X.out('# batch from Michael · '+parts.length+' steps','d');parts.forEach(function(p){var r=X.command(p);if(!r){var op=OPS.filter(function(x){return x[1].toLowerCase()===p||x[2]===p})[0];if(op)r=runOp(op)}if(r)done++;else X.out('skipped: '+esc(p),'w')});return 'Batch done: '+done+' of '+parts.length+' steps ran. The terminal shows each one.'}
+  if(/\bthen\b/.test(t)&&!/^(search|find|council)/.test(t)){var ps=t.split(/\s*(?:,\s*)?\b(?:and )?then\b\s*/).filter(Boolean);if(ps.length>1){var n=0;ps.forEach(function(p){if(X.command(p))n++;else X.out('skipped: '+esc(p),'w')});if(n)return 'Done: '+n+' of '+ps.length+' steps ran in order.'}}
+  if(/\b(operations?|ops|what can you do|everything you can do|shortcuts?|keyboard|quick access|pin)\b/.test(t)&&!/^(open|go to|show) (?!op)/.test(t)){if(/shortcut|keyboard/.test(t))return 'Keyboard: / for search, Alt+M for me, Alt+T for the terminal, Alt+N for navigation, Alt+P for your profile, Alt+O for the operations list, Alt+2, 3 and 4 for the market cards, list and details views, Alt+Left and Alt+Right to go back and forward in the web viewer, and Alt+Up for the top of the page. <a href="#ops">Operations list →</a>';if(/quick access|pin/.test(t))return 'Star any operation in the list, or right-click a portal in the navigation display, to pin it to the Quick access bar under the header. <a href="#ops">Operations list →</a>';return X.run('hitch.ops()')}
+  return ''});
+ drawQA();drawRec();drawOps();
+})();
+</script>
+
+<!-- jedi-pwa:body --><script src="../pwa.js" defer></script><!-- jedi-pwa:body --></body></html>

@@ -1,0 +1,117 @@
+name: Build JEDI app bundles (.aab for Google Play)
+
+# Builds a signed .aab per app with Bubblewrap from play/twa/<slug>.json.
+# All apps share one upload key (secrets below); Play App Signing holds each app's real signing key.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: "Comma-separated app slugs from play/apps.json, or 'all'"
+        required: true
+        default: "all"
+      version_code:
+        description: "appVersionCode (whole number, higher than any earlier upload of that app)"
+        required: true
+        default: "1"
+      version_name:
+        description: "appVersionName shown to users"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      slugs: ${{ steps.pick.outputs.slugs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        env:
+          WANT: ${{ inputs.apps }}
+        run: |
+          avail=$(for f in play/twa/*.json; do s=$(basename "$f" .json); [ -f "apps/$s/index.html" ] && echo "$s"; done)
+          if [ "$WANT" = "all" ]; then list="$avail"; else list=$(echo "$WANT" | tr ',' '\n' | sed 's/ //g' | grep -Fx -f <(echo "$avail") || true); fi
+          [ -n "$list" ] || { echo "::error::No matching apps"; exit 1; }
+          echo "slugs=$(echo "$list" | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slug: ${{ fromJson(needs.plan.outputs.slugs) }}
+    env:
+      BUBBLEWRAP_VERSION: "1.28.1"
+      SLUG: ${{ matrix.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Check signing secrets are present
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          missing=0
+          for v in KEYSTORE_B64 KS_PASS KEY_PASS KEY_ALIAS; do
+            [ -n "${!v}" ] || { echo "::error::Missing secret for $v (see docs/PLAY_APPS.md)"; missing=1; }
+          done
+          exit $missing
+      - name: Prepare build folder
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          [[ "$VERSION_CODE" =~ ^[0-9]+$ ]] || { echo "::error::version code must be a whole number"; exit 1; }
+          mkdir -p twa-build
+          echo "$KEYSTORE_B64" | base64 --decode > twa-build/android.keystore
+          # Icons and manifest come from this repo (served locally) so the build doesn't need the live site.
+          L="http://127.0.0.1:8099/$SLUG"
+          jq --arg code "$VERSION_CODE" --arg name "$VERSION_NAME" --arg alias "$KEY_ALIAS" --arg l "$L" '
+            .appVersionCode = ($code|tonumber) | .appVersionName = $name | .appVersion = $name
+            | .signingKey.path = "./android.keystore" | .signingKey.alias = $alias
+            | .iconUrl = ($l + "/icons/icon-512.png") | .maskableIconUrl = ($l + "/icons/maskable-512.png")
+            | .webManifestUrl = ($l + "/manifest.webmanifest")
+          ' "play/twa/$SLUG.json" > twa-build/twa-manifest.json
+          cat twa-build/twa-manifest.json
+      - name: Configure Bubblewrap
+        run: |
+          mkdir -p ~/.bubblewrap
+          jq -n --arg jdk "$JAVA_HOME" --arg sdk "$ANDROID_HOME" '{jdkPath: $jdk, androidSdkPath: $sdk}' > ~/.bubblewrap/config.json
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          npm install -g "@bubblewrap/cli@${BUBBLEWRAP_VERSION}"
+      - name: Build signed .aab
+        working-directory: twa-build
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          python3 -m http.server 8099 --bind 127.0.0.1 --directory ../apps >/dev/null 2>&1 &
+          sleep 2
+          bubblewrap update --skipVersionUpgrade
+          bubblewrap build --skipPwaValidation
+          target=$(grep -oE "targetSdkVersion +[0-9]+" app/build.gradle | grep -oE "[0-9]+")
+          echo "targetSdk=$target"
+          [ "$target" -ge 36 ] || { echo "::error::targetSdk $target is below Play's required API 36"; exit 1; }
+          mv app-release-bundle.aab "$SLUG-${{ inputs.version_code }}.aab"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aab-${{ matrix.slug }}-${{ inputs.version_code }}
+          path: twa-build/${{ matrix.slug }}-${{ inputs.version_code }}.aab
+          if-no-files-found: error
+          retention-days: 30
+      - if: always()
+        run: rm -f twa-build/android.keystore

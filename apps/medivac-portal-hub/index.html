@@ -1,0 +1,144 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- jedi-pwa:head --><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4fb3e8"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="description" content="One directory of every Medivac and JEDI portal from JediTek, with a network map and live status."><!-- jedi-pwa:head --></head><body>
+<title>Medivac Portal Hub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a portal directory Stephen keeps and shares
+   IDEA a hospital wayfinding board: one hub, coloured wings, every door signed and marked open or closed
+   PICTURE the network map: MediVac hub in the middle, live portals as lit stations, dead ones greyed
+   COLOUR sky #4fb3e8 band, ink #10223a, white, orange #ff7a1a for things to fix; night #0b1726
+   TYPE Outfit 600 + Inter
+   LAYOUT laptop: band with title + counts, map beneath full width, then directory in columns; phone: stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:light-dark(#4fb3e8,#1d5f8c);--soft:light-dark(#eaf5fc,#122338);--mute:light-dark(#5a6b80,#93a6bd);--line:light-dark(#d3e4f0,#23384f);--ok:light-dark(#0f8a5f,#3fd19a);--bad:light-dark(#9aa7b5,#56677a);--fix:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+:root:not([data-theme=light]) .top{color:#fff}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.top p{margin:0;max-width:62ch;font-size:17px;color:#fff}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.counts{display:flex;gap:22px;flex-wrap:wrap}
+.counts div{font:600 40px/1 Outfit,sans-serif;white-space:nowrap}
+.counts span{display:block;font:500 14px/1.3 Inter,sans-serif;opacity:.95}
+.fig{position:relative;height:420px;background:var(--soft);border-radius:14px;margin-top:24px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;font:500 13px Inter,sans-serif;fill:var(--ink)}
+h2{font:600 26px/1.15 Outfit,sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+a.card,.card{display:block;border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:inherit;text-decoration:none;background:var(--bg)}
+a.card:hover{border-color:var(--sky);background:var(--soft)}
+a.card:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.card b{display:block;font:600 18px/1.2 Outfit,sans-serif;margin-bottom:2px}
+.card .u{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.card p{margin:8px 0 0;font-size:15px}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;margin-top:10px}
+.st.live{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.st.sign{background:color-mix(in srgb,var(--sky) 20%,transparent);color:var(--ink)}
+.st.dead{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--mute)}
+.card.dead{opacity:.8}
+.fix{border-left:4px solid var(--fix);background:color-mix(in srgb,var(--fix) 8%,var(--bg));padding:14px 18px;border-radius:0 10px 10px 0;margin:0 0 10px}
+.fix b{color:var(--ink)}
+section+section{border-top:1px solid var(--line)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){.head{grid-template-columns:1fr}.fig{height:520px}.counts div{font-size:32px}}
+</style>
+
+<header class="band top"><div class="wrap head">
+  <div><h1>Medivac portal hub</h1><p>Every Medivac and JEDI portal from JediTek in one place. Green doors are open, grey ones show "page not found". Checked 3 December 2026.</p></div>
+  <div class="counts" id="counts"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>How the portals connect</h2>
+  <p class="sub">The MediVac1 JEDI hub links out through its Portal Switcher. MediVac One runs on two addresses.</p>
+  <div class="fig" id="map" role="img" aria-label="Network map of the Medivac portals"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Medivac portals</h2>
+  <p class="sub">The five you named, plus one more found in the hub.</p>
+  <div class="grid" id="medivac"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>JEDI portals in the switcher</h2>
+  <p class="sub">Reached from the hub's Portal Switcher.</p>
+  <div class="grid" id="jedi"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>JediTek home sites</h2>
+  <p class="sub">Your main sites. They don't link to Medivac yet.</p>
+  <div class="grid" id="home"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Five fixes before sharing this</h2>
+  <div id="fixes"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">JediTek.net Pty. Ltd. · Medivac portal directory · Status as of 3 December 2026; re-check before sending to anyone.</div></footer>
+
+<script>
+{
+const P=[
+ {g:'medivac',h:'jedi-medivac.manus.space',n:'MediVac1 JEDI Systems',d:'The main hub: Portal Switcher, register and login, install page, handbook, plans.',s:'live',hub:1},
+ {g:'medivac',h:'medivac1.com',n:'MediVac One',d:'Fictional virtual hospital game. Free guest mode and Google Play closed-test sign-up.',s:'live'},
+ {g:'medivac',h:'medivac1.manus.space',n:'MediVac One (Manus address)',d:'Same app as medivac1.com.',s:'live'},
+ {g:'medivac',h:'medivac.manus.space',n:'MediVac Version 2',d:'3D hospital landing page with launch control and AI guardian.',s:'live'},
+ {g:'medivac',h:'wachs.manus.space',n:'WACHS portal',d:'Nothing published here yet.',s:'dead'},
+ {g:'medivac',h:'medivac-jedi-platform.manus.space',n:'MediVac JEDI platform',d:'Gone. The hub install command still points here.',s:'dead'},
+ {g:'jedi',h:'jedi-bridge.manus.space',n:'FileMaker Command Module',d:'JEDITek component installer and marketplace.',s:'live'},
+ {g:'jedi',h:'jedi-commander.manus.space',n:'Meta Ads Command Center',d:'Ads dashboard, storyboard studio, homing beacon.',s:'live'},
+ {g:'jedi',h:'jedi-tag-at.manus.space',n:'Dog Tag Control Panel',d:'JediTek Systems dog tag panel.',s:'live'},
+ {g:'jedi',h:'jedi-c-c-m-j-m-c-c.manus.space',n:'Fleet Operations Dashboard',d:'JEDI Systems command center status board.',s:'live'},
+ {g:'jedi',h:'jedi-eko.manus.space',n:'JEDI Ecosystem',d:'Cyber protection command center, guest view.',s:'live'},
+ {g:'jedi',h:'jedi-opps.manus.space',n:'WONGI VPN Browser',d:'Command deck with 45 portal links.',s:'live'},
+ {g:'jedi',h:'jedi-system.manus.space',n:'JEDI Systems social',d:'Beacon, comms station, JEDI.Church, evidence portal.',s:'live'},
+ {g:'jedi',h:'jedi-control.manus.space',n:'Command Control Center',d:'Asks for a sign-in.',s:'sign'},
+ {g:'jedi',h:'lock-on-target.manus.space',n:'Lock-on Target',d:'Page not found.',s:'dead'},
+ {g:'jedi',h:'jedi-deployment.manus.space',n:'JEDI Deployment',d:'Page not found.',s:'dead'},
+ {g:'jedi',h:'jedi-install.manus.space',n:'JEDI Install',d:'Page not found.',s:'dead'},
+ {g:'jedi',h:'jedi-loading.manus.space',n:'JEDI Loading',d:'Page not found.',s:'dead'},
+ {g:'jedi',h:'jedi-auth.manus.space',n:'JEDI Auth',d:'Page not found.',s:'dead'},
+ {g:'jedi',h:'smpo.ink',n:'SMPO.ink bridge',d:'Would not load.',s:'dead'},
+ {g:'home',h:'jeditek.net',n:'JediTek · App Hitcher',d:'Links to orazi.xyz and the interactive builds.',s:'live'},
+ {g:'home',h:'wongi.jeditek.com.au',n:'WONGI comms station',d:'Server answers 403 Forbidden.',s:'dead'}
+];
+const L={live:'Open',sign:'Sign-in needed',dead:'Not working'};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=p=>{const inner=`<b>${esc(p.n)}</b><div class="u">${esc(p.h)}</div><p>${esc(p.d)}</p><span class="st ${p.s}">${L[p.s]}</span>`;
+ return p.s==='dead'?`<div class="card dead">${inner}</div>`:`<a class="card" href="https://${esc(p.h)}/" target="_blank" rel="noopener">${inner}</a>`};
+['medivac','jedi','home'].forEach(g=>{document.getElementById(g).innerHTML=P.filter(p=>p.g===g).map(card).join('')});
+const live=P.filter(p=>p.s==='live').length,sign=P.filter(p=>p.s==='sign').length,dead=P.filter(p=>p.s==='dead').length;
+document.getElementById('counts').innerHTML=`<div>${live}<span>open</span></div><div>${sign}<span>sign-in</span></div><div>${dead}<span>not working</span></div>`;
+const F=[
+ ['wachs.manus.space is empty.','Republish it in Manus if it should carry the Pop Billy reshoot project, and say on it that it is a JediTek project, not a WA Country Health Service site.'],
+ ['The hub install command is broken.','It points at medivac-jedi-platform.manus.space, which is gone. A "run Python from a web address" line also worries careful visitors.'],
+ ['Remove the "Dr. Amara Singh" testimonial','on jedi-medivac unless she is a real person who agreed to it.'],
+ ['Make MediVac One describe itself one way.','Its search description says "AI-powered hospital management platform" while the page says "fictional simulation". Google Play review will notice.'],
+ ['Five switcher portals are dead ends.','Republish them or take them out of the Portal Switcher.']
+];
+document.getElementById('fixes').innerHTML=F.map(f=>`<div class="fix"><b>${esc(f[0])}</b> ${esc(f[1])}</div>`).join('');
+const box=document.getElementById('map');
+const draw=()=>{const W=box.clientWidth,H=box.clientHeight,cx=W/2,cy=H/2,narrow=W<560;
+ const hub=P.find(p=>p.hub),others=P.filter(p=>!p.hub&&p.g!=='home');
+ const rx=Math.min(W/2-(narrow?70:150),420),ry=H/2-48;
+ let s='';const nodes=others.map((p,i)=>{const a=-Math.PI/2+i*2*Math.PI/others.length;return{p,x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a),a}});
+ nodes.forEach(n=>{s+=`<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="var(${n.p.s==='dead'?'--line':'--sky'})" stroke-width="${n.p.s==='dead'?1.5:2.5}" ${n.p.s==='dead'?'stroke-dasharray="4 5"':''}/>`});
+ nodes.forEach(n=>{const c=n.p.s==='live'?'--ok':n.p.s==='sign'?'--sky':'--bad';const r=n.p.g==='medivac'?11:7;
+  s+=`<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="var(${c})" stroke="var(--soft)" stroke-width="3"/>`;
+  if(!narrow||n.p.g==='medivac'){const right=Math.cos(n.a)>=-0.05;const lab=n.p.h.replace('.manus.space','');
+   s+=`<text x="${n.x+(right?16:-16)}" y="${n.y+4}" text-anchor="${right?'start':'end'}"${n.p.g==='medivac'?' font-weight="600"':''}>${esc(lab)}</text>`}});
+ s+=`<circle cx="${cx}" cy="${cy}" r="${narrow?40:52}" fill="var(--sky)"/><text x="${cx}" y="${cy-2}" text-anchor="middle" style="font:600 ${narrow?14:17}px Outfit,sans-serif;fill:#fff;stroke:none">MediVac1</text><text x="${cx}" y="${cy+16}" text-anchor="middle" style="font:500 12px Inter,sans-serif;fill:#fff;stroke:none">JEDI hub</text>`;
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`};
+const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
+
+<!-- jedi-pwa:body --><script src="../pwa.js" defer></script><!-- jedi-pwa:body --></body></html>

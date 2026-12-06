@@ -1,0 +1,30 @@
+{
+  "id": "/tradesmate/",
+  "name": "TradesMate Jobsite",
+  "short_name": "TradesMate",
+  "description": "Find a tradie, log a job, get quotes, book and pay. Job boards, booking sheets, estimates and invoices.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f59e0b",
+  "theme_color": "#f59e0b",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

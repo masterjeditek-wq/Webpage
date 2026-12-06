@@ -1,0 +1,376 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- jedi-pwa:head --><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#db2777"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="description" content="The JEDI away station: SchoolZone, TradesMate, MediVac One and the JEDI network in one app."><!-- jedi-pwa:head --></head><body>
+<title>Culture Club App</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Culture Club: the JEDI away station. SchoolZone, TradesMate, MediVac One and the JEDI network in one app, with the Michael Arch-Net guide, homing beacons and a universal file and media player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Culture Club away station: one committed look, a night-sky command deck lit by four beacons. */
+:root{color-scheme:dark;--bg:#070d14;--deck:#0e1823;--panel:#132131;--line:#24384f;--ink:#e8f1fa;--mute:#93a8be;--cy:#5ef2ff;--red:#ff5d6c;--green:#3ddc84;--blue:#4fb3ff;--gold:#ffc83d;--f-d:"Chakra Petch","Arial Narrow",system-ui,sans-serif;--f-b:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-m:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(1200px 500px at 70% -10%,#12283c 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 var(--f-b);min-height:100vh}
+a{color:var(--cy)}button{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-d);margin:0;letter-spacing:.04em;text-wrap:balance}
+.top{border-bottom:1px solid var(--line);background:rgba(7,13,20,.85);position:sticky;top:env(safe-area-inset-top,0px);z-index:20;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.logo{display:flex;gap:10px;align-items:center;margin-right:auto}
+.logo svg{flex:none}.logo b{font:700 20px/1 var(--f-d);letter-spacing:.14em}.logo small{display:block;font:600 10.5px/1.3 var(--f-m);letter-spacing:.14em;color:var(--mute)}
+.pill{font:600 11.5px/1 var(--f-m);letter-spacing:.1em;padding:7px 9px;border-radius:14px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.demo{color:var(--gold);border-color:var(--gold)}.pill.live{color:var(--green);border-color:var(--green)}.pill.trial{color:var(--blue);border-color:var(--blue)}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px/1 var(--f-b);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--cy)}.btn.pri{background:var(--cy);border-color:var(--cy);color:#04202a}.btn.gold{background:var(--gold);border-color:var(--gold);color:#241a00}
+.btn:disabled{opacity:.5;cursor:default}
+/* beacon strip */
+.beacons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-block:14px}
+.bcn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--deck);text-align:left;color:var(--ink);cursor:pointer}
+.bcn i{grid-row:1/3;width:22px;height:22px;border-radius:50%;background:var(--c);opacity:.25}
+.bcn.on i{opacity:1;box-shadow:0 0 0 0 var(--c);animation:pulse 2.4s infinite}
+.bcn b{font:700 14px/1 var(--f-d);letter-spacing:.1em}.bcn small{font:11.5px/1.3 var(--f-m);color:var(--mute);overflow-wrap:anywhere}
+.bcn.red{--c:var(--red)}.bcn.green{--c:var(--green)}.bcn.blue{--c:var(--blue)}.bcn.gold{--c:var(--gold)}
+@keyframes pulse{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:11px 14px;font:700 15px/1 var(--f-d);letter-spacing:.1em;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--cy)}
+.view{padding-block:18px 110px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sh h2{font-size:26px}.sh p{margin:0;color:var(--mute);max-width:60ch;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tile{display:grid;gap:4px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--deck);color:var(--ink);text-align:left;cursor:pointer;min-width:0}
+.tile:hover{border-color:var(--cy);box-shadow:0 0 18px rgba(94,242,255,.2)}
+.tile b{font:700 17px/1.15 var(--f-d);letter-spacing:.04em}.tile small{color:var(--mute);font-size:13.5px}.tile code{font:11px var(--f-m);color:var(--cy);overflow-wrap:anywhere}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--deck);padding:14px;min-width:0}
+.card h3{font-size:16px;letter-spacing:.1em;color:var(--cy);margin-bottom:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.kv{display:grid;gap:3px;font:13px/1.45 var(--f-m)}.kv div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--line);padding:3px 0}.kv span:first-child{color:var(--mute)}.kv span:last-child{text-align:right;overflow-wrap:anywhere}
+.log{font:12.5px/1.5 var(--f-m);max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#c9f7d4}.log .d{color:var(--mute)}.log .w{color:var(--gold)}.log .c{color:var(--cy)}.log a{color:var(--blue)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=url],input[type=search],select,textarea{width:100%;font:15px var(--f-b);padding:10px 11px;border-radius:8px;border:1px solid var(--line);background:#0a131d;color:var(--ink)}
+label.l{font:600 11px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:block;margin:10px 0 5px}
+/* gold question */
+.gq{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top,0px));z-index:45;width:min(520px,calc(100vw - 24px));background:#241a00;border:2px solid var(--gold);border-radius:12px;padding:14px;box-shadow:0 0 40px rgba(255,200,61,.35);display:grid;gap:10px}
+.gq b{font:700 13px/1 var(--f-d);letter-spacing:.14em;color:var(--gold)}.gq p{margin:0;font-size:17px}
+.gq .opts{display:flex;flex-wrap:wrap;gap:8px}
+.stars{font:700 14px/1 var(--f-d);color:var(--gold);letter-spacing:.06em;white-space:nowrap}
+/* stage and player */
+.stage{position:fixed;z-index:30;inset:calc(env(safe-area-inset-top,0px) + 0px) 0 0 0;display:flex;flex-direction:column;background:var(--bg)}
+.stage.pip{inset:auto max(12px,env(safe-area-inset-right,0px)) calc(84px + env(safe-area-inset-bottom,0px)) auto;width:min(380px,calc(100vw - 24px));height:260px;border:1px solid var(--cy);border-radius:12px;overflow:hidden;box-shadow:0 12px 40px #000c,0 0 24px rgba(94,242,255,.3)}
+.sbar{display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--deck);border-bottom:1px solid var(--line);min-width:0}
+.sbar b{flex:1;min-width:0;font:700 14px/1.2 var(--f-d);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar button,.sbar a{flex:none;min-width:34px;height:34px;display:grid;place-items:center;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;font:600 13px/1 var(--f-m);padding:0 8px}
+.stage.pip .sbar .hide-pip{display:none}
+.sbody{flex:1;min-height:0;overflow:auto;display:flex;background:#05090e}
+.sbody iframe,.sbody video,.sbody object{flex:1;width:100%;height:100%;border:0;background:#000}
+.sbody img{margin:auto;max-width:100%;max-height:100%;object-fit:contain}
+.sbody audio{margin:auto;width:min(520px,92%)}
+.sbody pre{flex:1;margin:0;padding:14px;font:13px/1.5 var(--f-m);white-space:pre-wrap;overflow-wrap:anywhere}
+.sbody .doc{flex:1;padding:18px;max-width:80ch;margin:0 auto;overflow-wrap:anywhere}.sbody .doc h4{font:700 15px/1.2 var(--f-d);color:var(--cy);margin:18px 0 6px}
+.sbody table{border-collapse:collapse;font:13px var(--f-m);margin:12px}.sbody td,.sbody th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.msg{margin:auto;max-width:46ch;padding:22px;text-align:center;display:grid;gap:10px;justify-items:center}.msg b{font:700 22px/1.1 var(--f-d)}.msg p{margin:0;color:var(--mute)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;color:var(--mute);background:var(--deck)}.drop.over{border-color:var(--cy);color:var(--ink)}
+.types{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.types span{font:600 11px/1 var(--f-m);padding:5px 7px;border-radius:4px;border:1px solid var(--line);color:var(--mute)}.types span.no{border-style:dashed}
+/* Michael and Python Hitch */
+.fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px;align-items:center;padding:12px 15px;border-radius:26px;border:1px solid var(--cy);background:rgba(10,19,29,.92);color:var(--ink);font:600 13.5px/1 var(--f-b);cursor:pointer;box-shadow:0 0 18px rgba(94,242,255,.3)}
+#mkFab{right:max(16px,env(safe-area-inset-right,0px))}#tmFab{left:max(16px,env(safe-area-inset-left,0px));font-family:var(--f-m)}
+.fab i{width:9px;height:9px;border-radius:50%;background:var(--green);font-style:normal}
+.pan{position:fixed;z-index:41;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 24px));height:min(520px,calc(100vh - 150px));display:flex;flex-direction:column;border:1px solid var(--cy);border-radius:12px;overflow:hidden;background:rgba(12,22,33,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 30px rgba(94,242,255,.25)}
+#mk{right:max(12px,env(safe-area-inset-right,0px))}#term{left:max(12px,env(safe-area-inset-left,0px));height:min(340px,calc(100vh - 150px))}
+.ph{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.ph b{flex:1;font:700 16px/1 var(--f-d);letter-spacing:.12em;color:var(--cy)}.ph small{display:block;font:10.5px var(--f-m);color:var(--mute);letter-spacing:.06em}
+.ph button{min-width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.mlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.mm{max-width:90%;padding:8px 11px;border-radius:10px 10px 10px 2px;background:#0a131d;border:1px solid var(--line);font-size:14.5px;overflow-wrap:anywhere}.mm.u{align-self:flex-end;border-radius:10px 10px 2px 10px;border-color:var(--cy)}
+.mq{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 8px}.mq button{font:500 12px/1 var(--f-b);padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.pf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);align-items:center}.pf input{flex:1;min-width:0}.pf button{flex:none;padding:9px 12px;border-radius:8px;border:0;background:var(--cy);color:#04202a;font-weight:600;cursor:pointer}.pf .mic{background:#0a131d;color:var(--ink);border:1px solid var(--line)}.pf .mic.rec{background:var(--red);color:#fff}
+#term .log{flex:1;max-height:none;padding:10px 12px}#term .pf input{font:13px var(--f-m)}#term .pf span{font:13px var(--f-m);color:var(--green)}
+@media (max-width:720px){.beacons{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.fab span{display:none}.logo small{display:none}}
+@media (prefers-reduced-motion:reduce){.bcn.on i{animation:none}}
+</style>
+
+<header class="top"><div class="wrap">
+ <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#5ef2ff" stroke-width="2"/><circle cx="17" cy="17" r="4" fill="#ffc83d"/><path d="M17 2v8M17 24v8M2 17h8M24 17h8" stroke="#3ddc84" stroke-width="2"/></svg><div><b>CULTURE CLUB</b><small>JEDI AWAY STATION</small></div></div>
+ <span class="stars" id="stars" title="Stars earned from gold beacons">★ 0</span>
+ <span class="pill demo" id="plan">DEMO</span>
+ <button class="btn" id="signBtn">Sign in</button>
+ <button class="btn pri" id="upBtn" hidden>Upgrade to live</button>
+ <button class="btn" id="instBtn" hidden>Install</button>
+</div></header>
+
+<div class="wrap">
+ <div class="beacons" id="beacons" aria-label="Homing beacons">
+  <button class="bcn red" data-b="red"><i></i><b>RED</b><small id="bRed">Alerts</small></button>
+  <button class="bcn green" data-b="green"><i></i><b>GREEN</b><small id="bGreen">Read</small></button>
+  <button class="bcn blue" data-b="blue"><i></i><b>BLUE</b><small id="bBlue">Write</small></button>
+  <button class="bcn gold" data-b="gold"><i></i><b>GOLD</b><small id="bGold">Questions</small></button>
+ </div>
+ <div class="tabs" role="tablist" id="tabs"><button role="tab" data-v="home" aria-selected="true">CLUB</button><button role="tab" data-v="station" aria-selected="false">AWAY STATION</button><button role="tab" data-v="player" aria-selected="false">PLAYER</button><button role="tab" data-v="account" aria-selected="false">ACCOUNT</button></div>
+
+ <main>
+ <section class="view" id="v-home">
+  <div class="sh"><h2>The Club</h2><p>Every Culture Club system, opened inside the app. You start in demo: look around freely. Sign in to save your work to your JEDI account.</p></div>
+  <div class="tiles" id="tiles"></div>
+ </section>
+
+ <section class="view" id="v-station" hidden>
+  <div class="sh"><h2>Tricorder away station</h2><p>This copy of the app is a node. It keeps a heartbeat with the JEDI host and carries your beacons.</p></div>
+  <div class="two">
+   <div class="card"><h3>THIS NODE</h3><div class="kv" id="nodeKv"></div><div class="row" style="margin-top:10px"><button class="btn" id="hbBtn">Send heartbeat</button><button class="btn" id="syncBtn">Sync with host</button></div></div>
+   <div class="card"><h3>BEACON RULES</h3><div class="kv"><div><span>Red</span><span>alert: the host cannot be reached</span></div><div><span>Green</span><span>read: host to node</span></div><div><span>Blue</span><span>write: node to host, signed in</span></div><div><span>Gold</span><span>a question holds tasks until answered</span></div><div><span>Star</span><span>one for each correct gold answer</span></div></div></div>
+   <div class="card"><h3>HOST TO NODE</h3><div id="inbox" class="log">Nothing received yet.</div></div>
+   <div class="card"><h3>NODE TO HOST</h3><label class="l" for="askQ">Ask the High JEDI Council</label><textarea id="askQ" rows="2" maxlength="600" placeholder="Your question"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="askBtn">Send</button><small id="askN" style="color:var(--mute)">Needs the blue beacon: sign in first.</small></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>STATION LOG</h3><div class="log" id="slog"></div></div>
+ </section>
+
+ <section class="view" id="v-player" hidden>
+  <div class="sh"><h2>Universal player</h2><p>Preview a file from this device or play a link. Nothing is uploaded: files are read on this device only.</p></div>
+  <div class="drop" id="drop"><b style="font:700 18px var(--f-d);color:var(--ink)">Drop a file here</b><br>or <label style="color:var(--cy);cursor:pointer;text-decoration:underline">choose one<input type="file" id="file" hidden></label>
+   <div class="types"><span>mp4</span><span>webm</span><span>mov</span><span>mp3</span><span>wav</span><span>jpg png svg webp</span><span>animated gif</span><span>pdf</span><span>docx</span><span>xlsx</span><span>pptx</span><span>zip</span><span>txt md csv json html</span><span>swf flash</span></div></div>
+  <label class="l" for="url">Or a link: YouTube, YouTube Music, a video, a page</label>
+  <form class="row" id="urlF"><input type="url" id="url" placeholder="https://www.youtube.com/watch?v=…" style="flex:1;min-width:200px"><button class="btn pri">Play</button></form>
+ </section>
+
+ <section class="view" id="v-account" hidden>
+  <div class="sh"><h2>Account</h2><p>One JEDI account for Culture Club and every JEDI system. Sign-in happens at JEDI Central Auth.</p></div>
+  <div class="two"><div class="card"><h3>MEMBERSHIP</h3><div id="mem"></div></div>
+  <div class="card"><h3>THIS APP</h3><div class="kv" id="appKv"></div><div class="row" style="margin-top:10px"><a class="btn" id="dl" href="culture-club.html" download hidden>Download stand-alone .html</a><a class="btn" href="https://auth.jeditek.net/profile" target="_blank" rel="noopener">Profile at JEDI Central Auth ↗</a></div><p style="color:var(--mute);font-size:13.5px;margin:10px 0 0">The stand-alone file runs from this device with no install. Each copy becomes its own away station on first contact.</p></div></div>
+ </section>
+ </main>
+</div>
+
+<div class="gq" id="gq" hidden role="dialog" aria-labelledby="gqT"><b id="gqT">GOLD BEACON · QUESTION</b><p id="gqQ"></p><div class="opts" id="gqO"></div><form class="row" id="gqF" hidden><input type="text" id="gqI" maxlength="40" style="flex:1"><button class="btn gold">Answer</button></form><small id="gqN" style="color:var(--mute)">Tasks are held until you answer.</small></div>
+
+<div class="stage" id="stage" hidden role="region" aria-label="Viewer">
+ <div class="sbar"><b id="sT">Viewer</b><button id="sVp" class="hide-pip" hidden title="Video picture in picture">PiP video</button><button id="sPip" title="Shrink to a floating window, or grow back">▣ mini</button><a id="sExt" class="hide-pip" href="#" target="_blank" rel="noopener" title="Open in a new tab">↗</a><button id="sX" aria-label="Close viewer">✕</button></div>
+ <div class="sbody" id="sB"></div>
+</div>
+
+<button class="fab" id="tmFab" aria-expanded="false"><b style="color:var(--green)">&gt;_</b><span>Python Hitch</span></button>
+<div class="pan" id="term" hidden role="region" aria-label="Python Hitch terminal"><div class="ph"><b>PYTHON HITCH</b><button id="tClr" title="Clear">clr</button><button id="tX" aria-label="Close terminal">✕</button></div><div class="log" id="tlog" aria-live="polite"></div><form class="pf" id="tF"><span aria-hidden="true">&gt;&gt;&gt;</span><input type="text" id="tI" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder='help   or   hitch.open("schoolzone")' aria-label="Hitch command"><button>Run</button></form></div>
+
+<button class="fab" id="mkFab" aria-expanded="false"><i></i><span>Ask Michael Arch-Net</span><b aria-hidden="true">🛰</b></button>
+<div class="pan" id="mk" hidden role="dialog" aria-label="Michael Arch-Net"><div class="ph"><div style="flex:1"><b>MICHAEL ARCH-NET</b><small>JEDI guide · runs commands for you</small></div><button id="mkX" aria-label="Close Michael">✕</button></div><div class="mlog" id="mlog" aria-live="polite"></div><div class="mq" id="mq"></div><form class="pf" id="mF"><input type="text" id="mI" autocomplete="off" placeholder="Ask, or say: open schoolzone" aria-label="Message Michael"><button type="button" class="mic" id="mic" aria-label="Speak a command">🎙</button><button>Ask</button></form></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var ls={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var AUTH='https://auth.jeditek.net',CLIENT='culture-club',HOME='https://jeditek.net.au/app/',CC='https://jeditek.net.au/';
+var PLAY=false;try{PLAY=document.referrer.indexOf('android-app://')===0||sessionStorage.getItem('cc_play')==='1';if(PLAY)sessionStorage.setItem('cc_play','1')}catch(e){}
+var HOSTED=/(^|\.)jeditek\.(net|net\.au|com\.au)$/.test(location.hostname),LOCAL=location.protocol==='file:',EMBED=HOSTED||LOCAL;
+var MODS=[['Culture Club deck','The command deck: every module in one place',CC],['SchoolZone','TeacherZone, StudentZone and ParentZone',CC+'#wan=zone'],['TradesMate Enterprise','Job board, bookings and invoices',CC+'#wan=trades'],['MediVac One','Incident, first-aid and evacuation records',CC+'#wan=medi'],['TradesMate','Find a tradie, the market and battle cards','https://tradesmate.jeditek.net/'],['WONGI Gateway','Coms Tower, Command Center and WONGI Web',CC+'wongi/'],['JEDI Fleet','Homing beacons and the fleet hub','https://fleet.jeditek.net/fleet/'],['Wongi VPN Browser','The JEDITek research browser','https://bro.jeditek.net/wongi/']];
+
+/* ---------- node: each copy is its own away station ---------- */
+var node=ls.get('cc_node',null),first=!node;
+if(!node){var r=new Uint8Array(3);(window.crypto||{getRandomValues:function(a){for(var i=0;i<a.length;i++)a[i]=Math.random()*256}}).getRandomValues(r);node={id:'AS-'+Array.prototype.map.call(r,function(b){return ('0'+b.toString(16)).slice(-2)}).join('').toUpperCase(),name:'',role:'',born:Date.now(),beats:0,last:0,launches:0};ls.set('cc_node',node)}
+var stars=ls.get('cc_stars',0),answered=ls.get('cc_answered',[]),tok='',ME=null,hostUp=null,held=[];
+try{tok=localStorage.getItem('cc_token')||''}catch(e){}
+function slog(t,c){var d=document.createElement('div');if(c)d.className=c;d.innerHTML='<span class="d">'+new Date().toTimeString().slice(0,8)+'</span> '+t;$('slog').appendChild(d);$('slog').scrollTop=1e9}
+function tout(t,c){var d=document.createElement('div');if(c)d.className=c;d.innerHTML=t;$('tlog').appendChild(d);$('tlog').scrollTop=1e9}
+function saveNode(){ls.set('cc_node',node);drawNode()}
+
+/* ---------- beacons ---------- */
+function beacons(){var q=held.length||GQ;var set=function(n,on,txt){var b=document.querySelector('.bcn.'+n);b.classList.toggle('on',!!on);$('b'+n.charAt(0).toUpperCase()+n.slice(1)).textContent=txt};
+ set('red',hostUp===false||!navigator.onLine,hostUp===false||!navigator.onLine?'Host not reachable':'No alerts');
+ set('green',hostUp!==false,'Read: '+(tok?'signed in':'demo'));
+ set('blue',!!tok&&hostUp!==false,tok?'Write: open':'Write: sign in');
+ set('gold',!!GQ,GQ?'Question waiting':'No question');$('stars').textContent='★ '+stars;$('askN').textContent=tok?'Blue beacon open: this goes to the Council inbox.':'Needs the blue beacon: sign in first.'}
+$('beacons').addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b)return;var k=b.dataset.b;if(k==='gold'&&GQ){$('gq').hidden=false;return}say({red:'Red is the alert beacon. It lights when this station cannot reach the JEDI host.',green:'Green means read. The host can send to this node. Demo mode is green only.',blue:'Blue means write. This node can send to the host. It opens when you sign in.',gold:'Gold lights when the system asks you something. Tasks wait until you answer, and a correct answer earns a star.'}[k]);mkOpen(true)});
+function heartbeat(manual){var s=Date.now(),ac=new AbortController(),tm=setTimeout(function(){ac.abort()},8000);
+ fetch(AUTH+'/api/health',{mode:HOSTED?'cors':'no-cors',cache:'no-store',signal:ac.signal}).then(function(){clearTimeout(tm);hostUp=true;node.beats++;node.last=Date.now();saveNode();slog('heartbeat '+node.beats+' · host answered in '+(Date.now()-s)+' ms',manual?'c':'d');beacons()}).catch(function(){clearTimeout(tm);hostUp=false;slog('heartbeat failed · host not reachable','w');beacons()})}
+$('hbBtn').addEventListener('click',function(){heartbeat(true)});
+
+/* ---------- gold questions: hold tasks, earn stars ---------- */
+var QS=[{id:'name',q:'First contact. What should this away station be called?',free:true,set:function(a){node.name=a;saveNode()}},
+ {id:'role',q:'Who is at this station?',o:['Teacher','Student','Parent','Tradie','Visitor'],any:true,set:function(a){node.role=a;saveNode()}},
+ {id:'k1',q:'Which beacon lets a node write back to the host?',o:['Red','Green','Blue','Gold'],a:'Blue'},
+ {id:'k2',q:'Which beacon holds tasks until you answer it?',o:['Gold','Green','Red'],a:'Gold'},
+ {id:'k3',q:'One JEDI account signs you in to every system. Which service does the sign-in?',o:['JEDI Central Auth','WONGI Gateway','Python Hitch'],a:'JEDI Central Auth'},
+ {id:'k4',q:'In demo mode, which beacon is open?',o:['Blue: write','Green: read','None'],a:'Green: read'},
+ {id:'k5',q:'Where do Culture Club teachers, students and parents each have a zone?',o:['SchoolZone','MediVac One','JEDI Fleet'],a:'SchoolZone'}],GQ=null;
+function nextQ(setupOnly){if(GQ)return;var q=QS.filter(function(x){return answered.indexOf(x.id)<0&&(!setupOnly||!x.a)})[0];if(!q)return;GQ=q;$('gqQ').textContent=q.q;$('gqF').hidden=!q.free;$('gqO').innerHTML=q.free?'':q.o.map(function(o){return '<button type="button" class="btn" data-a="'+esc(o)+'">'+esc(o)+'</button>'}).join('');$('gqN').textContent='Tasks are held until you answer.';$('gq').hidden=false;slog('gold beacon lit · '+esc(q.q),'w');beacons();if(q.free)$('gqI').focus()}
+function answer(a){var q=GQ;if(!q||!a)return;var ok=q.free||q.any||a===q.a;answered.push(q.id);ls.set('cc_answered',answered);if(q.set)q.set(a);if(ok){stars++;ls.set('cc_stars',stars)}
+ slog('gold answered · '+esc(a)+(ok?' · star earned':' · the answer was '+esc(q.a)),ok?'c':'w');GQ=null;$('gq').hidden=true;beacons();sync();
+ say(ok?'Correct. That is star '+stars+'.':'Not this time. The answer was '+esc(q.a)+'. No star, but your tasks are released.');
+ var h=held;held=[];h.forEach(function(f){f()});if(answered.indexOf('role')<0)setTimeout(function(){nextQ(true)},400)}
+$('gqO').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b)answer(b.dataset.a)});
+$('gqF').addEventListener('submit',function(e){e.preventDefault();answer($('gqI').value.trim());$('gqI').value=''});
+function task(label,fn){if(GQ){held.push(fn);$('gq').hidden=false;$('gqN').textContent='Held: '+label+'. Answer to release it.';slog('task held by gold beacon · '+esc(label),'w');return false}fn();return true}
+
+/* ---------- stage: modules, files and links, with a floating mini mode ---------- */
+var stage=$('stage'),sB=$('sB'),cur=null;
+function show(title,ext){stage.hidden=false;$('sT').textContent=title;$('sExt').hidden=!ext;if(ext)$('sExt').href=ext;$('sVp').hidden=true;sB.innerHTML=''}
+function msg(t,p,link){sB.innerHTML='<div class="msg"><b>'+esc(t)+'</b><p>'+esc(p)+'</p>'+(link?'<a class="btn pri" href="'+esc(link)+'" target="_blank" rel="noopener">Open in a new tab ↗</a>':'')+'</div>'}
+function frame(u,title){show(title,u);if(!EMBED){msg(title,'Pages cannot be shown inside this Claude preview. In the installed app or the stand-alone file this opens right here.',u);return}var f=document.createElement('iframe');f.src=u;f.title=title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';sB.appendChild(f)}
+function openMod(name){var m=MODS.filter(function(x){return x[0].toLowerCase()===name.toLowerCase()})[0]||MODS.filter(function(x){return x[0].toLowerCase().indexOf(name.toLowerCase())>-1})[0];if(!m)return '';task('open '+m[0],function(){node.launches++;saveNode();frame(m[2],m[0]);slog('opened '+esc(m[0]),'c');if(node.launches%3===0)setTimeout(nextQ,1200)});return m[0]}
+function pip(on){stage.classList.toggle('pip',on===undefined?!stage.classList.contains('pip'):on);$('sPip').textContent=stage.classList.contains('pip')?'▣ full':'▣ mini'}
+$('sPip').addEventListener('click',function(){pip()});$('sX').addEventListener('click',closeStage);
+function closeStage(){stage.hidden=true;stage.classList.remove('pip');$('sPip').textContent='▣ mini';sB.innerHTML='';if(cur){URL.revokeObjectURL(cur);cur=null}}
+$('sVp').addEventListener('click',function(){var v=sB.querySelector('video');if(v&&v.requestPictureInPicture)v.requestPictureInPicture().catch(function(){pip(true)});else pip(true)});
+/* zip reader: lists and unpacks without any library */
+function zipList(buf){var dv=new DataView(buf),n=buf.byteLength,i=n-22,out=[];for(;i>=0&&i>n-66000;i--)if(dv.getUint32(i,true)===0x06054b50)break;if(i<0||dv.getUint32(i,true)!==0x06054b50)return null;var cnt=dv.getUint16(i+10,true),p=dv.getUint32(i+16,true),td=new TextDecoder();
+ for(var k=0;k<cnt&&p+46<=n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;var nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);out.push({name:td.decode(new Uint8Array(buf,p+46,nl)),method:dv.getUint16(p+10,true),csize:dv.getUint32(p+20,true),size:dv.getUint32(p+24,true),off:dv.getUint32(p+42,true)});p+=46+nl+el+cl}return out}
+function zipRead(buf,e){var dv=new DataView(buf),s=e.off+30+dv.getUint16(e.off+26,true)+dv.getUint16(e.off+28,true),raw=new Uint8Array(buf,s,e.csize);if(e.method===0)return Promise.resolve(raw.slice().buffer);if(e.method!==8||!window.DecompressionStream)return Promise.reject(new Error('cannot unpack'));return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()}
+function xmlText(x,tag){var out=[],re=new RegExp('<'+tag+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+tag+'>','g'),m;while((m=re.exec(x)))out.push(m[1].replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&'));return out}
+function txt(buf){return new TextDecoder().decode(buf)}
+function office(buf,list,ext){var get=function(n){var e=list.filter(function(x){return x.name===n})[0];return e?zipRead(buf,e).then(txt):Promise.resolve('')};
+ if(ext==='docx')return get('word/document.xml').then(function(x){return '<div class="doc">'+x.split('</w:p>').map(function(p){var t=xmlText(p,'w:t').join('');return t?'<p>'+esc(t)+'</p>':''}).join('')+'</div>'});
+ if(ext==='pptx'){var sl=list.filter(function(x){return /^ppt\/slides\/slide\d+\.xml$/.test(x.name)}).sort(function(a,b){return parseInt(a.name.match(/\d+/)[0])-parseInt(b.name.match(/\d+/)[0])});return Promise.all(sl.map(function(e){return zipRead(buf,e).then(txt)})).then(function(a){return '<div class="doc">'+a.map(function(x,i){return '<h4>SLIDE '+(i+1)+'</h4>'+xmlText(x,'a:t').map(function(t){return '<p>'+esc(t)+'</p>'}).join('')}).join('')+'</div>'})}
+ if(ext==='xlsx')return Promise.all([get('xl/sharedStrings.xml'),get('xl/worksheets/sheet1.xml')]).then(function(a){var ss=a[0].split('</si>').map(function(s){return xmlText(s,'t').join('')}),rows=a[1].split('</row>').slice(0,300).map(function(r){var cells=[],re=/<c\s([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,m;while((m=re.exec(r))){var v=(m[2]||'').match(/<v>([\s\S]*?)<\/v>/),inl=xmlText(m[2]||'','t').join('');cells.push(/t="s"/.test(m[1])&&v?(ss[+v[1]]||''):(v?v[1]:inl))}return cells}).filter(function(c){return c.length});
+  return rows.length?'<div style="overflow:auto;flex:1"><table>'+rows.map(function(c,i){return '<tr>'+c.map(function(v){return (i?'<td>':'<th>')+esc(v)+(i?'</td>':'</th>')}).join('')+'</tr>'}).join('')+'</table></div>':'<div class="msg"><b>Empty sheet</b><p>The first sheet has no cells.</p></div>'});
+ return Promise.resolve('')}
+function openFile(f){task('preview '+f.name,function(){var ext=(f.name.split('.').pop()||'').toLowerCase(),ty=f.type||'';show(f.name,'');slog('previewing '+esc(f.name)+' · '+Math.round(f.size/1024)+' KB','c');if(cur)URL.revokeObjectURL(cur);cur=null;
+ var url=function(){cur=URL.createObjectURL(f);return cur};
+ if(/^image\//.test(ty)||/^(jpe?g|png|gif|webp|svg|bmp|avif)$/.test(ext)){var im=new Image();im.alt=f.name;im.src=url();sB.appendChild(im);return}
+ if(/^video\//.test(ty)||/^(mp4|webm|mov|m4v|ogv)$/.test(ext)){var v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=url();v.onerror=function(){msg('This video will not play here','The file uses a format this browser cannot decode. Most .mov and .mp4 files from phones and cameras do play.')};sB.appendChild(v);$('sVp').hidden=false;return}
+ if(/^audio\//.test(ty)||/^(mp3|wav|m4a|ogg|flac|aac)$/.test(ext)){var au=document.createElement('audio');au.controls=true;au.src=url();sB.appendChild(au);return}
+ if(ext==='swf'){f.arrayBuffer().then(function(buf){flash(buf,f.name)});return}
+ if(ext==='pdf'||ty==='application/pdf'){if(!EMBED){msg(f.name,'PDF pages cannot be shown inside this Claude preview. They open in the installed app or the stand-alone file.');return}var fr=document.createElement('iframe');fr.src=url();fr.title=f.name;sB.appendChild(fr);return}
+ f.arrayBuffer().then(function(buf){
+  if(/^(zip|docx|xlsx|pptx|odt|ods|odp|jar|apk|epub)$/.test(ext)){var list=zipList(buf);if(!list){msg('Not a readable archive','This file does not have a zip directory.');return}
+   var listing='<div style="overflow:auto;flex:1"><table><tr><th>File</th><th>Size</th></tr>'+list.slice(0,500).map(function(e){return '<tr><td>'+esc(e.name)+'</td><td>'+(e.size>1048576?(e.size/1048576).toFixed(1)+' MB':Math.ceil(e.size/1024)+' KB')+'</td></tr>'}).join('')+'</table></div>';
+   if(/^(docx|xlsx|pptx)$/.test(ext))return office(buf,list,ext).then(function(h){sB.innerHTML=h||listing}).catch(function(){sB.innerHTML=listing});sB.innerHTML=listing;return}
+  var t=txt(buf.slice(0,2000000));
+  if(ext==='csv'||ext==='tsv'){var sep=ext==='tsv'?'\t':',';sB.innerHTML='<div style="overflow:auto;flex:1"><table>'+t.split(/\r?\n/).slice(0,300).filter(Boolean).map(function(l,i){return '<tr>'+l.split(sep).map(function(c){return (i?'<td>':'<th>')+esc(c.replace(/^"|"$/g,''))+(i?'</td>':'</th>')}).join('')+'</tr>'}).join('')+'</table></div>';return}
+  if(/^html?$/.test(ext)&&EMBED){var hf=document.createElement('iframe');hf.setAttribute('sandbox','');hf.srcdoc=t;hf.title=f.name;hf.style.background='#fff';sB.appendChild(hf);return}
+  if(/[\x00-\x08]/.test(t.slice(0,2000))){msg('No preview for this file type','.'+ext+' files cannot be previewed. Size: '+Math.round(f.size/1024)+' KB.');return}
+  var pre=document.createElement('pre');pre.textContent=t;sB.appendChild(pre)})})}
+function flash(src,title){if(!EMBED){msg('Flash file','Flash plays in the installed app and the stand-alone file through the Ruffle player. It cannot run inside this Claude preview.');return}
+ var fr=document.createElement('iframe');fr.setAttribute('sandbox','allow-scripts');fr.title=title;
+ fr.srcdoc='<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#000;color:#ccc;font:14px system-ui}#p,ruffle-player{width:100%;height:100%;display:block}#m{padding:20px}</style><div id="m">Loading the Flash player…</div><div id="p"></div><script src="https://unpkg.com/@ruffle-rs/ruffle"><\/script><script>var m=document.getElementById("m");addEventListener("message",function(e){try{var pl=window.RufflePlayer.newest().createPlayer();document.getElementById("p").appendChild(pl);pl.load(typeof e.data==="string"?e.data:{data:new Uint8Array(e.data)}).then(function(){m.remove()},function(){m.textContent="This Flash file could not be played."})}catch(x){m.textContent="The Flash player could not be loaded. It needs an internet connection."}});parent.postMessage("ruffle-ready","*")<\/script>';
+ var h=function(e){if(e.source===fr.contentWindow&&e.data==='ruffle-ready'){window.removeEventListener('message',h);if(typeof src==='string')fr.contentWindow.postMessage(src,'*');else fr.contentWindow.postMessage(src,'*',[src])}};window.addEventListener('message',h);sB.appendChild(fr)}
+function ytId(u){var m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:''}
+function openUrl(u){u=String(u).trim();if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;var x;try{x=new URL(u)}catch(e){return ''}if(x.protocol!=='https:'&&x.protocol!=='http:')return '';
+ task('play '+x.hostname,function(){var id=/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/.test(x.hostname)?ytId(u):'',list=x.searchParams.get('list'),ext=(x.pathname.split('.').pop()||'').toLowerCase();slog('playing '+esc(x.hostname),'c');
+  if(id||(/youtube/.test(x.hostname)&&list)){frame('https://www.youtube-nocookie.com/embed/'+(id||'videoseries')+'?rel=0'+(list?'&list='+encodeURIComponent(list):''),/music\./.test(x.hostname)?'YouTube Music':'YouTube');$('sExt').href=u;return}
+  if(/^(mp4|webm|mov|m4v)$/.test(ext)){show(x.hostname,u);var v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=u;sB.appendChild(v);$('sVp').hidden=false;return}
+  if(/^(mp3|wav|m4a|ogg)$/.test(ext)){show(x.hostname,u);var a=document.createElement('audio');a.controls=true;a.src=u;sB.appendChild(a);return}
+  if(ext==='swf'){show(x.hostname,u);flash(u,x.hostname);return}
+  if(/^(jpe?g|png|gif|webp|svg)$/.test(ext)){show(x.hostname,u);var im=new Image();im.src=u;im.alt='';sB.appendChild(im);return}
+  frame(u,x.hostname)});return x.href}
+$('file').addEventListener('change',function(){if(this.files[0])openFile(this.files[0]);this.value=''});
+var drop=$('drop');['dragenter','dragover'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add('over')})});['dragleave','drop'].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)openFile(f)});
+$('urlF').addEventListener('submit',function(e){e.preventDefault();if(!openUrl($('url').value))say('That is not a link I can open.')});
+
+/* ---------- account: demo by default, sign in at JEDI Central Auth, upgrade on payment ---------- */
+function api(path,body,json){return fetch(AUTH+path,{method:body?'POST':'GET',headers:Object.assign({'Authorization':'Bearer '+tok},body?{'Content-Type':json?'application/json':'application/x-www-form-urlencoded'}:{}),body:body?(json?JSON.stringify(body):new URLSearchParams(body).toString()):undefined}).then(function(r){return r.json().then(function(j){if(r.status===401){signOut(true)}if(!r.ok)throw new Error(j.error||'The request did not go through.');return j})})}
+function here(){return location.origin+location.pathname}
+function canAuth(){return HOSTED&&here().indexOf(CC)===0}
+function signIn(mode){if(!canAuth()){say('Sign-in needs the installed app. <a href="'+HOME+'" target="_blank" rel="noopener">Open Culture Club at jeditek.net.au/app ↗</a> and sign in there. This copy stays in demo.');mkOpen(true);return}location.href=AUTH+(mode==='register'?'/register':'/authorize')+'?'+new URLSearchParams({client_id:CLIENT,redirect_uri:here(),state:node.id}).toString()}
+function signOut(quiet){tok='';ME=null;try{localStorage.removeItem('cc_token')}catch(e){}drawAcct();beacons();if(!quiet)slog('signed out · back to demo')}
+var SKU='culture_club_live',DG=null,PD=null;
+if(PLAY&&'getDigitalGoodsService' in window)window.getDigitalGoodsService('https://play.google.com/billing').then(function(sv){DG=sv;return sv.getDetails([SKU])}).then(function(d){PD=d&&d[0]||null;drawAcct()}).catch(function(){});
+function playBuy(x){var pr;try{pr=new PaymentRequest([{supportedMethods:'https://play.google.com/billing',data:{sku:SKU}}],{total:{label:'Total',amount:{currency:'AUD',value:'0'}}})}catch(e){x.innerHTML='<p>Google Play purchases are not available on this device.</p>';return}
+ pr.show().then(function(resp){return api('/pay/play',{token:resp.details.purchaseToken||resp.details.token}).then(function(){return resp.complete('success')}).then(function(){slog('google play purchase confirmed · you are live','c');loadMe()},function(er){resp.complete('fail');throw er})}).catch(function(er){x.innerHTML='<p>'+esc(er&&er.name==='AbortError'?'The purchase was cancelled. Nothing was charged.':(er&&er.message)||'The purchase did not go through.')+'</p>'})}
+function loadMe(){if(!tok)return drawAcct();api('/me').then(function(j){ME=j;drawAcct();beacons();sync(true)}).catch(function(){drawAcct()})}
+function drawAcct(){var p=$('plan'),u=ME&&ME.user;p.className='pill '+(!tok?'demo':u&&u.plan==='active'?'live':'trial');p.textContent=!tok?'DEMO':!u?'SIGNED IN':u.plan==='active'?'LIVE':u.plan==='trial'?'TRIAL · '+u.days_left+' DAYS':u.plan==='expired'?'TRIAL ENDED':'FREE ACCOUNT';
+ $('signBtn').textContent=tok?'Sign out':'Sign in';$('upBtn').hidden=!(u&&u.plan!=='active'&&(PLAY?!!PD:(u.plan==='trial'||u.plan==='expired')));
+ var h;if(!tok)h='<p style="margin:0 0 10px;color:var(--mute)">You are in demo. Everything opens and nothing is saved to an account.</p><div class="row"><button class="btn pri" data-m="in">Sign in</button><button class="btn" data-m="reg">Register</button></div><p style="margin:10px 0 0;color:var(--mute);font-size:13.5px">Free for teachers, students and parents. Schools, training centres and medical institutions get 30 days free, then full access for $30 per month for a limited time. The price can change at any time. <a href="https://jeditek.net.au/app/terms.html" target="_blank" rel="noopener">Terms and conditions apply</a>.</p><div></div>';
+ else if(!u)h='<p style="color:var(--mute)">Loading your membership…</p>';
+ else{var b=ME.billing,m=[];if(PLAY&&PD&&u.plan!=='active')m.push('<button class="btn pri" data-m="play">Go live with Google Play'+(PD.price?' · '+esc(new Intl.NumberFormat(undefined,{style:'currency',currency:PD.price.currency}).format(PD.price.value)):'')+'</button>');if(!PLAY&&b.stripe)m.push('<button class="btn pri" data-m="stripe">Pay by card</button>');if(!PLAY&&b.paypal)m.push('<button class="btn" data-m="paypal">PayPal</button>');if(!PLAY&&b.bank)m.push('<button class="btn" data-m="bank">Direct deposit</button>');if(!PLAY&&b.payid)m.push('<button class="btn" data-m="payid">PayID</button>');
+  h='<div class="kv"><div><span>Name</span><span>'+esc(u.name)+'</span></div><div><span>Plan</span><span>'+esc(p.textContent)+'</span></div><div><span>JEDI Master</span><span>'+(u.jedi_master?'Yes':'When you go live')+'</span></div></div>'+(u.plan==='free'&&!(PLAY&&PD)?'<p style="color:var(--mute);margin:10px 0 0">This account type is free. There is nothing to pay.</p>':'<p style="margin:10px 0 6px">'+(b.price&&!PLAY?'Live is $'+esc(b.price)+' per '+b.period_days+' days. <a href="https://jeditek.net.au/app/terms.html" target="_blank" rel="noopener">Terms</a>':'')+'</p>'+(m.length?'<div class="row">'+m.join('')+'</div>':'<p style="color:var(--mute);margin:0">'+(PLAY?'Membership is managed on your JEDI account.':(b.price?'Paying is not switched on yet. Your trial keeps running.':'Your organisation goes live by contract. Email support@jeditek.net to arrange it.'))+'</p>'))+'<div id="memX"></div>'}
+ $('mem').innerHTML=h;$('appKv').innerHTML=[['Version','1.0.0'],['Running as',HOSTED?(matchMedia('(display-mode: standalone)').matches?'installed app':'web app'):LOCAL?'stand-alone file':'preview'],['Station',node.id],['Storage',tok?'JEDI account':'this device']].map(function(r){return '<div><span>'+r[0]+'</span><span>'+esc(r[1])+'</span></div>'}).join('');$('dl').hidden=!HOSTED}
+$('mem').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;var a=b.dataset.m,x=$('memX');if(a==='in')return signIn();if(a==='reg')return signIn('register');if(a==='play')return playBuy(x);
+ if(a==='stripe'||a==='paypal'){b.disabled=true;api('/pay/'+a,{return_url:here()}).then(function(j){location.href=j.url}).catch(function(er){x.innerHTML='<p>'+esc(er.message)+'</p>'});return}
+ var bk=ME.billing;x.innerHTML='<div class="kv" style="margin-top:10px">'+(a==='bank'?'<div><span>Account name</span><span>'+esc(bk.bank.name)+'</span></div><div><span>BSB</span><span>'+esc(bk.bank.bsb)+'</span></div><div><span>Account</span><span>'+esc(bk.bank.account)+'</span></div>':'<div><span>PayID</span><span>'+esc(bk.payid)+'</span></div>')+'<div><span>Reference</span><span>'+esc(bk.reference)+'</span></div></div><div class="row" style="margin-top:8px"><button class="btn" data-m="paid-'+a+'">I have paid</button></div>';
+ if(a.indexOf('paid-')===0)api('/pay/bank',{method:a.slice(5)}).then(function(j){x.innerHTML='<p>Thanks. You go live when the payment is confirmed. Reference '+esc(j.reference)+'.</p>'}).catch(function(er){x.innerHTML='<p>'+esc(er.message)+'</p>'})});
+$('signBtn').addEventListener('click',function(){tok?signOut():signIn()});$('upBtn').addEventListener('click',function(){view('account')});
+/* sync: node to host and back, through the account store */
+function sync(pull){if(!tok)return;if(pull){api('/me/data').then(function(j){var d=(j.data||{}).devices;if(!Array.isArray(d))d=[];if(!d.some(function(x){return x&&x.node===node.id})){d.unshift({name:node.name||node.id,sys:'Culture Club away station',t:Date.now(),node:node.id});api('/me/data',{devices:d.slice(0,12),wins:(j.data||{}).wins||0},true).then(function(){slog('node beacon registered on your account','c')}).catch(function(){})}slog('synced with host · '+d.length+' stations on your account','d')}).catch(function(){});inbox();return}}
+function inbox(){if(!tok)return;api('/council').then(function(j){var l=j.questions||[];$('inbox').innerHTML=l.length?l.map(function(x){return '<div><span class="c">'+esc(x.reference)+'</span> '+esc(x.question)+'<br>'+(x.answer?'<span style="color:var(--green)">Council:</span> '+esc(x.answer):'<span class="d">Waiting for an answer.</span>')+'</div>'}).join(''):'No messages from the host yet.'}).catch(function(){})}
+$('syncBtn').addEventListener('click',function(){if(!tok){say('Sync needs the blue beacon. Sign in first.');mkOpen(true);return}sync(true)});
+function ask(q){if(!tok)return Promise.reject(new Error('The blue beacon is closed. Sign in to send to the host.'));return api('/council',{question:q}).then(function(j){slog('node to host · question '+esc(j.reference)+' sent','c');inbox();return j})}
+$('askBtn').addEventListener('click',function(){var q=$('askQ').value.trim();if(!q)return;ask(q).then(function(j){$('askQ').value='';$('askN').textContent='Sent. Reference '+j.reference+'.'}).catch(function(er){$('askN').textContent=er.message})});
+(function(){var q;try{q=new URLSearchParams(location.search)}catch(e){return}var code=q.get('code'),paid=q.get('paid'),clean=function(){try{history.replaceState(null,'',location.pathname)}catch(e){}};
+ if(code){clean();fetch(AUTH+'/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:CLIENT,code:code,redirect_uri:here()}).toString()}).then(function(r){return r.json()}).then(function(j){if(!j.access_token)throw 0;tok=j.access_token;try{localStorage.setItem('cc_token',tok)}catch(e){}slog('signed in · blue beacon open','c');loadMe()}).catch(function(){slog('sign-in did not complete','w')})}
+ if(paid){clean();var done=function(m){view('account');slog(esc(m),'c');loadMe()};if(paid==='stripe'&&q.get('session_id'))api('/pay/stripe/confirm',{session_id:q.get('session_id')}).then(function(){done('payment received · you are live')}).catch(function(er){done(er.message)});else if(paid==='paypal'&&q.get('token'))api('/pay/paypal/confirm',{order_id:q.get('token')}).then(function(){done('payment received · you are live')}).catch(function(er){done(er.message)});else done('payment cancelled · nothing was charged')}})();
+
+/* ---------- views ---------- */
+function view(v){[].forEach.call(document.querySelectorAll('.view'),function(s){s.hidden=s.id!=='v-'+v});[].forEach.call($('tabs').children,function(b){b.setAttribute('aria-selected',String(b.dataset.v===v))})}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b)view(b.dataset.v)});
+$('tiles').innerHTML=MODS.map(function(m){return '<button class="tile" data-n="'+esc(m[0])+'"><b>'+esc(m[0])+'</b><small>'+esc(m[1])+'</small><code>'+esc(m[2].replace('https://',''))+'</code></button>'}).join('');
+$('tiles').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b)hitch('hitch.open("'+b.dataset.n+'")',true)});
+function drawNode(){$('nodeKv').innerHTML=[['Station',node.id],['Name',node.name||'not named yet'],['At the station',node.role||'not set'],['First contact',new Date(node.born).toLocaleDateString()],['Heartbeats',String(node.beats)],['Last heartbeat',node.last?new Date(node.last).toLocaleTimeString():'none yet'],['Modules opened',String(node.launches)],['Stars',String(stars)]].map(function(r){return '<div><span>'+r[0]+'</span><span>'+esc(r[1])+'</span></div>'}).join('')}
+
+/* ---------- Python Hitch ---------- */
+var HELP=[['hitch.open("name")','open a Culture Club module'],['hitch.play("link")','play YouTube, YouTube Music, a video or a page'],['hitch.list()','every module'],['hitch.status()','beacons, plan and host'],['hitch.node()','this away station'],['hitch.heartbeat()','ping the host now'],['hitch.sync()','sync this node with your account'],['hitch.ask("question")','send a question to the High JEDI Council'],['hitch.inbox()','answers from the host'],['hitch.stars()','stars earned'],['viewer.mini()  viewer.full()  viewer.close()','the viewer window'],['a; b; c','run several commands in order']];
+function run(line){line=String(line).trim();if(!line)return '';if(line.indexOf(';')>-1&&!/^hitch\.(ask|play)\(/.test(line)){var last='';line.split(';').forEach(function(p){last=run(p)});return last}
+ tout('&gt;&gt;&gt; '+esc(line),'c');var m=line.match(/^(?:(?:hitch|viewer)\.)?([a-z_]+)\s*(?:\(\s*(.*?)\s*\)|\s+(.*))?$/i);if(!m){tout('SyntaxError: type help','w');return 'I could not read that.'}
+ var c=m[1].toLowerCase(),a=(m[2]!==undefined?m[2]:(m[3]||'')).replace(/^["']|["']$/g,'').trim(),r;
+ switch(c){case 'help':HELP.forEach(function(h){tout(esc(h[0])+' <span class="d"># '+esc(h[1])+'</span>')});return 'The command list is in the terminal.';
+  case 'clear':$('tlog').innerHTML='';return 'Cleared.';
+  case 'list':MODS.forEach(function(x){tout('  '+esc(x[0])+' <span class="d">'+esc(x[2])+'</span>')});return MODS.length+' modules listed.';
+  case 'open':r=openMod(a);if(!r){tout('NameError: no module "'+esc(a)+'"','w');return 'I do not have a module called '+esc(a)+'.'}tout(GQ?'held by the gold beacon':'opened '+esc(r));return GQ?'The gold beacon is holding that. Answer the question and '+esc(r)+' opens.':'Opening '+esc(r)+'.';
+  case 'play':case 'view':r=openUrl(a);if(!r){tout('ValueError: not a link','w');return 'That is not a link I can open.'}tout('playing '+esc(r));return 'Playing it in the viewer.';
+  case 'mini':pip(true);return 'Viewer shrunk to a floating window.';case 'full':pip(false);return 'Viewer at full size.';case 'close':closeStage();return 'Viewer closed.';
+  case 'status':r='Host '+(hostUp===false?'not reachable':hostUp?'reachable':'not checked yet')+' · '+$('plan').textContent+' · green '+(hostUp!==false?'on':'off')+' · blue '+(tok?'on':'off')+' · gold '+(GQ?'question waiting':'clear')+' · stars '+stars;tout(esc(r));return esc(r)+'.';
+  case 'node':[['station',node.id],['name',node.name||'-'],['heartbeats',node.beats],['modules opened',node.launches]].forEach(function(x){tout('  '+x[0]+': '+esc(x[1]))});return 'This is away station '+node.id+(node.name?', called '+esc(node.name):'')+'.';
+  case 'heartbeat':heartbeat(true);return 'Heartbeat sent. The station log shows the answer.';
+  case 'sync':if(!tok){tout('blue beacon closed: sign in','w');return 'Sync needs the blue beacon. Sign in first.'}sync(true);return 'Syncing with your account.';
+  case 'ask':if(!a)return 'Give me the question.';ask(a).then(function(j){say('Sent to the High JEDI Council. Reference <b>'+esc(j.reference)+'</b>.')}).catch(function(er){say(esc(er.message))});return 'Sending to the host…';
+  case 'inbox':if(!tok)return 'The inbox needs the blue beacon. Sign in first.';inbox();view('station');return 'The inbox is on the Away Station tab.';
+  case 'stars':tout('★ '+stars);return 'You have '+stars+' star'+(stars===1?'':'s')+'. Each correct gold beacon answer earns one.';
+  default:tout('NameError: "'+esc(c)+'" is not a Hitch command','w');return 'That is not a Hitch command. Say help.'}}
+function hitch(l,quiet){var r=run(l);if(!quiet)termOpen(true);return r}
+function termOpen(o){$('term').hidden=!o;$('tmFab').setAttribute('aria-expanded',String(o));if(o){if(!$('tlog').children.length){tout('Python Hitch · Culture Club away station '+node.id,'c');tout('Runs on this device and steers the app. Type help.','d')}if(window.innerWidth<820)mkOpen(false)}}
+$('tmFab').addEventListener('click',function(){termOpen($('term').hidden);if(!$('term').hidden)$('tI').focus()});$('tX').addEventListener('click',function(){termOpen(false)});$('tClr').addEventListener('click',function(){$('tlog').innerHTML=''});
+$('tF').addEventListener('submit',function(e){e.preventDefault();run($('tI').value);$('tI').value=''});
+
+/* ---------- Michael Arch-Net ---------- */
+var KB=[[['beacon','red','green','blue','gold','rainbow'],'There are four beacons. Red is an alert: the host cannot be reached. Green is read: the host can send to this node, and demo mode is green only. Blue is write: this node can send to the host, and it opens when you sign in. Gold means the system has a question for you and holds your tasks until you answer.'],
+ [['star'],'A correct answer to a gold beacon question earns a star. Your stars show at the top of the app.'],
+ [['demo','trial','free','price','cost','pay','upgrade','live'],'The app is free to install and starts in demo. Teachers, students, parents and customers stay free. Schools, education institutions, training centres and TAFE, medical institutions, tradies and trade businesses get 30 days free with no card, then pay to go live. Advertisers join by contract. For a limited time, schools, education institutions, training centres and medical institutions get full access for $30 per month. That price can change at any time and terms and conditions apply. The Account tab shows your plan and the ways to pay.'],
+ [['install','download','stand-alone','standalone','html','offline'],'You can install Culture Club from the store or the Install button, or download the stand-alone .html file from the Account tab. Each copy becomes its own away station the first time it runs.'],
+ [['player','video','youtube','music','file','pdf','word','excel','zip','preview','flash'],'The Player tab previews files from this device: video, audio, pictures, PDF, Word, Excel, PowerPoint, zip archives and text. It also plays YouTube and YouTube Music links. Animated GIFs play as they are, and Flash files play through the Ruffle player when you are online. Say "play" and a link, or drop a file on the Player tab.'],
+ [['node','station','tricorder','heartbeat','sync'],'This copy of the app is a tricorder away station. It sends a heartbeat to the JEDI host, and when you are signed in it registers as a node on your account so your stations follow you.'],
+ [['council','question','ask'],'Say "council" and your question to send it to the High JEDI Council. That needs the blue beacon, so sign in first. Answers arrive on the Away Station tab under Host to node.'],
+ [['schoolzone','teacher','student','parent'],'SchoolZone has a zone each for teachers, students and parents. Say "open schoolzone".'],
+ [['terminal','hitch','python','command'],'Python Hitch is the terminal button, bottom left. It shows every command I run. Type help in it for the list.']];
+function say(t,u){var d=document.createElement('div');d.className='mm'+(u?' u':'');d.innerHTML=t;$('mlog').appendChild(d);$('mlog').scrollTop=1e9}
+function mkOpen(o){$('mk').hidden=!o;$('mkFab').setAttribute('aria-expanded',String(o));if(o){if(!$('mlog').children.length)say('G\'day. I am Michael Arch-Net. I can open any Culture Club system, play a link, explain the beacons or run a Hitch command for you.');if(window.innerWidth<820)termOpen(false)}}
+function command(q){var t=q.toLowerCase().replace(/[.!?]+$/,'').trim(),m;
+ if((m=q.match(/^(?:ask )?(?:the )?(?:high )?(?:jedi )?council[,: ]+(.+)/i)))return hitch('hitch.ask("'+m[1].replace(/"/g,'')+'")',true);
+ if((m=q.match(/^(?:run|hitch|python)[: ]+(.+)/i)))return hitch(m[1]);
+ if((m=q.match(/^(?:play|watch|listen to|stream)\s+(\S+)/i))&&/[.\/]/.test(m[1]))return hitch('hitch.play("'+m[1]+'")',true);
+ if(/^https?:\/\/\S+$/i.test(q.trim()))return hitch('hitch.play("'+q.trim()+'")',true);
+ if(/\b(mini|shrink|picture in picture|pip|float)\b/.test(t))return hitch('viewer.mini()',true);
+ if(/\b(full ?screen|full size|maximi[sz]e)\b/.test(t))return hitch('viewer.full()',true);
+ if(/\bclose\b.*\b(viewer|player|window)\b/.test(t))return hitch('viewer.close()',true);
+ if(/^(sign|log) ?in$/.test(t)){signIn();return 'Taking you to JEDI Central Auth.'}
+ if(/^(register|sign ?up|join)$/.test(t)){signIn('register');return 'Taking you to register. Organisations get 30 days free; teachers, students and parents are free.'}
+ if(/^(status|beacons?)$/.test(t)||/\bstatus\b/.test(t))return hitch('hitch.status()',true);
+ if(/\b(heartbeat|ping)\b/.test(t))return hitch('hitch.heartbeat()',true);
+ if(/^sync\b|\bsync (now|with)/.test(t))return hitch('hitch.sync()',true);
+ if(/\b(my )?stars?\b/.test(t)&&t.length<20)return hitch('hitch.stars()',true);
+ if(/\b(inbox|answers?)\b/.test(t)&&t.length<30)return hitch('hitch.inbox()',true);
+ if(/\b(open|show)\b.*\bterminal\b/.test(t)){termOpen(true);return 'The Python Hitch terminal is open, bottom left.'}
+ if(/^(help|commands|what can you do)$/.test(t))return hitch('help')+' Or just say: open schoolzone, play a link, status, my stars.';
+ if((m=t.match(/^(?:please )?(?:open|go to|launch|show me|show|take me to|load)\s+(.+)/))){var tab={club:'home',home:'home','away station':'station',station:'station',player:'player',account:'account',membership:'account'}[m[1].replace(/^the /,'')];if(tab){view(tab);return 'Here is the '+m[1]+' tab.'}
+  if(MODS.some(function(x){return x[0].toLowerCase().indexOf(m[1])>-1}))return hitch('hitch.open("'+m[1]+'")',true)}
+ var best=null,bs=0;KB.forEach(function(k){var s=0;k[0].forEach(function(w){if((' '+t+' ').indexOf(w)>-1)s+=w.length});if(s>bs){bs=s;best=k}});
+ return best?best[1]:'I am not sure about that one. Try: open schoolzone, play a link, status, or ask about the beacons, the trial or the player.'}
+$('mkFab').addEventListener('click',function(){mkOpen($('mk').hidden);if(!$('mk').hidden)$('mI').focus()});$('mkX').addEventListener('click',function(){mkOpen(false)});
+$('mF').addEventListener('submit',function(e){e.preventDefault();var q=$('mI').value.trim();if(!q)return;$('mI').value='';say(esc(q),1);say(command(q))});
+$('mq').innerHTML=['Open SchoolZone','What do the beacons mean?','How does the trial work?','What can the player open?','Status'].map(function(t){return '<button type="button">'+t+'</button>'}).join('');
+$('mq').addEventListener('click',function(e){var b=e.target.closest('button');if(b){say(esc(b.textContent),1);say(command(b.textContent))}});
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,DICT=null,heard='',listening=false,mic=$('mic');
+function send(){if($('mI').value.trim()){if($('mF').requestSubmit)$('mF').requestSubmit();else $('mF').dispatchEvent(new Event('submit',{cancelable:true}))}}
+try{if(window.claude&&window.claude.use)window.claude.use('dictation').then(function(d){if(!d)return;DICT=d;d.onPartial(function(x){$('mI').value=(heard+' '+x.text).trim()});d.onFinal(function(x){heard=(heard+' '+x.text).trim();$('mI').value=heard});d.onState(function(x){if(x.state==='listening'){listening=true;mic.classList.add('rec')}else if(x.state==='idle'){var w=listening;listening=false;mic.classList.remove('rec');if(w)send()}})}).catch(function(){})}catch(e){}
+mic.addEventListener('click',function(){if(DICT){if(listening){DICT.stop().catch(function(){});return}heard='';DICT.start().catch(function(){say('I could not start listening. You can still type.')});return}
+ if(!SR){say('Voice input is not available in this browser. It works in Chrome and Edge.');return}if(rec){rec.stop();return}var fin=false;rec=new SR();rec.lang='en-AU';rec.interimResults=true;
+ rec.onresult=function(ev){var s='';for(var i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;$('mI').value=s.trim();fin=ev.results[ev.results.length-1].isFinal};rec.onerror=function(ev){say(ev.error==='not-allowed'||ev.error==='service-not-allowed'?'The microphone is blocked. Allow it and try again, or type.':'I did not catch that.')};
+ rec.onend=function(){mic.classList.remove('rec');rec=null;if(fin)send()};try{rec.start();mic.classList.add('rec')}catch(x){rec=null}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!stage.hidden&&!stage.classList.contains('pip'))pip(true);else if(!$('mk').hidden)mkOpen(false);else if(!$('term').hidden)termOpen(false)}});
+
+/* ---------- install and first contact ---------- */
+var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('instBtn').hidden=false});$('instBtn').addEventListener('click',function(){if(dp){dp.prompt();dp=null;$('instBtn').hidden=true}});
+if(HOSTED&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+window.addEventListener('online',beacons);window.addEventListener('offline',beacons);
+drawNode();drawAcct();beacons();slog(first?'first contact · away station '+node.id+' launched':'away station '+node.id+' resumed','c');slog('beacon set raised: red, green, blue, gold','d');
+heartbeat();setInterval(heartbeat,120000);if(tok)loadMe();setTimeout(function(){nextQ(true)},first?900:2500);
+window.CCAPP={command:command,run:run,node:node};
+})();
+</script>
+
+<!-- jedi-pwa:body --><script src="../pwa.js" defer></script><!-- jedi-pwa:body --></body></html>
