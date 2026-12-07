@@ -89,9 +89,20 @@ jobs:
           cat twa-build/twa-manifest.json
       - name: Configure Bubblewrap
         run: |
+          # Bubblewrap wants an SDK root with bin/sdkmanager; the runner keeps it under
+          # cmdline-tools/latest, so build a root that links the runner's SDK and adds bin/.
+          sm="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sm" --licenses > /dev/null || true
+          "$sm" --install "platforms;android-36" "build-tools;36.1.0" "platform-tools" > /dev/null
+          sdk="$RUNNER_TEMP/android_sdk"
+          mkdir -p "$sdk"
+          for entry in "$ANDROID_HOME"/*; do ln -sfn "$entry" "$sdk/$(basename "$entry")"; done
+          ln -sfn "$ANDROID_HOME/cmdline-tools/latest/bin" "$sdk/bin"
+          # Gradle refuses to build if ANDROID_HOME and ANDROID_SDK_ROOT differ.
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
           mkdir -p ~/.bubblewrap
-          jq -n --arg jdk "$JAVA_HOME" --arg sdk "$ANDROID_HOME" '{jdkPath: $jdk, androidSdkPath: $sdk}' > ~/.bubblewrap/config.json
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          jq -n --arg jdk "$JAVA_HOME" --arg sdk "$sdk" '{jdkPath: $jdk, androidSdkPath: $sdk}' > ~/.bubblewrap/config.json
           npm install -g "@bubblewrap/cli@${BUBBLEWRAP_VERSION}"
       - name: Build signed .aab
         working-directory: twa-build
