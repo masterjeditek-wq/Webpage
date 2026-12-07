@@ -1,0 +1,534 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- jedi-pwa:head --><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4c1d95"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="description" content="The Orazi Saga."><!-- jedi-pwa:head --></head><body>
+<title>Orazi Saga Michael</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a cinema screen on the left, Michael's talk-back console docked on the right; stacks on phones. Single dark "theatre" look by choice. */
+:root{
+  --bg:#0d0c0a; --stage:#000; --panel:#16140f; --line:#2c2820; --fg:#ece6d8; --muted:#9a917f;
+  --gold:#d9a441; --gold-dim:#8a6a2c; --listen:#5fc9b8; --warn:#e07a5f;
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);}
+*{box-sizing:border-box}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0}
+@media (max-width:880px){.app{grid-template-columns:1fr;height:auto}}
+
+/* Stage */
+.stage{display:flex;flex-direction:column;min-width:0;background:var(--stage);border-right:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:.12em;font-size:15px;color:var(--gold);text-transform:uppercase}
+.brand small{display:block;font-family:var(--body);font-weight:500;letter-spacing:.08em;font-size:11px;color:var(--muted)}
+.topbar .sp{flex:1}
+.btn{background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;color:var(--fg)}
+.btn:hover{border-color:var(--gold-dim)}
+.btn.gold{border-color:var(--gold);color:var(--gold)}
+.screen{position:relative;flex:1;min-height:320px;display:grid;place-items:center;overflow:hidden}
+@media (max-width:880px){.screen{min-height:0;aspect-ratio:16/9;max-width:100%}}
+video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#2a2113 0%,#000 70%)}
+.empty h1{font-family:var(--display);font-weight:500;letter-spacing:.2em;font-size:clamp(22px,4vw,44px);margin:0 0 6px;color:var(--gold);text-wrap:balance}
+.empty p{margin:0 auto 18px;max-width:46ch;color:var(--muted)}
+.drop.over .empty{outline:2px dashed var(--gold);outline-offset:-14px}
+.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:2px solid var(--gold);background:rgba(13,12,10,.72);color:var(--gold);font-size:34px;cursor:pointer;display:grid;place-items:center;padding-left:6px}
+.bigplay:hover{background:rgba(13,12,10,.9)}
+.vidmsg{position:absolute;left:16px;right:16px;top:16px;padding:10px 14px;border:1px solid var(--warn);border-radius:6px;background:rgba(13,12,10,.92);color:var(--fg);font-size:14px}
+.subs{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);max-width:86%;text-align:center;font-size:clamp(14px,2.1vw,22px);text-shadow:0 2px 6px #000,0 0 2px #000;pointer-events:none;white-space:pre-line}
+.wakeglow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .4s}
+.screen.awake .wakeglow{box-shadow:inset 0 0 60px 6px rgba(95,201,184,.35)}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);background:var(--bg)}
+.tc{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seek{flex:1;min-width:120px;accent-color:var(--gold)}
+.playlist{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-top:1px solid var(--line);background:var(--bg)}
+.ep{flex:none;max-width:240px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer}
+.ep b{display:block;font-family:var(--display);font-size:12px;letter-spacing:.08em;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep span{font-size:12px;color:var(--muted)}
+.ep.on{border-color:var(--gold)}
+
+/* Michael console */
+.console{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--panel)}
+.mhead{display:flex;align-items:center;gap:14px;padding:16px;border-bottom:1px solid var(--line)}
+.orb{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold-dim);background:radial-gradient(circle at 35% 30%,#3a2e17,#0d0c0a 70%);cursor:pointer;position:relative}
+.orb::after{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--muted)}
+.orb.idle::after{background:var(--gold-dim)}
+.orb.listening::after{background:var(--gold);animation:pulse 2.4s ease-in-out infinite}
+.orb.awake{border-color:var(--listen)}
+.orb.awake::after{background:var(--listen);animation:pulse .9s ease-in-out infinite}
+.orb.speaking::after{background:var(--gold);animation:pulse .5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.orb::after{animation:none!important}}
+.mname{font-family:var(--display);font-weight:700;letter-spacing:.14em;font-size:18px}
+.mstate{font-size:13px;color:var(--muted)}
+.mstate.on{color:var(--listen)}
+.log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+.msg{max-width:92%;padding:8px 11px;border-radius:8px;line-height:1.45;font-size:14px}
+.msg.you{align-self:flex-end;background:#232017;border:1px solid var(--line)}
+.msg.mic{align-self:flex-start;border-left:2px solid var(--gold);padding-left:10px;border-radius:0}
+.msg .who{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.msg a{color:var(--gold)}
+.msg.example{opacity:.75}
+.hint{padding:12px 16px;border-top:1px solid var(--line)}
+.hint h3{margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:var(--fg)}
+.chip:hover{border-color:var(--gold-dim);color:var(--gold)}
+.ask{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.ask input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+.settings{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 16px 14px;font-size:12px;color:var(--muted)}
+.settings select{max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12px}
+.note{font-size:12px;color:var(--warn)}
+</style>
+
+<div class="app">
+  <section class="stage" aria-label="Episode player">
+    <div class="topbar">
+      <div class="brand">The Orazi Saga<small>Interactive screening</small></div>
+      <span class="sp"></span>
+      <label class="btn gold" for="pick">Open episodes</label>
+      <input id="pick" type="file" accept="video/*,.srt,.vtt" multiple hidden>
+      <button class="btn" id="fsBtn" type="button">Full screen</button>
+    </div>
+    <div class="screen drop" id="screen">
+      <video id="vid" playsinline></video>
+      <div class="subs" id="subs"></div>
+      <div class="empty" id="empty">
+        <div>
+          <h1>The Orazi Saga</h1>
+          <p>Open or drop your episode files here (the .mp4 and its .srt together). Then say “Hey Michael” and ask him to play, pause, explain a physics idea or read you a news story.</p>
+          <label class="btn gold" for="pick">Open episodes</label>
+        </div>
+      </div>
+      <button class="bigplay" id="bigPlay" type="button" aria-label="Play episode" hidden>&#9654;</button>
+      <div class="vidmsg" id="vidMsg" role="alert" hidden></div>
+      <div class="wakeglow"></div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="playBtn" type="button">Play</button>
+      <span class="tc" id="tc">00:00 / 00:00</span>
+      <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Position">
+      <button class="btn" id="ccBtn" type="button">Subtitles on</button>
+    </div>
+    <div class="playlist" id="playlist" aria-label="Episodes"></div>
+  </section>
+
+  <aside class="console" aria-label="Michael">
+    <div class="mhead">
+      <button class="orb idle" id="orb" type="button" aria-label="Start or stop listening"></button>
+      <div>
+        <div class="mname">MICHAEL</div>
+        <div class="mstate" id="mstate">Tap the circle so I can listen for “Hey Michael”.</div>
+      </div>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="hint">
+      <h3>Things you can say after “Hey Michael”</h3>
+      <div class="chips" id="chips"></div>
+    </div>
+    <form class="ask" id="askForm">
+      <input id="askIn" autocomplete="off" placeholder="Or type to Michael…" aria-label="Type a message to Michael">
+      <button class="btn gold" type="submit">Send</button>
+    </form>
+    <div class="settings">
+      <label for="voiceSel">Voice</label>
+      <select id="voiceSel"></select>
+      <label><input type="checkbox" id="talkBack" checked> Talk back</label>
+      <span id="micNote" class="note" hidden></span>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const vid = $("vid"), log = $("log"), orb = $("orb"), mstate = $("mstate");
+const store = { get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
+
+/* ---------- Knowledge: Orazi Saga ---------- */
+const SAGA = {
+  episodes: [
+    {match:/episode[-_ ]?1\b|prelude/i, title:"Episode 1", blurb:"the opening chapter of the saga."},
+    {match:/episode[-_ ]?2|coming[-_ ]of[-_ ]the[-_ ]age/i, title:"Episode 2: The Coming of the Age", blurb:"the family legend, from Kerry and Rome to the Goldfields, told in eight chapters."},
+    {match:/never[-_ ]?out|school/i, title:"Never Out", blurb:"the John Paul College years in Kalgoorlie: soccer, basketball, volleyball grand finals and the cricket innings that was never out."},
+    {match:/episode[-_ ]?3|common[-_ ]tree/i, title:"Episode 3: The Common Tree", blurb:"the third chapter of the saga."},
+    {match:/7[-_ ]?sisters|sky[-_ ]remembers/i, title:"7 Sisters: The Sky Remembers", blurb:"a crossover story. Six sisters answer the signal, and the seventh is still missing."},
+    {match:/teaser/i, title:"Orazi Saga teaser", blurb:"the short teaser for the saga."},
+    {match:/trailer/i, title:"Orazi Saga trailer", blurb:"the trailer for the saga."}
+  ],
+  people: {
+    "emidio": "Emidio Orazi, Pop, is the family's patriarch on the Orazi side, and his story carries the saga from Italy to Western Australia.",
+    "pop": "Pop is Emidio Orazi, the Orazi family patriarch.",
+    "chris": "Chris O'Connor is Grandad, from the O'Connor line with roots around Glenbeigh in County Kerry.",
+    "grandad": "Grandad is Chris O'Connor, from the O'Connor side of the family in Kerry.",
+    "stephen": "Stephen Orazi is the storyteller of the saga, born on 13 July 1980 and raised in Boulder and Kalgoorlie.",
+    "michael": "Michael Grubisia was Stephen's childhood friend, and he's who I'm named after. I'm your guide for the saga.",
+    "kalgoorlie": "Kalgoorlie and Boulder are the Goldfields towns in Western Australia where Stephen grew up.",
+    "boulder": "Boulder sits beside Kalgoorlie in the Western Australian Goldfields. Stephen went to St Joseph's there.",
+    "kerry": "County Kerry in Ireland is where the O'Connor side comes from, around Glenbeigh and the Ring of Kerry."
+  }
+};
+
+/* ---------- Knowledge: physics (built in; extended by orazi.xyz when it loads) ---------- */
+let PHYSICS = [
+  ["Gravity","Gravity is the attraction between anything with mass or energy. Newton described it as a force that weakens with the square of distance. Einstein showed it is really the curving of space and time, so planets follow the straightest possible paths through curved spacetime."],
+  ["Special relativity","Special relativity says the speed of light is the same for every observer. To keep it the same, time slows down and lengths shrink for things moving very fast. It also gives us E equals m c squared: mass is a very concentrated form of energy."],
+  ["Time dilation","Time dilation means clocks tick at different rates. A fast-moving clock, or one deep in a gravity well, runs slow compared with yours. GPS satellites have to correct for it every day or your map would drift by kilometres."],
+  ["Quantum superposition","In quantum mechanics a particle can be in a blend of several states at once, called a superposition. Only when it is measured does it show one definite result, with odds set by its wave function."],
+  ["Quantum entanglement","Entangled particles share one quantum state. Measure one and you instantly know what the other will show, however far apart they are. It cannot send messages faster than light, but it powers quantum cryptography and quantum computers."],
+  ["Heisenberg's uncertainty principle","The uncertainty principle says you cannot know a particle's position and momentum both perfectly at the same time. The more sharply you pin one down, the fuzzier the other becomes. It is built into nature, not a limit of our instruments."],
+  ["Entropy","Entropy measures how many ways the parts of a system can be arranged. The second law of thermodynamics says the total entropy of a closed system never goes down, which is why heat flows from hot to cold and why time seems to have a direction."],
+  ["Black holes","A black hole is a region where gravity is so strong that nothing, not even light, can escape once it passes the event horizon. They form when massive stars collapse, and the biggest ones sit at the centres of galaxies."],
+  ["Hawking radiation","Stephen Hawking showed that black holes are not completely black. Quantum effects near the event horizon make them glow very faintly, so over unimaginably long times they slowly evaporate."],
+  ["The Big Bang","The Big Bang is the expansion of the universe from an extremely hot, dense state about 13.8 billion years ago. We still see its afterglow as the cosmic microwave background."],
+  ["Dark matter","Dark matter is invisible mass that we detect only through its gravity. Galaxies spin too fast to hold together with the matter we can see, so about five sixths of all matter seems to be this unknown kind."],
+  ["Dark energy","Dark energy is the name for whatever is making the expansion of the universe speed up. It makes up roughly 68 percent of the universe's energy, and nobody yet knows what it is."],
+  ["Wave-particle duality","Light and matter behave both like waves and like particles. Fire single electrons at two slits and they build up an interference pattern, as if each one passed through both slits."],
+  ["Electromagnetism","Electricity and magnetism are two sides of one force. A changing magnetic field makes an electric current, and a moving charge makes a magnetic field. Light itself is an electromagnetic wave."],
+  ["Newton's laws of motion","Newton's three laws: an object keeps doing what it's doing unless a force acts on it; force equals mass times acceleration; and every action has an equal and opposite reaction."],
+  ["Conservation of energy","Energy is never created or destroyed, only changed from one form to another, like chemical energy in fuel turning into motion and heat."],
+  ["The Doppler effect","The Doppler effect is the change in pitch or colour when a source moves toward or away from you. A passing siren drops in pitch, and light from receding galaxies is stretched toward red."],
+  ["Seismic waves","Earthquakes send out P waves, which push and pull through rock, and slower S waves, which shake side to side. Timing the gap between them tells seismographs how far away the quake was. Kalgoorlie felt a magnitude 5 quake in 2010."],
+  ["Gravitational waves","Gravitational waves are ripples in spacetime made by violent events such as colliding black holes. LIGO first detected them in 2015, stretching its four-kilometre arms by less than a proton's width."],
+  ["Superconductivity","Some materials, when cooled enough, carry electric current with zero resistance and push magnetic fields out, which lets magnets float above them. MRI machines rely on superconducting magnets."],
+  ["Nuclear fusion","Fusion joins light nuclei such as hydrogen into heavier ones, releasing huge energy. It powers the Sun, and scientists are trying to tame it on Earth as a clean power source."],
+  ["Angular momentum","Angular momentum is the spin version of momentum, and it is conserved. That is why a skater spins faster when pulling in their arms, and why a bicycle-kick striker can twist in mid-air."],
+  ["Projectile motion","A kicked or thrown ball follows a parabola: gravity pulls it down at a steady rate while its sideways speed stays almost constant. The longest throw on flat ground is at about 45 degrees, less once air drag counts."],
+  ["The speed of light","Light travels at about 300 thousand kilometres every second in a vacuum. Nothing carrying information can go faster. Sunlight takes about eight minutes to reach us."]
+].map(([t,x])=>({title:t,text:x,src:"built-in"}));
+let NEWS = [];      // filled from orazi.xyz or Wikipedia
+let newsSource = "";
+
+/* ---------- Log ---------- */
+function say(text, opts={}){
+  const d=document.createElement("div"); d.className="msg mic"+(opts.example?" example":"");
+  d.innerHTML='<span class="who">Michael'+(opts.example?" · example":"")+'</span>';
+  const s=document.createElement("span"); s.textContent=text; d.appendChild(s);
+  if(opts.link){const a=document.createElement("a");a.href=opts.link;a.target="_blank";a.rel="noopener";a.textContent=" Read the article";d.appendChild(a)}
+  log.appendChild(d); log.scrollTop=log.scrollHeight;
+  if(!opts.silent) speak(opts.spoken||text);
+}
+function heard(text, opts={}){
+  const d=document.createElement("div"); d.className="msg you"+(opts.example?" example":"");
+  d.innerHTML='<span class="who">You'+(opts.example?" · example":"")+'</span>';
+  const s=document.createElement("span"); s.textContent=text; d.appendChild(s);
+  log.appendChild(d); log.scrollTop=log.scrollHeight;
+}
+
+/* ---------- Text to speech ---------- */
+const synth = window.speechSynthesis;
+let voices=[], speaking=false;
+function loadVoices(){
+  if(!synth) return;
+  voices = synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  const sel=$("voiceSel"); const saved=store.get("voice","");
+  sel.innerHTML="";
+  voices.forEach((v,i)=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google /,"")+" ("+v.lang+")";sel.appendChild(o)});
+  const pref = voices.find(v=>v.name===saved) || voices.find(v=>/William|Guy|Andrew|Brian|Ryan|Daniel|Male/i.test(v.name)&&/en-(AU|GB|US)/i.test(v.lang)) || voices.find(v=>/en-AU/i.test(v.lang)) || voices[0];
+  if(pref) sel.value=pref.name;
+}
+if(synth){ loadVoices(); synth.onvoiceschanged=loadVoices; }
+$("voiceSel").onchange=e=>store.set("voice",e.target.value);
+let duckedFrom=null;
+function duck(on){
+  if(on && duckedFrom==null && !vid.paused){duckedFrom=vid.volume; vid.volume=Math.min(vid.volume,0.15)}
+  if(!on && duckedFrom!=null){vid.volume=duckedFrom; duckedFrom=null}
+}
+function speak(text){
+  if(!synth || !$("talkBack").checked) return;
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=voices.find(v=>v.name===$("voiceSel").value); if(v){u.voice=v;u.lang=v.lang}
+  u.rate=1; u.pitch=.95;
+  u.onstart=()=>{speaking=true; setOrb(); duck(true); pauseRec()};
+  u.onend=u.onerror=()=>{speaking=false; setOrb(); if(!awake) duck(false); resumeRec()};
+  synth.speak(u);
+}
+function hush(){ if(synth) synth.cancel(); speaking=false; setOrb(); }
+
+/* ---------- Video & subtitles ---------- */
+let episodes=[], cur=-1, cues=[], ccOn=true;
+function epInfo(name){
+  const e=SAGA.episodes.find(e=>e.match.test(name));
+  return e?{title:e.title,blurb:e.blurb}:{title:name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," "),blurb:""};
+}
+function isVideo(f){return f.type.startsWith("video/")||/\.(mp4|webm|mov|m4v|mkv|ogv)$/i.test(f.name)||(!f.type&&!/\.(srt|vtt)$/i.test(f.name))}
+function showMsg(m){const n=$("vidMsg"); n.textContent=m||""; n.hidden=!m}
+async function looksLikeWebPage(f){
+  try{const head=(await f.slice(0,64).text()).trim().toLowerCase(); return head.startsWith("<!doctype")||head.startsWith("<html")}catch(e){return false}
+}
+async function addFiles(files){
+  const list=[...files]; const subs={}; showMsg("");
+  list.filter(f=>/\.(srt|vtt)$/i.test(f.name)).forEach(f=>subs[f.name.replace(/\.[^.]+$/,"").toLowerCase()]=f);
+  const vids=list.filter(isVideo); const first=episodes.length; const bad=[];
+  for(const f of vids){
+    if(await looksLikeWebPage(f)){bad.push(f.name);continue}
+    const base=f.name.replace(/\.[^.]+$/,"").toLowerCase();
+    episodes.push({file:f,url:URL.createObjectURL(f),sub:subs[base]||null,...epInfo(f.name)});
+  }
+  if(bad.length) say(`${bad.join(" and ")} ${bad.length>1?"are web pages":"is a web page"} saved with a video name, not a real video. Download it again from the site's own download button, then open it here.`);
+  // an .srt picked alone attaches to the current episode
+  if(cur>=0 && !vids.length){const s=Object.values(subs)[0]; if(s){episodes[cur].sub=s; loadSubs(s); say("Subtitles added to "+episodes[cur].title+".")}}
+  if(!vids.length && !Object.keys(subs).length) say("I couldn't find a video in what you picked. Choose an .mp4 file, for example Orazi-Saga-Episode-2-The-Coming-of-the-Age.mp4.");
+  renderPlaylist();
+  if(episodes.length>first) loadEp(first,true);
+}
+function renderPlaylist(){
+  const pl=$("playlist"); pl.innerHTML="";
+  episodes.forEach((e,i)=>{const b=document.createElement("button");b.type="button";b.className="ep"+(i===cur?" on":"");
+    b.innerHTML="<b></b><span></span>";b.querySelector("b").textContent=e.title;b.querySelector("span").textContent=e.sub?"with subtitles":"no subtitles";
+    b.onclick=()=>loadEp(i,true);pl.appendChild(b)});
+  pl.hidden=!episodes.length;
+}
+function loadEp(i,play){
+  if(i<0||i>=episodes.length) return false;
+  cur=i; const e=episodes[i]; vid.src=e.url; $("empty").hidden=true; cues=[]; $("subs").textContent="";
+  if(e.sub) loadSubs(e.sub);
+  renderPlaylist(); $("bigPlay").hidden=false; showMsg("");
+  if(play) vid.play().catch(()=>{ $("bigPlay").hidden=false; });
+  return true;
+}
+function parseTime(t){const m=t.trim().replace(",",".").split(":").map(Number);return m.length===3?m[0]*3600+m[1]*60+m[2]:m[0]*60+m[1]}
+function loadSubs(file){
+  file.text().then(txt=>{
+    cues=[]; txt.replace(/\r/g,"").split(/\n\n+/).forEach(b=>{
+      const m=b.match(/([\d:.,]+)\s*-->\s*([\d:.,]+)[^\n]*\n([\s\S]*)/); if(m) cues.push({s:parseTime(m[1]),e:parseTime(m[2]),t:m[3].replace(/<[^>]+>/g,"").trim()});
+    });
+  });
+}
+function cueAt(t){return cues.find(c=>t>=c.s&&t<=c.e)}
+function fmt(s){s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
+vid.ontimeupdate=()=>{
+  $("tc").textContent=fmt(vid.currentTime)+" / "+fmt(vid.duration);
+  if(vid.duration) $("seek").value=Math.round(vid.currentTime/vid.duration*1000);
+  const c=ccOn&&cueAt(vid.currentTime); $("subs").textContent=c?c.t:"";
+};
+vid.onplay=vid.onpause=()=>{$("playBtn").textContent=vid.paused?"Play":"Pause"; $("bigPlay").hidden=!vid.src||!vid.paused||!!vid.error};
+vid.onerror=()=>{ if(!vid.src||cur<0) return; $("bigPlay").hidden=true;
+  const name=episodes[cur].file.name;
+  const m=`This browser can't play ${name}. It may be damaged, still downloading, or saved in a format the browser doesn't support. Try Chrome or Edge, or re-save it as an H.264 .mp4.`;
+  showMsg(m); say(m); };
+$("bigPlay").onclick=()=>{ vid.play().catch(e=>{ showMsg("Playback was blocked: "+(e&&e.message||e)+". Press Play again."); }); };
+vid.onended=()=>{ if(cur+1<episodes.length){ say("That's the end of "+episodes[cur].title+". Starting "+episodes[cur+1].title+"."); loadEp(cur+1,true);} };
+$("seek").oninput=e=>{if(vid.duration) vid.currentTime=e.target.value/1000*vid.duration};
+$("playBtn").onclick=()=>{ if(!vid.src){$("pick").click();return} vid.paused?vid.play().catch(()=>{}):vid.pause(); };
+$("ccBtn").onclick=()=>{ccOn=!ccOn;$("ccBtn").textContent=ccOn?"Subtitles on":"Subtitles off"};
+$("fsBtn").onclick=()=>{const el=$("screen"); (document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.())?.catch?.(()=>{})};
+$("pick").onchange=e=>{addFiles(e.target.files); e.target.value=""};
+const scr=$("screen");
+scr.addEventListener("dragover",e=>{e.preventDefault();scr.classList.add("over")});
+scr.addEventListener("dragleave",()=>scr.classList.remove("over"));
+scr.addEventListener("drop",e=>{e.preventDefault();scr.classList.remove("over");addFiles(e.dataTransfer.files)});
+
+/* ---------- Content feeds ---------- */
+const PHYS_WORDS=/physic|quantum|relativ|gravit|particle|energy|entropy|photon|electron|atom|black hole|cosmo|universe|wave|light|thermo|magnet|einstein|newton|spacetime|fusion|neutrino|higgs|boson|dark matter/i;
+async function getText(url,ms=8000){
+  const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal}); if(!r.ok) throw 0; return await r.text()} finally{clearTimeout(t)}
+}
+function strip(html){const d=document.createElement("div");d.innerHTML=html;return (d.textContent||"").replace(/\s+/g," ").trim()}
+function parseOrazi(txt,base){
+  const items=[]; const doc=new DOMParser().parseFromString(txt, /<rss|<feed|<\?xml/i.test(txt.slice(0,400))?"text/xml":"text/html");
+  doc.querySelectorAll("item,entry").forEach(n=>{
+    const t=n.querySelector("title")?.textContent?.trim(); const d=strip(n.querySelector("description,summary,content")?.textContent||"");
+    const l=n.querySelector("link")?.getAttribute("href")||n.querySelector("link")?.textContent||"";
+    if(t) items.push({title:t,text:d.slice(0,600),link:l.trim()});
+  });
+  if(!items.length) doc.querySelectorAll("article, .post, h2, h3").forEach(n=>{
+    const h=n.matches("h2,h3")?n:n.querySelector("h1,h2,h3"); if(!h) return;
+    let p=n.matches("h2,h3")?n.nextElementSibling:n.querySelector("p"); while(p&&p.tagName!=="P"&&!p.matches("h1,h2,h3")) p=p.nextElementSibling;
+    const a=h.querySelector("a")||n.querySelector("a");
+    const t=h.textContent.trim(); if(t.length>3&&!items.some(i=>i.title===t)) items.push({title:t,text:p&&p.tagName==="P"?strip(p.innerHTML).slice(0,600):"",link:a?new URL(a.getAttribute("href"),base).href:""});
+  });
+  return items;
+}
+async function loadOrazi(){
+  const base="https://orazi.xyz/";
+  for(const path of ["feed","rss.xml","feed.xml","atom.xml","index.xml",""]){
+    try{const txt=await getText(base+path); const items=parseOrazi(txt,base); if(items.length){
+      const phys=items.filter(i=>PHYS_WORDS.test(i.title+" "+i.text)), news=items.filter(i=>!PHYS_WORDS.test(i.title+" "+i.text));
+      if(phys.length) PHYSICS=phys.map(i=>({...i,src:"orazi.xyz"})).concat(PHYSICS);
+      if(news.length){NEWS=news;newsSource="orazi.xyz"}
+      return true;
+    }}catch(e){}
+  }
+  return false;
+}
+async function loadWikiNews(){
+  const d=new Date(); const p=n=>String(n).padStart(2,"0");
+  for(let back=0;back<3;back++){
+    const x=new Date(d-back*864e5);
+    try{const j=JSON.parse(await getText(`https://en.wikipedia.org/api/rest_v1/feed/featured/${x.getFullYear()}/${p(x.getMonth()+1)}/${p(x.getDate())}`));
+      if(j.news&&j.news.length){NEWS=j.news.map(n=>{const top=n.links?.[0];return {title:strip(n.story),text:top?.extract||"",link:top?.content_urls?.desktop?.page||""}});newsSource="Wikipedia's In the news";return true}
+    }catch(e){}
+  }
+  return false;
+}
+async function wikiSummary(q){
+  try{
+    const s=JSON.parse(await getText("https://en.wikipedia.org/w/api.php?action=opensearch&limit=1&format=json&origin=*&search="+encodeURIComponent(q)));
+    const title=s?.[1]?.[0]; if(!title) return null;
+    const j=JSON.parse(await getText("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title)));
+    return j.extract?{title:j.title,text:j.extract,link:j.content_urls?.desktop?.page}:null;
+  }catch(e){return null}
+}
+const feedsReady=(async()=>{ const ok=await loadOrazi(); if(!NEWS.length) await loadWikiNews(); return ok; })();
+
+/* ---------- Claude, when the page runs inside claude.ai ---------- */
+let samplerP=null;
+function getSampler(){ if(!samplerP) samplerP=(window.claude&&window.claude.use?window.claude.use("sample"):Promise.resolve(null)).catch(()=>null); return samplerP; }
+async function askClaude(q){
+  const sample=await getSampler(); if(!sample) return null;
+  const ep=cur>=0?episodes[cur]:null; const c=ep&&cueAt(vid.currentTime);
+  const prompt=`You are Michael, the spoken guide inside an interactive player for "The Orazi Saga", a family film series by Stephen Orazi (Goldfields, Western Australia; Orazi family from Italy, O'Connor family from County Kerry). Answer in 1 to 3 short spoken sentences, plain text, no lists or markdown, friendly Australian tone. Favour physics explanations and current affairs when relevant; if you don't know recent news, say so.
+Now playing: ${ep?ep.title:"nothing"}${c?`; current subtitle: "${c.t}"`:""}.
+Viewer said: ${q}`;
+  try{const r=await sample(prompt,{modelTier:"quick",cache:false}); return (r.text||"").trim()||null}catch(e){return null}
+}
+
+/* ---------- The brain ---------- */
+let newsIdx=-1, physIdx=-1, lastItem=null;
+const pick=(arr,last)=>{if(!arr.length) return -1; let i; do{i=Math.floor(Math.random()*arr.length)}while(arr.length>1&&i===last); return i};
+function helpText(){return "You can say: play, pause, skip forward thirty seconds, go back, next episode, louder, quieter, subtitles off, or what's happening. You can also ask: tell me a physics concept, explain black holes, give me a news story, read more, or who is Pop."}
+const NUM={one:1,two:2,three:3,four:4,five:5,ten:10,fifteen:15,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,ninety:90};
+function secondsIn(t,def){const m=t.match(/(\d+|one|two|three|four|five|ten|fifteen|twenty|thirty|forty|fifty|sixty|ninety)\s*(second|sec|minute|min)/);if(!m)return def;const n=+m[1]||NUM[m[1]];return /min/.test(m[2])?n*60:n}
+async function handle(raw){
+  const t=raw.toLowerCase().replace(/[.,!?']/g,"").trim();
+  if(!t) return say("I'm listening. "+helpText());
+  const need=()=>{if(cur<0){say("Open an episode first with the Open episodes button, then I can control it.");return true}return false};
+  // transport
+  if(/^(stop talking|be quiet|shush|quiet|cancel|never ?mind)/.test(t)){hush();return}
+  if(/\b(help|what can (i|you)|how do i|commands?|what should i (say|ask))\b/.test(t)) return say(helpText());
+  const epn=t.match(/\bepisode (\d|one|two|three|four)\b/); if(epn&&/\b(play|go to|open|watch)\b/.test(t)){const n=+epn[1]||NUM[epn[1]]; const i=episodes.findIndex(e=>new RegExp("episode[-_ ]?"+n,"i").test(e.file.name)); return i>=0?(loadEp(i,true),say("Playing "+episodes[i].title+".")):say(`I don't have episode ${n} open. Use Open episodes to add it.`)}
+  if(/\b(resume|play|continue|start)\b/.test(t)&&!/next|previous|episode \d|physics|news/.test(t)){if(need())return; sleepAfter=true; vid.play().catch(()=>{}); return say("Playing.",{spoken:"Playing."})}
+  if(/\b(pause|stop|hold on|wait)\b/.test(t)){if(need())return; vid.pause(); return say("Paused.")}
+  if(/\b(rewind|go back|back|replay)\b/.test(t)&&!/episode/.test(t)){if(need())return; const s=secondsIn(t,10); vid.currentTime=Math.max(0,vid.currentTime-s); return say(`Back ${s} seconds.`)}
+  if(/\b(skip|fast forward|forward|jump ahead)\b/.test(t)&&!/episode/.test(t)){if(need())return; const s=secondsIn(t,30); vid.currentTime=Math.min(vid.duration||0,vid.currentTime+s); return say(`Forward ${s} seconds.`)}
+  if(/\b(restart|start again|from the (start|beginning))\b/.test(t)){if(need())return; vid.currentTime=0; vid.play().catch(()=>{}); return say("From the top.")}
+  if(/\bnext (episode|one|chapter)\b/.test(t)){if(need())return; return loadEp(cur+1,true)?say("Now playing "+episodes[cur].title+"."):say("That's the last episode you've opened.")}
+  if(/\b(previous|last) (episode|one|chapter)\b/.test(t)){if(need())return; return loadEp(cur-1,true)?say("Now playing "+episodes[cur].title+"."):say("This is the first episode.")}
+  if(/\b(unmute)\b/.test(t)){vid.muted=false;return say("Sound on.")}
+  if(/\b(mute)\b/.test(t)){vid.muted=true;return say("Muted.")}
+  if(/\b(louder|volume up|turn it up)\b/.test(t)){duckedFrom=null;vid.volume=Math.min(1,vid.volume+.2);return say("Louder.")}
+  if(/\b(quieter|softer|volume down|turn it down)\b/.test(t)){duckedFrom=null;vid.volume=Math.max(0,vid.volume-.2);return say("Quieter.")}
+  if(/\bsubtitles? (off|hide)|captions? off\b/.test(t)){ccOn=false;$("ccBtn").textContent="Subtitles off";return say("Subtitles off.")}
+  if(/\bsubtitles? (on|show)|captions? on\b/.test(t)){ccOn=true;$("ccBtn").textContent="Subtitles on";return say("Subtitles on.")}
+  if(/\bfull ?screen\b/.test(t)){$("screen").requestFullscreen?.().catch(()=>{});return say("Full screen.")}
+  if(/what(s| is) (happening|going on)|where are we|what (episode|is this)|what am i watching/.test(t)){
+    if(cur<0) return say("Nothing is playing yet. Open an episode and I'll tell you about it.");
+    const e=episodes[cur], c=cueAt(vid.currentTime)||[...cues].reverse().find(c=>c.e<vid.currentTime);
+    return say(`This is ${e.title}${e.blurb?", "+e.blurb:"."} We're ${fmt(vid.currentTime)} in.`+(c?` The last line was: ${c.t}`:""));
+  }
+  // physics
+  const ex=t.match(/(?:explain|what is|whats|what are|tell me about|define)\s+(?:a |an |the )?(.+)/);
+  if(/physics|science|concept/.test(t)&&!(ex&&!/physics|concept/.test(ex[1]))){
+    physIdx=pick(PHYSICS,physIdx); const p=PHYSICS[physIdx]; lastItem=p;
+    return say(`${p.title}. ${p.text}`,{link:p.link});
+  }
+  // news
+  if(/\bnews|headline|article|whats happening in the world|current events\b/.test(t)&&!/read more|more about/.test(t)){
+    await feedsReady;
+    if(!NEWS.length) return say("I couldn't reach orazi.xyz or any news source from here. Check your internet connection and ask me again.");
+    newsIdx=pick(NEWS,newsIdx); const n=NEWS[newsIdx]; lastItem=n;
+    return say(`From ${newsSource}: ${n.title}`+(n.text?" Say read more for the details.":""),{link:n.link});
+  }
+  if(/read more|tell me more|more about (that|it)|go on/.test(t)){
+    if(!lastItem) return say("Ask me for a news story or a physics concept first.");
+    return say(lastItem.text||"That's all I have on it. Tap the link to read the full article.",{link:lastItem.link});
+  }
+  // people and places in the saga
+  for(const k in SAGA.people){ if(new RegExp("\\b"+k+"\\b").test(t)&&/who|what|where|tell me|about/.test(t)) return say(SAGA.people[k]); }
+  if(/\b(hello|hi|g day|gday|hey)\b/.test(t)&&t.split(" ").length<4) return say("G'day. "+helpText());
+  if(/\b(bye|goodbye|thanks|thank you|cheers|thats all)\b/.test(t)){ sleepNow(); return say("No worries. Say Hey Michael when you need me.") }
+  // explain X: built-in, then Claude, then Wikipedia
+  if(ex){
+    const q=ex[1].replace(/\b(please|for me)\b/g,"").trim();
+    const hit=PHYSICS.find(p=>p.title.toLowerCase().includes(q)||q.includes(p.title.toLowerCase().replace(/^the /,"")));
+    if(hit){lastItem=hit;return say(`${hit.title}. ${hit.text}`,{link:hit.link})}
+  }
+  mstate.textContent="Thinking…";
+  const ai=await askClaude(raw);
+  if(ai){ setState(); return say(ai) }
+  const w=await wikiSummary(ex?ex[1]:raw); setState();
+  if(w){lastItem=w; const first=w.text.split(/(?<=\.)\s/).slice(0,2).join(" "); return say(`${w.title}: ${first}`,{link:w.link})}
+  say("I didn't catch that one. "+helpText());
+}
+
+/* ---------- Speech to text and the wake phrase ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null, wantListen=false, awake=false, awakeTimer=null, sleepAfter=false, recRunning=false, paused=false;
+const WAKE=/\b(hey|hay|hi|a|ok|okay|yo)[ ,]+(michael|micheal|michel|mikael|mike|michaels)\b/i;
+function setOrb(){ orb.className="orb "+(speaking?"speaking":awake?"awake":wantListen?"listening":"idle"); $("screen").classList.toggle("awake",awake); }
+function setState(){
+  mstate.classList.toggle("on",awake);
+  mstate.textContent = awake?"I'm listening. Go ahead.": wantListen?"Listening for “Hey Michael”.":"Tap the circle so I can listen for “Hey Michael”.";
+  setOrb();
+}
+function wake(){
+  awake=true; setState(); duck(true);
+  clearTimeout(awakeTimer); awakeTimer=setTimeout(sleepNow,9000);
+}
+function sleepNow(){ awake=false; clearTimeout(awakeTimer); if(!speaking) duck(false); setState(); }
+function startRec(){
+  if(!SR||recRunning||paused) return;
+  try{rec.start(); recRunning=true}catch(e){}
+}
+function pauseRec(){ paused=true; if(rec&&recRunning){try{rec.abort()}catch(e){}} }
+function resumeRec(){ paused=false; if(wantListen) setTimeout(startRec,250); if(awake){clearTimeout(awakeTimer);awakeTimer=setTimeout(sleepNow,8000)} }
+if(SR){
+  rec=new SR(); rec.continuous=true; rec.interimResults=true; rec.lang=navigator.language&&/^en/.test(navigator.language)?navigator.language:"en-AU";
+  rec.onresult=e=>{
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const r=e.results[i], txt=r[0].transcript.trim();
+      if(!awake){
+        const m=txt.match(WAKE);
+        if(m){ const after=txt.slice(m.index+m[0].length).replace(/^[\s,.]+/,"");
+          if(r.isFinal){ heard(txt); wake(); after.split(" ").length>=1&&after?(clearTimeout(awakeTimer),handle(after).finally(()=>{if(!speaking)sleepNow()})):say("I'm listening. "+helpText()); }
+          else if(!awake){ mstate.textContent="Heard “Hey Michael”…"; }
+        }
+      } else {
+        if(r.isFinal){ const cmd=txt.replace(WAKE,"").trim(); if(!cmd) continue; heard(cmd); clearTimeout(awakeTimer); handle(cmd).finally(()=>{ if(!speaking) sleepNow(); else awake=false, setState(); }); }
+        else { mstate.textContent="“"+txt+"”"; clearTimeout(awakeTimer); awakeTimer=setTimeout(sleepNow,9000); }
+      }
+    }
+  };
+  rec.onend=()=>{ recRunning=false; if(wantListen&&!paused) setTimeout(startRec,300); };
+  rec.onerror=e=>{
+    recRunning=false;
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){ wantListen=false; setState(); micNote("The microphone is blocked here. You can still type to me below.") }
+  };
+}
+function micNote(m){const n=$("micNote");n.textContent=m;n.hidden=false}
+orb.onclick=()=>{
+  getSampler();
+  if(!SR){ micNote("This browser has no speech recognition. Use Chrome or Edge, or type below."); say("This browser can't hear me, so type your questions below. Open this page in Chrome or Edge on your computer for voice.",{silent:false}); return; }
+  wantListen=!wantListen; paused=false;
+  if(wantListen){ startRec(); say("Listening. Say Hey Michael whenever you want me.",{spoken:"I'm listening. Say Hey Michael whenever you want me."}) }
+  else { try{rec.abort()}catch(e){} sleepNow(); }
+  setState();
+};
+document.addEventListener("keydown",e=>{ if(e.key===" "&&e.target===document.body){e.preventDefault(); vid.src&&(vid.paused?vid.play():vid.pause())} });
+
+/* ---------- Typed questions ---------- */
+$("askForm").addEventListener("submit",e=>{
+  e.preventDefault(); const q=$("askIn").value.trim(); if(!q) return; $("askIn").value="";
+  heard(q); handle(q.replace(WAKE,"").trim());
+});
+const CHIPS=["What can I say?","Play","Pause","Go back 10 seconds","Next episode","What's happening?","Tell me a physics concept","Explain black holes","Give me a news story","Read more","Who is Pop?","Subtitles off"];
+CHIPS.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.onclick=()=>{heard(c);handle(c)};$("chips").appendChild(b)});
+
+/* ---------- Opening state ---------- */
+renderPlaylist();
+heard("Hey Michael, explain time dilation.",{example:true});
+say(PHYSICS[2].text,{example:true,silent:true});
+say("G'day, I'm Michael. Open your episodes, tap the circle, then say Hey Michael and ask me anything. Tap a suggestion below to try me out.",{silent:true});
+if(!SR) micNote("Voice needs Chrome or Edge. Typing works everywhere.");
+setState();
+})();
+</script>
+
+<!-- jedi-pwa:body --><script src="../pwa.js" defer></script><!-- jedi-pwa:body --></body></html>

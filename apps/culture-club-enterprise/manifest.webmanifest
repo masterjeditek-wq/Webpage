@@ -1,0 +1,30 @@
+{
+  "id": "/culture-club-enterprise/",
+  "name": "Culture Club Enterprise",
+  "short_name": "CC Enterprise",
+  "description": "Culture Club Enterprise.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#be185d",
+  "theme_color": "#be185d",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

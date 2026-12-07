@@ -1,0 +1,30 @@
+{
+  "id": "/jeditek-project-management/",
+  "name": "JediTek Project Management",
+  "short_name": "JediTek PM",
+  "description": "JediTek.net project management: records, policies and files.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#334155",
+  "theme_color": "#334155",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

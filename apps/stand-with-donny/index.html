@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand with Donny Paterson</title>
+<style>
+/* Plan: a quiet tribute page. Deep sea-green ink on warm paper, one ochre accent, serif display. */
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#15302f;--mute:#5d6f6c;--line:#d9d0bd;--acc:#b5651d;--acc-ink:#fff;--term:#0d1f1e;--term-ink:#b8f0d0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c1b;--card:#162827;--ink:#ece6d8;--mute:#9fb0ac;--line:#2c4442;--acc:#e0923f;--acc-ink:#1a1206;--term:#081312;--term-ink:#b8f0d0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .4em}
+h2{font-size:1.7rem}
+a{color:var(--acc)}
+section{max-width:980px;margin:0 auto;padding:42px 20px}
+.small{font-size:.86rem;color:var(--mute)}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 18px;background:var(--acc);color:var(--acc-ink);cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- jedi-pwa:head --><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="description" content="Support campaign for Donny Paterson: the story, the facts and a way to add your name."><!-- jedi-pwa:head --></head>
+<body>
+
+<style>
+.hero{padding-top:56px;padding-bottom:24px}
+.hero .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--acc);font-weight:700}
+.hero h1{font-size:clamp(2.3rem,6vw,4.2rem);margin-top:.25em}
+.hero p.lead{font-size:1.2rem;max-width:44em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.counter{font-family:Georgia,serif;font-size:1.05rem}
+.counter b{font-size:1.6rem;color:var(--acc)}
+</style>
+<section class="hero">
+  <div class="kicker">No ordinary bloke</div>
+  <h1>Stand with Donny Paterson</h1>
+  <p class="lead">Days after the 2004 Boxing Day tsunami, a former Australian Army engineer bought a ticket to Sri Lanka with little money and no organisation behind him. He helped keep a shattered village alive. We think Australia should recognise that.</p>
+  <div class="cta">
+    <a class="btn" href="#sign">Add your signature</a>
+    <a class="btn" href="#donate" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Donate</a>
+  </div>
+  <div class="counter"><b id="count">–</b> <span id="countLabel">signatures of support</span></div>
+  <p class="small">An independent community page run by Stephen Orazi (JediTek). It is not connected with the Governor-General's office or the Council for the Order of Australia.</p>
+</section>
+
+<style>
+.reel{background:var(--ink);color:var(--bg);max-width:none;padding:0}
+.reel .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel .track::-webkit-scrollbar{display:none}
+.reel .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:64px max(20px,calc((100vw - 940px)/2));min-height:340px;display:flex;flex-direction:column;justify-content:center}
+.reel .yr{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.reel h3{font-size:clamp(1.7rem,4.4vw,3rem);max-width:20em;margin:.3em 0}
+.reel p{max-width:40em;margin:0;opacity:.85}
+.reel .nav{display:flex;gap:10px;align-items:center;padding:0 max(20px,calc((100vw - 940px)/2)) 22px}
+.reel .nav button{background:transparent;border:1px solid currentColor;color:inherit;padding:6px 14px;opacity:.8}
+.reel .dots{display:flex;gap:6px;margin-left:auto}
+.reel .dots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3}
+.reel .dots i.on{opacity:1;background:var(--acc)}
+</style>
+<section class="reel" aria-label="Donny's story reel">
+  <div class="track" id="track" tabindex="0">
+    <div class="slide"><div class="yr">26 December 2004</div><h3>The wave took the village of Peraliya.</h3><p>Every house was destroyed. A crowded train was swept from its tracks there, with more than 1,500 people killed on board.</p></div>
+    <div class="slide"><div class="yr">Days later</div><h3>Donny got on a plane.</h3><p>Medically discharged from the Army and at a low point in his own life, he flew to Colombo with little money and no aid experience.</p></div>
+    <div class="slide"><div class="yr">Colombo airport</div><h3>Four strangers. One rented van.</h3><p>At the baggage claim he met Alison Thompson and Oscar Gubernati. Bruce French joined a day later. They drove 90 km south.</p></div>
+    <div class="slide"><div class="yr">Peraliya</div><h3>Bookcases became hospital beds.</h3><p>In the one building left standing, a school library, Donny turned upturned bookcases into beds. The field hospital grew to more than 1,000 patients a day.</p></div>
+    <div class="slide"><div class="yr">The months after</div><h3>He went to Colombo to argue for the village.</h3><p>Donny took the 100-metre coastal rebuilding rule to government officials. Peraliya became one of the first villages able to rebuild.</p></div>
+    <div class="slide"><div class="yr">2007 to 2009</div><h3>Tribeca. Cannes. A book.</h3><p><i>The Third Wave</i> carried the story to the world, and <i>No Ordinary Bloke</i> told it in Donny's own words.</p></div>
+  </div>
+  <div class="nav"><button id="prev" aria-label="Previous slide">‹ Prev</button><button id="next" aria-label="Next slide">Next ›</button><div class="dots" id="dots"></div></div>
+</section>
+
+<style>
+.stream ol{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid var(--line)}
+.stream li{padding:0 0 20px 20px;position:relative}
+.stream li::before{content:"";position:absolute;left:-7px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.stream time{font-weight:700;font-family:Georgia,serif}
+.stream .src{font-size:.86rem}
+</style>
+<section class="stream" id="stream">
+  <h2>The record</h2>
+  <p class="small">Every line below comes from a published source, linked beside it.</p>
+  <ol id="feed"></ol>
+</section>
+
+<style>
+.sign{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.sign form{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:14px}
+.sign label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+.sign input,.sign textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.sign .wide{grid-column:1/-1}
+.sign .check{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.sign .check input{width:auto;margin-top:5px}
+#sigList{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+#sigList li{border-top:1px solid var(--line);padding-top:8px}
+#sigList b{font-family:Georgia,serif}
+@media (max-width:600px){.sign form{grid-template-columns:1fr}}
+</style>
+<section id="sign"><div class="sign" style="padding:26px">
+  <h2>Add your signature</h2>
+  <p>Sign to say Donny Paterson's service deserves national recognition. <span class="small">Honours are decided on merit by an independent council, which does not count petitions. Your name here is a public show of support, and it will be visible to everyone who can open this page.</span></p>
+  <form id="sigForm">
+    <label>Your name<input id="fName" required maxlength="80" autocomplete="name"></label>
+    <label>Town or suburb<input id="fTown" maxlength="80"></label>
+    <label class="wide">A few words (optional)<textarea id="fMsg" rows="2" maxlength="280"></textarea></label>
+    <label class="wide check"><input type="checkbox" id="fOk" required> <span>I support recognising Donny Paterson, and I agree to my name, town and message being shown on this page.</span></label>
+    <div class="wide"><button type="submit" id="sigBtn">Sign in support</button> <button type="button" class="ghost" id="sigRemove" hidden>Remove my signature</button></div>
+  </form>
+  <p class="small" id="sigNote" role="status"></p>
+  <ul id="sigList"></ul>
+</div></section>
+
+<style>
+.donate .box{border:2px solid var(--acc);border-radius:14px;padding:26px}
+.donate ul{padding-left:1.1em;margin:.6em 0 1.1em}
+</style>
+<section class="donate" id="donate"><div class="box">
+  <h2>Donate</h2>
+  <p>Donations help cover the cost of running this campaign.</p>
+  <ul>
+    <li>They are paid by PayPal to <b>Stephen Orazi (JediTek)</b>, <b>steve@jeditek.com.au</b>, who runs this page.</li>
+    <li>They are <b>not</b> paid to Donny Paterson or his family.</li>
+    <li>They are not tax-deductible, and they play no part in any honours decision.</li>
+  </ul>
+  <a class="btn" rel="noopener" href="https://www.paypal.com/donate/?business=steve%40jeditek.com.au&amp;currency_code=AUD&amp;item_name=Stand+with+Donny+campaign">Donate with PayPal</a>
+  <p class="small">The button opens PayPal in your browser. If it doesn't, send to steve@jeditek.com.au from your own PayPal account.</p>
+</div></section>
+
+<style>
+.mic{padding-bottom:70px}
+.term{background:var(--term);color:var(--term-ink);border-radius:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;border:1px solid #1f3b38}
+.term .bar{padding:8px 14px;background:#12302d;color:#8fc7ae;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.term .out{height:300px;overflow-y:auto;padding:14px;white-space:pre-wrap;word-break:break-word}
+.term .out .u{color:#fff}.term .out .m{color:#ffd28a}.term .out .e{color:#ff9d9d}
+.term form{display:flex;border-top:1px solid #1f3b38}
+.term span.p{padding:11px 0 11px 14px;color:#ffd28a}
+.term input{flex:1;background:transparent;border:0;color:#fff;font:inherit;padding:11px 10px;outline:none;min-width:0}
+</style>
+<section class="mic" id="terminal">
+  <h2>Michael_Archnet terminal</h2>
+  <p class="small">Ask Michael about Donny's story, or type <b>help</b>. Michael answers only from the published record above. This terminal runs inside the page; the Archnet link below opens the connection server on jeditek.net.au in your browser.</p>
+  <div class="term">
+    <div class="bar"><span>ARCH.NET // MICHAEL // DONNY-OPS</span><a href="https://jeditek.net.au/connection" rel="noopener" style="color:#ffd28a">Open Archnet connection ↗</a></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <form id="tForm"><span class="p">&gt;</span><input id="tIn" autocomplete="off" aria-label="Terminal command" placeholder="help"></form>
+  </div>
+</section>
+
+<script>
+const FACTS=[
+ {d:"26 Dec 2004",t:"The Indian Ocean tsunami destroys Peraliya, about 90 km south of Colombo. A train is swept from its tracks there; more than 1,500 people on board die.",s:"The New Humanitarian",u:"https://www.thenewhumanitarian.org/report/100962/sri-lanka-the-tsunami-and-the-evolution-of-disaster-response"},
+ {d:"Dec 2004",t:"Donny Paterson, a former Australian Army engineer who had been medically discharged, flies to Sri Lanka with little money and no aid experience.",s:"Reuters, 28 Oct 2009",u:"https://www.ibtimes.com/australian-author-saves-tsunami-village-rescues-self-186001"},
+ {d:"Dec 2004",t:"At the Colombo baggage claim he meets Alison Thompson and Oscar Gubernati; Bruce French joins a day later. They set up a field hospital in Peraliya's school library, and Donny turns upturned bookcases into beds.",s:"Alison Thompson, Third Wave Volunteers",u:"https://thirdwavevolunteers.com/?p=2859"},
+ {d:"2005",t:"The field hospital treats more than 1,000 patients a day in its first months. The volunteers take charge of the village's camp for displaced people.",s:"Alison Thompson, Third Wave Volunteers",u:"https://thirdwavevolunteers.com/?p=2859"},
+ {d:"2005",t:"Donny goes to Colombo to speak with government officials about the 100-metre coastal rebuilding rule, and Peraliya becomes one of the first villages able to start rebuilding.",s:"Badger Herald film review",u:"https://badgerherald.com/?p=13433"},
+ {d:"2005 to 2006",t:"The wider volunteer effort helps rebuild 510 homes, a school and a hospital, and co-founds Sri Lanka's first community tsunami early-warning centre.",s:"Alison Thompson, Third Wave Volunteers",u:"https://thirdwavevolunteers.com/?p=2859"},
+ {d:"2007",t:"The documentary The Third Wave, about the four volunteers, premieres at the Tribeca Film Festival.",s:"Reuters, 28 Oct 2009",u:"https://www.ibtimes.com/australian-author-saves-tsunami-village-rescues-self-186001"},
+ {d:"2008",t:"With Sean Penn as executive producer, the film screens at Cannes, where Donny walks the red carpet.",s:"Reuters, 28 Oct 2009",u:"https://www.ibtimes.com/australian-author-saves-tsunami-village-rescues-self-186001"},
+ {d:"Oct 2009",t:"No Ordinary Bloke, written with Neil Cadigan, is published by ABC Books / HarperCollins. Donny is interviewed on ABC Radio National's Life Matters.",s:"HarperCollins Australia",u:"https://www.harpercollins.com.au/9780733325656/no-ordinary-bloke/"},
+ {d:"Oct 2009",t:"Reuters reports the group's actions helped to save hundreds of lives. Donny's advice to others: reach out and volunteer.",s:"Reuters, 28 Oct 2009",u:"https://www.ibtimes.com/australian-author-saves-tsunami-village-rescues-self-186001"}
+];
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+
+/* information stream */
+FACTS.forEach(f=>{const li=el("li");li.append(el("time",f.d),el("div",f.t));const s=el("div",null,"src");const a=el("a",f.s);a.href=f.u;a.rel="noopener";s.append("Source: ",a);li.append(s);$("feed").append(li)});
+
+/* reel */
+const track=$("track"),slides=[...track.children];let cur=0,hold=false;
+slides.forEach(()=>$("dots").append(el("i")));
+function go(i){cur=(i+slides.length)%slides.length;track.scrollTo({left:cur*track.clientWidth,behavior:"smooth"});mark()}
+function mark(){[...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i===cur))}
+track.addEventListener("scroll",()=>{cur=Math.round(track.scrollLeft/track.clientWidth);mark()});
+$("prev").onclick=()=>{hold=true;go(cur-1)};$("next").onclick=()=>{hold=true;go(cur+1)};
+track.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){hold=true;go(cur-1)}if(e.key==="ArrowRight"){hold=true;go(cur+1)}});
+track.addEventListener("pointerdown",()=>hold=true);
+mark();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(!hold&&!document.hidden)go(cur+1)},7000);
+
+/* signatures */
+let db=null,uid=null,sigCount=null,mine=false;
+const note=t=>$("sigNote").textContent=t;
+function lockForm(msg){[...$("sigForm").elements].forEach(e=>e.disabled=true);note(msg)}
+function renderSigs(snap){
+  sigCount=snap.size;$("count").textContent=snap.size;$("countLabel").textContent=snap.size===1?"signature of support":"signatures of support";
+  const ul=$("sigList");ul.textContent="";mine=false;
+  snap.docs.forEach(d=>{const v=d.data()||{};if(d.id===uid)mine=true;
+    const li=el("li");li.append(el("b",String(v.name||"Supporter").slice(0,80)));
+    if(v.town)li.append(el("span"," · "+String(v.town).slice(0,80),"small"));
+    if(v.msg)li.append(el("div",String(v.msg).slice(0,280),"small"));ul.append(li)});
+  $("sigRemove").hidden=!mine;$("sigBtn").textContent=mine?"Update my signature":"Sign in support";
+}
+(async()=>{
+  if(!window.claude||!claude.use){lockForm("Signing isn't available in this view.");$("count").textContent="–";return}
+  const timer=setTimeout(()=>note("Signatures can't be reached yet. They'll appear when the connection answers."),10000);
+  try{
+    const user=await claude.use("user");db=await claude.use("db");
+    uid=user?await user.id():null;
+    if(!db){clearTimeout(timer);lockForm("Signing is open to signed-in visitors. Sign in to Claude to add your name.");return}
+    db.collection("signatures").orderBy("at","desc").limit(500).onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);if($("sigNote").textContent.startsWith("Signatures can't"))note("")}renderSigs(s)},e=>{clearTimeout(timer);lockForm("Signatures are unavailable right now.")});
+    if(!uid)lockForm("You can read the signatures, but this visit can't add one.");
+  }catch(e){clearTimeout(timer);lockForm("Signatures are unavailable right now.")}
+})();
+$("sigForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!db||!uid)return;
+  const name=$("fName").value.trim();if(!name||!$("fOk").checked)return;
+  $("sigBtn").disabled=true;
+  try{await db.doc("signatures/"+uid).set({name,town:$("fTown").value.trim(),msg:$("fMsg").value.trim(),at:new Date().toISOString()});note("Thank you. Your signature is on the page.")}
+  catch(err){note(err&&err.code==="invalid_argument"?"Your access to this page is view-only, so it can't save a signature. Ask Stephen for contributor access.":"That didn't save. Please try again in a moment.")}
+  $("sigBtn").disabled=false;
+});
+$("sigRemove").onclick=async()=>{if(!db||!uid)return;try{await db.doc("signatures/"+uid).delete();note("Your signature has been removed.")}catch(e){note("That didn't work. Please try again.")}};
+
+/* Michael_Archnet terminal */
+const out=$("out");let busy=false,sample;
+function say(t,c){const d=el("div",t,c);out.append(d);out.scrollTop=out.scrollHeight;return d}
+say("MICHAEL_ARCHNET online. Stand easy, recruit.\nType help for commands, or ask me about Donny Paterson.","m");
+const CMDS={
+ help:()=>"COMMANDS\n  story    the short version\n  facts    the sourced record\n  sources  where each fact comes from\n  count    signatures so far\n  sign     jump to the signature form\n  donate   jump to donations\n  archnet  where the Archnet connection lives\n  clear    wipe the screen\nAnything else: ask in plain words and I'll answer from the record.",
+ story:()=>"Former Army engineer. Medically discharged. Saw the tsunami on TV, got on a plane, met three strangers at the Colombo baggage claim and drove to a village with no houses left. Built hospital beds out of bookcases. Argued Peraliya's case in Colombo. That's the bloke.",
+ facts:()=>FACTS.map(f=>"["+f.d+"] "+f.t).join("\n"),
+ sources:()=>FACTS.map(f=>f.s+"\n  "+f.u).filter((v,i,a)=>a.indexOf(v)===i).join("\n"),
+ count:()=>sigCount==null?"Signature count not available in this view.":sigCount+" on the roll. Add yours, recruit: type sign.",
+ sign:()=>{location.hash="sign";$("fName").focus();return"Form's up. Name, town, tick the box."},
+ donate:()=>{location.hash="donate";return"Donations go by PayPal to Stephen Orazi (JediTek), steve@jeditek.com.au. Not to Donny, not tax-deductible, no bearing on honours."},
+ archnet:()=>"Archnet connection server: https://jeditek.net.au/connection\nThis page can't open a live link to it from inside Claude. Use the link in the bar above.",
+ clear:()=>{out.textContent="";return"Screen clear."}
+};
+async function askMichael(q){
+  if(sample===undefined){try{sample=window.claude&&claude.use?await claude.use("sample"):null}catch(e){sample=null}}
+  if(!sample)return say("Voice link to command is down in this view. Try: story, facts, sources.","e");
+  const line=say("Thinking...","m");
+  const prompt="You are Michael_Archnet, a quirky drill-sergeant guide on a tribute page for Donny Paterson. Answer the visitor's question in at most 90 words, plain text, in a gruff but warm drill-sergeant voice. Use ONLY the facts below. If the answer is not in them, say it is not on file and suggest the commands 'facts' or 'sources'. Never guess about his health, family, address or anything personal. Donations go to Stephen Orazi (JediTek), not to Donny, and have no bearing on honours; honours are decided independently on merit.\n\nFACTS:\n"+FACTS.map(f=>"- ["+f.d+"] "+f.t+" (Source: "+f.s+")").join("\n")+"\n\nVISITOR ASKS: "+q.slice(0,400);
+  try{const r=await sample(prompt,{modelTier:"quick",cache:false,onText:({text})=>{line.textContent=text;out.scrollTop=out.scrollHeight}});line.textContent=r.text||"Nothing on file."}
+  catch(e){line.className="e";line.textContent=e&&e.code==="rate_limited"?"Command is busy. Give it a minute, recruit.":"Voice link to command is down. Try: story, facts, sources."}
+}
+$("tForm").addEventListener("submit",async e=>{
+  e.preventDefault();const q=$("tIn").value.trim();if(!q||busy)return;$("tIn").value="";say("> "+q,"u");
+  const c=CMDS[q.toLowerCase()];if(c){say(c(),"m");return}
+  busy=true;await askMichael(q);busy=false;
+});
+</script>
+<!-- jedi-pwa:body --><script src="../pwa.js" defer></script><!-- jedi-pwa:body --></body>
+</html>

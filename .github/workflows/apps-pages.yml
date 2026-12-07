@@ -1,0 +1,37 @@
+name: Deploy JEDI apps site (GitHub Pages)
+
+# Publishes the apps/ folder (16 PWAs + /.well-known/assetlinks.json) to GitHub Pages.
+# One-time setup: Settings > Pages > Source: GitHub Actions, then set the custom domain
+# (default apps.jeditek.net, see docs/PLAY_APPS.md).
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/**", ".github/workflows/apps-pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check assetlinks.json is valid JSON
+        run: jq . apps/.well-known/assetlinks.json > /dev/null
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps
+      - id: deployment
+        uses: actions/deploy-pages@v4
