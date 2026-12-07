@@ -20,7 +20,7 @@ Trusted Web Activity for Google Play.
 | JEDI Fleet | `apps/jedi-fleet` | `com.jeditek.fleet` |
 | JEDI Fleet Companion | `apps/jedi-fleet-companion` | `com.jeditek.fleetcompanion` |
 | JediTek Project Management | `apps/jeditek-project-management` | `com.jeditek.projectmanagement` |
-| Goldfields NeuroSwim Explorer | `apps/goldfields-neuroswim` (not exported yet) | `com.jeditek.neuroswim` |
+| Goldfields NeuroSwim Explorer | `apps/goldfields-neuroswim` | `com.jeditek.neuroswim` |
 
 A package id can never change after the first upload, so check these before building.
 
