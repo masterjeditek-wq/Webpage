@@ -70,5 +70,5 @@ Shared online storage needs a backend (Firebase Firestore is the closest match t
 
 ## Privacy policy
 
-`apps/privacy/` is shared by all the apps. Replace `CONTACT_EMAIL` before submitting, and check
+`apps/privacy/` is shared by all the apps. Contact email is master@jeditek.net. Check
 each app's Data safety answers match it (apps that link to sign-in pages on other sites may need more).
