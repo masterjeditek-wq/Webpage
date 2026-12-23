@@ -1,0 +1,36 @@
+rules_version = '2';
+// Firestore rules for JEDI Cloud (apps/jedi-cloud.js). Each app's data is under apps/<slug>/.
+// Deploy: Firebase console > Firestore Database > Rules, paste this file, Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function realAccount() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function admin() {
+      return realAccount() && request.auth.token.email_verified == true
+        && request.auth.token.email in ['master@jeditek.net'];
+    }
+
+    // Private per-person data: data/users/<uid>/...
+    match /apps/{app}/data/users/{uid}/{rest=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Shared rows one level down, e.g. signatures/<uid>, players/<uid>, chat/<id>.
+    match /apps/{app}/{col}/{id} {
+      allow read: if signedIn() && app != 'jeditek-project-management';
+      allow write: if admin()
+        // one row per person, written only by that person
+        || (signedIn() && id == request.auth.uid && col in ['players', 'vip'] && app == 'jedi-battle-board')
+        // petition signatures need a real Google account so one person can't sign many times
+        || (realAccount() && id == request.auth.uid && col == 'signatures' && app == 'stand-with-donny'
+            && request.resource.size() < 20)
+        // Battle Board lounge tables, chat and trades
+        || (signedIn() && col in ['chat', 'tables', 'trades'] && app == 'jedi-battle-board');
+    }
+
+    // JediTek Project Management holds business records: owner only.
+    match /apps/jeditek-project-management/{rest=**} {
+      allow read, write: if admin();
+    }
+  }
+}

@@ -48,8 +48,22 @@ fall back to on-device mode outside claude.ai. That means:
 - JediTek Project Management: records are saved on the device only.
 - The "Michael" AI guide and voice dictation are off outside claude.ai.
 
-Shared online storage needs a backend (Firebase Firestore is the closest match to the
-`collection` / `doc` / `onSnapshot` calls these pages already make).
+Online storage: `apps/jedi-cloud.js` gives these pages the same `claude.use('db')` and
+`claude.use('user')` they use on claude.ai, backed by Firebase (Firestore + Auth). It is
+loaded by the apps flagged `"cloud": true` in `play/apps.json` (Stand with Donny, Jedi Battle Board,
+JediTek Project Management) and stays off until `apps/cloud-config.js` has a Firebase config.
+
+To switch it on:
+1. Create a Firebase project, add a Web app, and copy its config into `apps/cloud-config.js`.
+2. Authentication > Sign-in method: enable **Anonymous** and **Google**. Add `apps.jeditek.net`
+   under Authorized domains.
+3. Firestore Database > Create database (production mode), then paste `play/firebase/firestore.rules`
+   into Rules and publish.
+4. Merge; the Pages workflow redeploys.
+
+Visitors get an anonymous account automatically. Stand with Donny asks for Google sign-in before
+signing, so one person can't sign twice. Project Management records are readable and writable only by
+master@jeditek.net. Each app's data sits under `apps/<slug>/` in Firestore.
 
 ## Release steps
 
