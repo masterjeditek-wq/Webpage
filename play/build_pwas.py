@@ -171,7 +171,7 @@ for a in apps:
         "generatorApp": "bubblewrap-cli", "webManifestUrl": base + "manifest.webmanifest",
         "fallbackType": "customtabs", "features": {}, "alphaDependencies": {"enabled": False},
         "enableSiteSettingsShortcut": True, "isChromeOSOnly": False, "isMetaQuest": False,
-        "fullScopeUrl": base, "minSdkVersion": 24, "orientation": "default",
+        "fullScopeUrl": base, "minSdkVersion": 24, "orientation": a.get("orientation", "default"),
         "fingerprints": [], "additionalTrustedOrigins": [], "retainedBundles": [],
         "protocolHandlers": [], "fileHandlers": [], "launchHandlerClientMode": "",
         "displayOverride": [], "appVersion": "1.0.0",
