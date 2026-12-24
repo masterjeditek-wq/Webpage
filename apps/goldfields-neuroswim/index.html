@@ -2509,7 +2509,7 @@ function pCal(mode){
     if(book) h+='<p class="hint">One click on a time books it. Click again to cancel.</p>';
   }
   if(!book) h+=`<form data-form="instr" class="row">${fld('Add instructor','iname','',{ph:'Name'})}<button class="btn" type="submit">Add</button></form><button class="btn" data-act="csv" ${DB.bookings.length?'':'disabled'}>Export roster (CSV)</button>`;
-  else{const mine=DB.bookings.filter(b=>b.date>=t).length;h+=`<p class="hint">${mine} upcoming session${mine===1?'':'s'}. Session times shown are examples for this prototype.</p>`}
+  else{const mine=DB.bookings.filter(b=>b.date>=t).length;h+=`<p class="hint">${mine} upcoming session${mine===1?'':'s'}. Session times shown are examples; the team confirms your actual times.</p>`}
   return h}
 const note=(t,k)=>`<p class="note ${k||''}" role="status">${t}</p>`;
 const fld=(l,n,v,o)=>{o=o||{};return `<label class="fld"><span>${l}</span>${o.area?`<textarea name="${n}" rows="3" placeholder="${esc(o.ph||'')}">${esc(v)}</textarea>`:`<input name="${n}" type="${o.type||'text'}" value="${esc(v)}" placeholder="${esc(o.ph||'')}" ${o.req?'required':''} autocomplete="${o.ac||'off'}">`}</label>`};
@@ -2537,7 +2537,7 @@ function initPanel(){
     else if(k==='swimmer'){const g=[].concat(d.goals||[]),c=[].concat(d.comm||[]);const rec={id:S.edit||uid(),name:d.name.trim(),age:d.age,goals:g,comm:c,notes:d.notes||'',emName:d.emName||'',emPhone:d.emPhone||''};
       const i=DB.swimmers.findIndex(x=>x.id===rec.id);if(i>=0) DB.swimmers[i]=rec;else DB.swimmers.push(rec);S.edit=null;S.msg=rec.name+' is registered. You can now book a session.';SFX.star();mood('splash')}
     else if(k==='instr'){const n=(d.iname||'').trim();if(n&&!DB.instructors.includes(n)) DB.instructors.push(n)}
-    else if(k==='msg'){DB.messages.push({topic:d.topic,name:d.name,email:d.email,message:d.message||'',when:new Date().toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})});S.msg='Thanks! Your message is saved in this prototype. Connect an email service to deliver it to the team.';SFX.good()}
+    else if(k==='msg'){DB.messages.push({topic:d.topic,name:d.name,email:d.email,message:d.message||'',when:new Date().toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})});S.msg='Thanks! Your message is saved on this device. It isn’t sent to the team automatically yet, so please contact them directly too.';SFX.good()}
     save();renderPanel();if(typeof jrAfter==='function') jrAfter(k);
   });
   p.addEventListener('click',e=>{
@@ -2561,7 +2561,7 @@ function initPanel(){
     else if(ds.act==='pay'){
       const sel=DB.bookings.filter(b=>!b.paid&&S.sel.includes(b.id));if(!sel.length) return;
       sel.forEach(b=>b.paid=true);const label={bank:'Bank transfer',pool:'Pay at the pool'}[S.method];
-      const r={ref:S.ref||('GNS-'+uid().toUpperCase()),method:label,n:sel.length,total:sel.length*DB.rate,when:new Date().toLocaleDateString('en-AU',{day:'numeric',month:'short'})};DB.receipts.push(r);S.sel=null;S.ref=null;S.msg='Thank you! Your payment choice is recorded here with reference '+r.ref+'. The team confirms it once the payment reaches them (prototype: nothing is sent yet).';save();renderPanel();SFX.chord();fx.burst(512,500,COL.mint,16,['star'],240)}
+      const r={ref:S.ref||('GNS-'+uid().toUpperCase()),method:label,n:sel.length,total:sel.length*DB.rate,when:new Date().toLocaleDateString('en-AU',{day:'numeric',month:'short'})};DB.receipts.push(r);S.sel=null;S.ref=null;S.msg='Thank you! Your payment choice is recorded here with reference '+r.ref+'. The team confirms it once the payment reaches them. Nothing is sent from this app.';save();renderPanel();SFX.chord();fx.burst(512,500,COL.mint,16,['star'],240)}
     else if(ds.act==='csv'){
       const rows=[['Date','Time','Swimmer','Instructor']];DB.bookings.slice().sort((a,b)=>(a.date+SLOTS.indexOf(a.time)).localeCompare(b.date+SLOTS.indexOf(b.time))).forEach(b=>{const s=DB.swimmers.find(x=>x.id===b.sw);rows.push([b.date,b.time,s?s.name:'',DB.duty[b.date]||''])});
       const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='neuroswim-roster.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -2643,7 +2643,7 @@ const TRAIN=[
  {q:'Before running sessions for children you should:',o:['Assume nothing is required','Check the checks and rules for your setting, such as Working With Children checks and first aid, and keep records','Wait until someone asks'],a:1,why:'Requirements differ by place. Check them and keep copies.'}]}
 ];
 const TRAIN_ROLES={parent:'Parent or carer',teacher:'Teacher',instructor:'Swim instructor'};
-const CERT_TERMS='Prototype course. Goldfields NeuroSwim confirms the assessment standard, accreditation and validity period before this certificate is relied on.';
+const CERT_TERMS='Goldfields NeuroSwim confirms the assessment standard, accreditation and validity period before this certificate is relied on.';
 
 /* ================= FAMILY HUB v2: guided journey, AI guide, training and certificate ================= */
 /* One full-screen hub replaces the narrow slide-out. A guide card always says what to do next. Prototype: data stays in this browser. */
@@ -2721,7 +2721,7 @@ const SECTIONS={};
 function renderPanel(){
   const f=SECTIONS[PNL.id]||SECTIONS.home;
   const b=$('#pBody');const y=b.scrollTop;
-  b.innerHTML='<p class="proto">Prototype. Details stay on this device. No passwords or card numbers are collected.</p>'+f();
+  b.innerHTML='<p class="proto">Your details stay on this device. No passwords or card numbers are collected.</p>'+f();
   b.scrollTop=y;jrChrome();if(PNL.id==='certificate') certShow();
 }
 function jrChrome(){
@@ -2773,7 +2773,7 @@ SECTIONS.signup=SECTIONS.signin=function(){
    ${mode==='up'?fld('Your name','name','',{req:1,ac:'name'}):''}
    ${fld('Email','email','',{type:'email',req:1,ac:'email'})}
    ${mode==='up'?fld('Mobile (optional)','phone','',{type:'tel',ac:'tel'}):''}
-   <p class="hint">${mode==='up'?'Prototype account: no password needed. A real version would verify your email.':'Use the email you signed up with in this browser.'}</p>
+   <p class="hint">${mode==='up'?'No password needed: your account is kept on this device.':'Use the email you signed up with in this browser.'}</p>
    <button class="btn pri" type="submit">${mode==='up'?'Create my account':'Sign in'}</button>${PNL.state.msg?note(PNL.state.msg,'bad'):''}
   </form>`;
 };
@@ -2828,7 +2828,7 @@ SECTIONS.payment=function(){
   else{
     h+=`<h3>1. Choose lessons to pay for</h3>`+Object.keys(bySw).map(id=>`<div class="pgrp"><b>${esc(swName(id))}</b>${bySw[id].map(b=>`<label class="item sel"><input type="checkbox" data-pay="${b.id}" ${st.sel.includes(b.id)?'checked':''}><div><b>${dlab(b.date)}</b><small>${b.time}</small></div><span>${money(DB.rate)}</span></label>`).join('')}</div>`).join('');
     h+=`<h3>2. How will you pay?</h3><div class="meths">${meths.map(([v,l,d])=>`<button type="button" class="meth ${v==='card'?'dis':''}" aria-pressed="${st.method===v}" data-method="${v}" ${v==='card'?'aria-disabled="true"':''}><b>${l}</b><small>${d}</small></button>`).join('')}</div>`;
-    if(st.method==='bank') h+=note(`Your payment reference is <b>${ref}</b>. Use it when you transfer. The team’s bank details are not set up in this prototype, so please ask the team for them (chat or ${SUPPORT_TXT}).`);
+    if(st.method==='bank') h+=note(`Your payment reference is <b>${ref}</b>. Use it when you transfer. The team’s bank details aren’t shown in the app, so please ask the team for them (chat or ${SUPPORT_TXT}).`);
     if(st.method==='card') h+=note('Online card payments are not connected yet. Choose bank transfer or pay at the pool.');
     h+=`<div class="sticky"><span>Total <b>${money(total)}</b> · ${sel.length} lesson${sel.length===1?'':'s'}</span><button class="btn pri" data-act="pay" ${!sel.length||st.method==='card'?'disabled':''}>Confirm my payment choice</button></div>`;
   }
