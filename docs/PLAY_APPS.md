@@ -57,7 +57,7 @@ To switch it on, follow `docs/SMPO_CLOUD_SETUP.md` (Firebase free plan, served a
 
 Visitors get an anonymous account automatically. Stand with Donny asks for Google sign-in before
 signing, so one person can't sign twice. Project Management records are readable and writable only by
-master@jeditek.net (project owner) or stephenorazi@gmail.com, signed in with Google. Each app's data sits under `apps/<slug>/` in Firestore.
+stephenorazi@gmail.com (project owner) or master@jeditek.net, signed in with Google. master@jeditek.net is the public contact everywhere. Each app's data sits under `apps/<slug>/` in Firestore.
 
 ## Release steps
 
