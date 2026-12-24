@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jeditek.battleboard",
+      "sha256_cert_fingerprints": [
+        "09:C3:4D:6F:60:C9:5B:68:DE:FB:9E:6F:99:48:16:C4:C2:41:F9:CB:5E:88:B2:98:DA:7D:72:3C:CB:C4:84:CC",
+        "73:DD:6B:76:F6:C7:31:87:F5:10:79:2C:F3:92:4B:A2:C5:A2:65:0C:38:CE:28:4A:1B:76:14:A2:18:A5:91:15",
+        "9C:FC:C5:D2:7C:D0:45:23:0C:F9:DA:32:31:9E:78:D0:47:B6:70:58:06:68:E7:F5:74:F9:4D:D2:E6:29:CE:9A"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jeditek.oraziengine",
+      "sha256_cert_fingerprints": [
+        "C9:2F:E9:2F:E5:0D:FD:73:AD:6A:E0:F7:AB:6A:49:99:61:29:93:21:F8:A5:AC:DB:9D:F8:C4:CF:86:9F:E8:B9",
+        "77:EB:98:37:99:60:DE:DF:B5:0D:98:4A:40:82:54:47:39:C5:B5:EC:A7:F2:08:AF:C0:71:8E:47:F4:E1:E4:ED",
+        "00:70:E0:2A:F7:F8:B6:53:A9:FA:7C:ED:FF:10:BF:8D:C2:CD:9A:EC:47:77:4E:70:CF:77:2B:37:46:B7:46:B2"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jeditek.neuroswim",
+      "sha256_cert_fingerprints": [
+        "B8:65:9D:9B:C3:55:92:E0:AB:E1:2F:F2:43:FF:1A:55:F5:86:BC:E9:95:76:11:8A:85:96:12:DF:1C:F2:51:2C",
+        "BB:BB:82:80:01:17:2E:B8:4A:4D:76:11:C1:9A:61:32:01:64:98:4B:E1:16:20:7A:5E:CD:45:20:70:D0:07:8E",
+        "DE:29:82:6C:7E:2E:4D:DD:42:F5:4E:B7:23:BB:9D:C1:00:B0:84:38:53:5C:5C:09:42:89:AB:1D:F9:21:CE:82"
+      ]
+    }
+  }
+]
