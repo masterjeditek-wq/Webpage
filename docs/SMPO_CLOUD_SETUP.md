@@ -9,7 +9,7 @@ Everything else can be done in his signed-in Chrome or with Desktop Commander.
 
 ## 1. Create the project
 1. Open https://console.firebase.google.com and click **Create a project**.
-2. Name: `smpo-cloud`. Firebase may add a suffix to the project ID (e.g. `smpo-cloud-1a2b3`). **Note the project ID**.
+2. Signed in as **stephenorazi@gmail.com** (the owner account). Name: `smpo-cloud`. Firebase may add a suffix to the project ID (e.g. `smpo-cloud-1a2b3`). **Note the project ID**.
 3. **[owner]** Accept the Firebase terms if asked.
 4. Turn **Google Analytics off**, then **Create project**.
 5. Leave the plan on **Spark (free)**. Do not upgrade or add billing.
@@ -21,7 +21,7 @@ Everything else can be done in his signed-in Chrome or with Desktop Commander.
 ## 3. Turn on sign-in
 1. Build > **Authentication** > Get started > **Sign-in method**.
 2. **Anonymous**: Enable > Save.
-3. **Google**: Enable, support email `master@jeditek.net`, Save.
+3. **Google**: Enable, support email `stephenorazi@gmail.com` (the project owner; Google only offers the owner's addresses here), Save.
 4. Authentication > **Settings** > **Authorized domains** > Add `apps.jeditek.net` and `smpo.jeditek.net`.
 
 ## 4. Create the database

@@ -7,7 +7,7 @@ service cloud.firestore {
     function realAccount() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
     function admin() {
       return realAccount() && request.auth.token.email_verified == true
-        && request.auth.token.email in ['master@jeditek.net'];
+        && request.auth.token.email in ['stephenorazi@gmail.com', 'master@jeditek.net'];
     }
 
     // Private per-person data: data/users/<uid>/...
