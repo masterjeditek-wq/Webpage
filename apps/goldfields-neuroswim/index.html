@@ -2537,7 +2537,7 @@ function initPanel(){
     else if(k==='swimmer'){const g=[].concat(d.goals||[]),c=[].concat(d.comm||[]);const rec={id:S.edit||uid(),name:d.name.trim(),age:d.age,goals:g,comm:c,notes:d.notes||'',emName:d.emName||'',emPhone:d.emPhone||''};
       const i=DB.swimmers.findIndex(x=>x.id===rec.id);if(i>=0) DB.swimmers[i]=rec;else DB.swimmers.push(rec);S.edit=null;S.msg=rec.name+' is registered. You can now book a session.';SFX.star();mood('splash')}
     else if(k==='instr'){const n=(d.iname||'').trim();if(n&&!DB.instructors.includes(n)) DB.instructors.push(n)}
-    else if(k==='msg'){DB.messages.push({topic:d.topic,name:d.name,email:d.email,message:d.message||'',when:new Date().toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})});S.msg='Thanks! Your message is saved on this device. It isn't sent to the team automatically yet, so please contact them directly too.';SFX.good()}
+    else if(k==='msg'){DB.messages.push({topic:d.topic,name:d.name,email:d.email,message:d.message||'',when:new Date().toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})});S.msg='Thanks! Your message is saved on this device. It isn’t sent to the team automatically yet, so please contact them directly too.';SFX.good()}
     save();renderPanel();if(typeof jrAfter==='function') jrAfter(k);
   });
   p.addEventListener('click',e=>{
