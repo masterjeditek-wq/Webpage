@@ -53,13 +53,7 @@ Online storage: `apps/jedi-cloud.js` gives these pages the same `claude.use('db'
 loaded by the apps flagged `"cloud": true` in `play/apps.json` (Stand with Donny, Jedi Battle Board,
 JediTek Project Management) and stays off until `apps/cloud-config.js` has a Firebase config.
 
-To switch it on:
-1. Create a Firebase project, add a Web app, and copy its config into `apps/cloud-config.js`.
-2. Authentication > Sign-in method: enable **Anonymous** and **Google**. Add `apps.jeditek.net`
-   under Authorized domains.
-3. Firestore Database > Create database (production mode), then paste `play/firebase/firestore.rules`
-   into Rules and publish.
-4. Merge; the Pages workflow redeploys.
+To switch it on, follow `docs/SMPO_CLOUD_SETUP.md` (Firebase free plan, served at smpo.jeditek.net).
 
 Visitors get an anonymous account automatically. Stand with Donny asks for Google sign-in before
 signing, so one person can't sign twice. Project Management records are readable and writable only by
