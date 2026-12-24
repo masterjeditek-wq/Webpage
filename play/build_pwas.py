@@ -190,7 +190,8 @@ json.dump(assetlinks, open(os.path.join(site, ".well-known", "assetlinks.json"),
 open(os.path.join(site, "pwa.js"), "w").write(PWA_JS)
 open(os.path.join(site, "offline.html"), "w").write(OFFLINE)
 open(os.path.join(site, ".nojekyll"), "w").write("")
-open(os.path.join(site, "index.html"), "w").write(
+# The start page is hand-edited (PR 5), so only create it when it's missing.
+if not os.path.exists(os.path.join(site, "index.html")): open(os.path.join(site, "index.html"), "w").write(
     '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     '<title>JediTek apps</title><style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0b1726;color:#e8f1fa}'
     'main{max-width:1100px;margin:0 auto;padding:32px 16px}h1{margin:0 0 20px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}'
