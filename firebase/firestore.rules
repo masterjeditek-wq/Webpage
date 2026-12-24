@@ -22,8 +22,9 @@ service cloud.firestore {
         // one row per person, written only by that person
         || (signedIn() && id == request.auth.uid && col in ['players', 'vip'] && app == 'jedi-battle-board')
         // petition signatures need a real Google account so one person can't sign many times
+        // (request.resource is null on delete, so only check its size when writing data)
         || (realAccount() && id == request.auth.uid && col == 'signatures' && app == 'stand-with-donny'
-            && request.resource.size() < 20)
+            && (request.resource == null || request.resource.data.size() < 20))
         // Battle Board lounge tables, chat and trades
         || (signedIn() && col in ['chat', 'tables', 'trades'] && app == 'jedi-battle-board');
     }
